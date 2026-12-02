@@ -1,0 +1,17 @@
+# Task tracker
+
+Use one row per significant task and a short detail block when the row cannot hold acceptance and evidence. Task prefixes: `GOV`, `RES`, `POC`, `REQ`, `ADR`, `DEV`, `SEC`, `TST`, `BEN`, `REV`, `DOC`, `OPS`, `AUT`. `CMP-001`–`CMP-022` are now reserved for organizer requirement IDs in the [compliance matrix](../competition/COMPLIANCE_MATRIX.md); prior task IDs `CMP-001` and `CMP-002` were remapped to `GOV-004` and `GOV-003` respectively without losing their evidence. Status values: `NOT_STARTED`, `IN_PROGRESS`, `COMPLETED`, `BLOCKED`, `DEFERRED`, `NOT_APPLICABLE`. Priorities: P0 (urgent), P1 (next), P2 (later). Keep this lean for solo work. Track the [hard internal deadline](ROADMAP.md) of **2026-12-27**.
+
+| ID | Objective | Priority | Status | Dependencies | Acceptance / deliverables | Validation / evidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| GOV-001 | Establish Phase 0 repository and competition governance | P0 | COMPLETED | Existing repository inspection | Foundational files, indexes, logs, lifecycle templates, public-safe documentation | Structure, 29 Markdown files/0 broken local links, consistency, diff and secret review; [evidence](../competition/EVIDENCE_INDEX.md) |
+| GOV-002 | Define official-source intake and provisional-weight reconciliation | P0 | COMPLETED | GOV-001 | Source provenance, precedence, and reconciliation fields documented | Link and consistency review; [rules](../competition/COMPETITION_RULES.md), [criteria](../competition/JUDGING_CRITERIA.md) |
+| GOV-003 | Capture participant brief and check cited public announcement | P0 | COMPLETED | Developer-provided summary | Provisional claims preserved; only supported public claims identified | [brief](../competition/PARTICIPANT_BRIEF.md), [rules](../competition/COMPETITION_RULES.md) |
+| GOV-004 | Reconcile developer-supplied original submission form and dates | P0 | COMPLETED | Supplied form text; attendance and plan dates | CMP-001–022 mapped, evidence-pack entry, roadmap, risk and deadline records; no unsupported completion claims | [matrix](../competition/COMPLIANCE_MATRIX.md), [pack](../competition/evidence-pack/README.md); 33 Markdown files/0 broken links, 18 mandatory/4 encouraged rows |
+| GOV-006 | Maintain one tracked cross-laptop handoff document | P0 | COMPLETED | GOV-001; approved Phase 0 push | `PROJECT_STATE.md` contains clone/resume steps, current branch, deadlines, links, public-safe limits | [handoff](../PROJECT_STATE.md); link and secret review |
+| GOV-005 | Confirm official cutoff time/zone and any separate rulebook or judging criteria | P0 | BLOCKED | Organizer clarification or additional original sources | Record source-backed cutoff and criteria; preserve conflicts | [rules](../competition/COMPETITION_RULES.md), [risks](engineering/RISK_REGISTER.md) |
+| RES-001 | Perform Phase 1 discovery and feasibility prioritization | P0 | DEFERRED | Explicit Phase 1 approval; GOV-004 | Sourced research, narrow MVP, exclusions and feasibility plan by delivery gate | [research index](research/README.md), source register, experiments; [roadmap](ROADMAP.md) |
+
+## Task detail template
+
+`ID — title`: objective; priority; status; dependencies; acceptance criteria; deliverables; validation commands and expected observation; actual result; evidence references; risks/assumptions; owner; next action. Do not mark complete until acceptance and evidence have been reviewed.

@@ -1,0 +1,14 @@
+# Codex usage log
+
+Record only capabilities actually exercised. Link output and observable validation; avoid raw private transcripts and hidden reasoning. Capability candidates to evaluate later: repository understanding, research, planning, code generation, refactoring, terminal execution, test generation, debugging, code review, PR review, MCP integrations, custom skills, automated workflows, documentation, deployment assistance, and scheduled tasks. Capability count is not a product goal.
+
+| Task ID | Date (zone) | Capability actually used | Purpose and input | Public-safe output | Observed result / limitation | Evidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| GOV-001 | 2026-12-02 (Asia/Calcutta) | Repository understanding; terminal execution; planning; documentation; code review | Inspected initial tree, Git state, README, license; structured and reviewed Phase 0 foundation | Governance and competition documents | Two tracked files at start; 29 Markdown files checked, zero broken local links; secret-pattern scan found no matches; no product tests exist | [progress](DAILY_PROGRESS.md), [self-review](lifecycle/05-REVIEW.md) |
+| GOV-002 | 2026-12-02 (Asia/Calcutta) | Repository understanding; terminal execution; documentation | Reviewed governance records and added official-source intake and weight reconciliation fields | Rules source register, judging reconciliation table, task and state updates | 29 Markdown files checked, zero broken local links; `git diff --check` clean; secret-pattern scan zero matches | [rules](COMPETITION_RULES.md), [criteria](JUDGING_CRITERIA.md) |
+| GOV-003 | 2026-12-02 (Asia/Calcutta) | Repository understanding; targeted web research; documentation | Read participant brief and checked the cited organizer public announcement | Structured provisional brief and source register | Public announcement supports collaboration and prize figures; original rulebook, deadline, and weights not verified | [brief](PARTICIPANT_BRIEF.md), [rules](COMPETITION_RULES.md) |
+| GOV-004 | 2026-12-02–03 (Asia/Calcutta) | Repository understanding; planning; terminal execution; documentation; self-review | Reconciled developer-supplied original form text and confirmed dates against existing governance | 22-row compliance matrix, judge entry, roadmap, risk register, source and lifecycle updates | 18 mandatory/4 encouraged IDs; 33 Markdown files/0 broken links; diff check clean; secret/personal-path scan 0 matches; live form not opened | [matrix](COMPLIANCE_MATRIX.md), [roadmap](../docs/ROADMAP.md), [progress](DAILY_PROGRESS.md) |
+
+## Unavailable or unexercised capabilities
+
+No capability is claimed unavailable without an actual attempt or tool inventory. All candidate capabilities above other than those logged remain unexercised; assess only when relevant to a task.

@@ -1,0 +1,23 @@
+# 05 — Review
+
+Stage status: `IN_PROGRESS`. Phase 0 received a Codex self-review; independent human review remains pending. Do not claim independent review without a separate reviewer.
+
+Organizer mapping: `CMP-010`, `CMP-016`–`CMP-018`; optional `CMP-019` only if useful and actually exercised. Final review window: 2026-12-25–26.
+
+| Field | GOV-001 record |
+| --- | --- |
+| Task ID / objective | `GOV-001` — check foundation for broken links, unsupported claims, and public data exposure |
+| Reviewer / capabilities | Codex self-review; terminal execution and code review |
+| Input / output artifacts | Draft documents and working-tree diff; [daily progress](../DAILY_PROGRESS.md) records findings |
+| Actual validation | Local-link scan of 29 Markdown files: zero broken; `git diff --check`: no diff errors; secret-pattern/personal-path scan: zero matches; status and scope wording reviewed |
+| Findings / disposition | README had CRLF line endings and was normalized to LF. Original LICENSE CRLF preserved. No product capability presented as implemented. |
+| Limitations | Static scans cannot prove that all secrets are absent; independent reviewer has not examined the work. |
+| Git commits / PR | None for Phase 0 |
+| Evidence links | [evidence index](../EVIDENCE_INDEX.md) |
+| Human approval status | Phase 0 authorized; commit/push pending explicit approval |
+
+Future entry template: task ID; objective; reviewer and review type; Codex capabilities actually used; input artifacts and diff; findings and disposition; actual validation; limitations; output artifacts; associated Git commit; PR reference; evidence links; human approval status.
+
+## GOV-004 — governance self-review
+
+Codex self-reviewed the supplied-form mapping and public-safe documents. Inputs: compliance matrix, source record, roadmap, and working-tree changes. Observed checks: 22 unique IDs with 18 mandatory/four encouraged; 33 Markdown files with zero broken local links or missing final newlines; `git diff --check` clean; secret/personal-path scan zero matches. Findings: judging weights still provisional; cutoff time/zone unknown; untracked files are not covered by `git diff --check`, so the separate Markdown and pattern scans covered them. Limitations: no independent human review or live-form check; static scans cannot prove all secrets absent. Output: [matrix](../COMPLIANCE_MATRIX.md) and [daily progress](../DAILY_PROGRESS.md). Commit/PR: none. Human approval: pending for commit/push.

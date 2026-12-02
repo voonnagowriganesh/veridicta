@@ -1,0 +1,34 @@
+# Veridicta Codex evidence pack
+
+**Judge-facing entry point.** Status: `IN_PROGRESS`. This pack links public-safe evidence for the Build with Codex Challenge. The developer supplied the original [project-submission instructions](../COMPETITION_RULES.md); this repository has not independently checked the live form. No product release or completed eight-stage lifecycle is claimed.
+
+## Start here
+
+| Question | Record |
+| --- | --- |
+| What is the project and current state? | [Project README](../../README.md), [project state](../../PROJECT_STATE.md) |
+| What does the submission form require? | [Rules and source provenance](../COMPETITION_RULES.md), [22-row compliance matrix](../COMPLIANCE_MATRIX.md) |
+| How does evidence connect to work? | [Evidence index](../EVIDENCE_INDEX.md), [task tracker](../../docs/TASKS.md), [requirement traceability](../COMPLIANCE_MATRIX.md) |
+| Which Codex capabilities were actually used? | [Codex usage log](../CODEX_USAGE_LOG.md) |
+| Which models and reasoning settings were used? | [Model/reasoning log](../MODEL_REASONING_LOG.md); `UNKNOWN` where not observable |
+| What was built, tested, reviewed, shipped, or automated? | Eight stage records below; status reflects actual work |
+| What remains unresolved? | [Risk register](../../docs/engineering/RISK_REGISTER.md), [submission checklist](../SUBMISSION_CHECKLIST.md) |
+
+## Lifecycle evidence
+
+The source-of-truth stage records live in `../lifecycle/` so the pack does not maintain duplicate copies. Each record includes task IDs, objective, capabilities, input/output, validation, findings, commit/PR, evidence, and human approval fields. A template alone never completes a stage.
+
+| Stage | Evidence record | Current status |
+| --- | --- | --- |
+| 01 Understand | [01-UNDERSTAND](../lifecycle/01-UNDERSTAND.md) | IN_PROGRESS |
+| 02 Plan | [02-PLAN](../lifecycle/02-PLAN.md) | IN_PROGRESS |
+| 03 Build | [03-BUILD](../lifecycle/03-BUILD.md) | NOT_STARTED |
+| 04 Test | [04-TEST](../lifecycle/04-TEST.md) | NOT_STARTED |
+| 05 Review | [05-REVIEW](../lifecycle/05-REVIEW.md) | IN_PROGRESS |
+| 06 Document | [06-DOCUMENT](../lifecycle/06-DOCUMENT.md) | IN_PROGRESS |
+| 07 Ship | [07-SHIP](../lifecycle/07-SHIP.md) | NOT_STARTED |
+| 08 Automate | [08-AUTOMATE](../lifecycle/08-AUTOMATE.md) | NOT_STARTED |
+
+## Evidence integrity
+
+Entries must reflect actual observed work and link to public-safe artifacts. Record model IDs and effective reasoning effort only when visible; otherwise write `UNKNOWN`. Never include hidden chain-of-thought, private form responses, raw private session logs, confidential code/data, or credentials. Git commit and PR references remain `None` until they exist. Final summary and release artifacts will be added when real results exist, without creating empty placeholder files.

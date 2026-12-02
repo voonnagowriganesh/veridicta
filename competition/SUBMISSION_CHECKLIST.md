@@ -1,0 +1,20 @@
+# Submission checklist
+
+Status: `IN_PROGRESS`. The developer supplied the original project-submission form text, preserved in [competition rules](COMPETITION_RULES.md). This checklist separates actions required by that text from internal release-quality goals. No final submission is claimed.
+
+Submission form: [Build with Codex Challenge – Project Submission](https://docs.google.com/forms/d/e/1FAIpQLScmhNGybHj5MBDIqfYy_u_bZWBR7xec9_VbiInaSVbRYESVjg/viewform). The form text was supplied directly by the developer; it was not independently opened in this reconciliation. Keep Email, Name, Codex Account Email, and Workshop Attendance Date **out of the public repository**. The Codex account email must match the registration email. Enter private values only in the submission form.
+
+| Item | Source / classification | Status | Evidence or outstanding action |
+| --- | --- | --- | --- |
+| Confirm workshop attendance date and one-month deadline | OFF-FORM / mandatory | IN_PROGRESS | Developer confirmed 2026-11-28; estimated date 2026-12-28; cutoff time and zone unresolved |
+| Confirm solo and new-project provenance | OFF-FORM / mandatory | IN_PROGRESS | [compliance](COMPLIANCE_MATRIX.md) CMP-001–003 |
+| Publish public GitHub repository with source, meaningful history, AGENTS.md, tests | OFF-FORM / mandatory | IN_PROGRESS | CMP-005–009; source and tests pending |
+| Make all eight lifecycle stages evidential | OFF-FORM / mandatory | IN_PROGRESS | [stage index](EVIDENCE_INDEX.md); four stages not started |
+| Publish Codex evidence pack covering stages, capabilities, models | OFF-FORM / mandatory | IN_PROGRESS | [judge entry](evidence-pack/README.md); review completeness and public access |
+| Provide live URL or runnable release with clear setup | OFF-FORM / mandatory | NOT_STARTED | Prefer reproducible runnable release; CMP-014–015 |
+| Review employer code, customer data, and credentials | OFF-FORM / mandatory | IN_PROGRESS | CMP-016–018; repeat audit before publication |
+| Complete form fields: Email, Name, Codex Account Email, Workshop Attendance Date, Project Title, GitHub Repository Link, Codex Evidence Pack Link, Live Project URL / Runnable Release Link | OFF-FORM / mandatory | NOT_STARTED | Private values entered in form only; check Codex account email match |
+| Confirm cutoff time/zone and any separate rulebook or judging details | Unresolved official detail | BLOCKED | Seek organizer clarification; do not infer |
+| Reproduce installation, smoke test, and demo on supported hardware | Internal quality goal | NOT_STARTED | Document actual environment and results |
+| Audit dependency/model licenses, claims, and known limitations | Internal quality goal | NOT_STARTED | Record actual review findings |
+| Obtain final human approval before submission | Internal governance goal | NOT_STARTED | Approval required before form submission |

@@ -1,0 +1,31 @@
+# 06 — Document
+
+Stage status: `IN_PROGRESS`. Phase 0 documentation is being prepared and validated.
+
+Organizer mapping: `CMP-008`, `CMP-010`–`CMP-013`, `CMP-015`. The [evidence pack](../evidence-pack/README.md) links these source-of-truth records; setup instructions must be validated against the future product.
+
+| Field | GOV-001 record |
+| --- | --- |
+| Task ID / objective | `GOV-001` — establish repository, engineering, and competition governance |
+| Codex capabilities used | Documentation; terminal execution |
+| Input artifacts | Phase 0 assignment, initial README, Apache 2.0 license, Git metadata |
+| Output artifacts | [README](../../README.md), [AGENTS](../../AGENTS.md), [project state](../../PROJECT_STATE.md), [documentation map](../../docs/README.md), [competition index](../EVIDENCE_INDEX.md) and linked records |
+| Actual validation | 29 Markdown files / zero broken local links; `git diff --check` clean; secret-pattern/personal-path scan zero matches; status and product-claim consistency reviewed |
+| Findings / limitations | Official rules unavailable. No product capability validated or implemented. |
+| Git commits / PR | None for Phase 0 |
+| Evidence links | [daily progress](../DAILY_PROGRESS.md); [Codex usage](../CODEX_USAGE_LOG.md); [model log](../MODEL_REASONING_LOG.md) |
+| Human approval status | Phase 0 task authorized; commit/push pending explicit approval |
+
+Future entry template: task ID; objective; capabilities used; input/output artifacts; actual validation and result; findings/limitations; commit/PR; evidence links; human approval status.
+
+## GOV-002 — official-source intake refinement
+
+Objective: preserve source provenance and distinguish official requirements from engineering goals. Capabilities: repository understanding, terminal execution, documentation. Inputs: developer clarification and existing competition records. Outputs: [rules](../COMPETITION_RULES.md), [judging criteria](../JUDGING_CRITERIA.md), [compliance matrix](../COMPLIANCE_MATRIX.md), and [task tracker](../../docs/TASKS.md). Validation: 29 Markdown files checked with zero broken local links; `git diff --check` clean; secret-pattern scan zero matches. Limitation: official documents have not been supplied, so every proposed weight remains unverified. Commit/PR: none. Human approval: governance update authorized; commit/push pending explicit approval.
+
+## GOV-003 — provisional competition brief
+
+Objective: preserve supplied workshop summary while keeping original organizer requirements distinct. Capabilities: targeted web research and documentation. Inputs: participant brief and organizer-owned public announcement. Outputs: [participant brief](../PARTICIPANT_BRIEF.md), [source register](../COMPETITION_RULES.md), [judging register](../JUDGING_CRITERIA.md). Validation: public announcement checked for competition and prize figures; 30 Markdown files checked with zero broken local links, `git diff --check` clean, secret-pattern scan zero matches. Limitation: detailed rules and weights remain unverified. Commit/PR: none. Human approval: brief supplied; commit/push pending.
+
+## GOV-004 — official-form reconciliation
+
+Objective: provide a public-safe judge entry and source-backed requirement map. Capabilities: documentation, planning, terminal execution. Inputs: developer-supplied original submission text and dates, earlier Phase 0 files. Outputs: [evidence-pack entry](../evidence-pack/README.md), [rules](../COMPETITION_RULES.md), [compliance matrix](../COMPLIANCE_MATRIX.md), [roadmap](../../docs/ROADMAP.md), and [risk register](../../docs/engineering/RISK_REGISTER.md). Validation: 22 unique CMP IDs (18 mandatory, four encouraged); 33 Markdown files/zero broken local links; `git diff --check` clean; secret/personal-path scan zero matches. Limitation: live form not independently checked; cutoff time/zone and judging weights unknown. Commit/PR: none. Human approval: changes authorized, commit/push pending.
