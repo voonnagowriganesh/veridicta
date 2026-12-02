@@ -34,3 +34,4 @@ Use dated entries with task IDs, actual work, validation, blockers, next step, a
 ### Cross-laptop handoff and publication approval
 
 - The developer approved committing and pushing Phase 0 to the current branch and requested one tracked handoff document. `PROJECT_STATE.md` now serves that purpose with clone, status, deadline, and public-safe resume steps. This entry predates the actual commit/push; record their refs after they exist.
+- Foundation commit `07b46d3` (`docs(governance): establish and reconcile Phase 0 foundation`) was pushed to `origin/docs/project-foundation` and set to track that remote branch. The cross-laptop handoff is included. No PR, merge, product release, or Phase 1 research occurred.

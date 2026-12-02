@@ -26,3 +26,7 @@ Status: `IN_PROGRESS` for Phase 0. The [judge-facing evidence-pack entry](eviden
 | Automate | [08-AUTOMATE](lifecycle/08-AUTOMATE.md) | NOT_STARTED |
 
 Stage status reflects substantive lifecycle work, not merely a created file. Keep source data, commands, findings, and limitations reproducible without publishing personal paths or secrets.
+
+## Phase 0 publication record
+
+The developer approved commit and push on 2026-12-03. Foundation commit [`07b46d3`](https://github.com/voonnagowriganesh/veridicta/commit/07b46d3) contains `GOV-001` through `GOV-004` and the `GOV-006` cross-laptop handoff. It was pushed to `origin/docs/project-foundation`, which now tracks the remote branch. This is a governance publication, **not** a product release or completion of Ship-stage evidence. No PR or merge is claimed. The separate publication-record commit can be seen in Git history.

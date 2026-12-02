@@ -14,6 +14,7 @@ Veridicta aims to provide local-first, evidence-driven business intent assurance
 - Workshop attendance: **2026-11-28**; project initiation: **2026-12-02** (developer-confirmed). Estimated form-derived submission date: **2026-12-28**; official cutoff time and zone `UNKNOWN`. **Hard internal submission deadline: 2026-12-27**. Product work target: 2026-12-24; review/test/docs/readiness: 2026-12-25–26; submit 2026-12-27. See [roadmap](docs/ROADMAP.md) and [risks](docs/engineering/RISK_REGISTER.md).
 - Repository at inspection: `docs/project-foundation`, clean, initial commit `6d96d3c`; remote `origin`; branch has no upstream. No product code or test commands existed.
 - Phase 0 changes are approved for commit and push to `docs/project-foundation`; no merge or Phase 1 research is authorized by that approval.
+- Foundation commit `07b46d3` was pushed to `origin/docs/project-foundation` on 2026-12-03. The branch tracks `origin/docs/project-foundation`; inspect Git for later commits and current sync status.
 
 ## Decisions and assumptions
 
