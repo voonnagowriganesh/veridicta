@@ -25,8 +25,8 @@ The source-of-truth stage records live in `../lifecycle/` so the pack does not m
 | --- | --- | --- |
 | 01 Understand | [01-UNDERSTAND](../lifecycle/01-UNDERSTAND.md) | IN_PROGRESS |
 | 02 Plan | [02-PLAN](../lifecycle/02-PLAN.md) | IN_PROGRESS |
-| 03 Build | [03-BUILD](../lifecycle/03-BUILD.md) | IN_PROGRESS; research probe only |
-| 04 Test | [04-TEST](../lifecycle/04-TEST.md) | IN_PROGRESS; probe tests only |
+| 03 Build | [03-BUILD](../lifecycle/03-BUILD.md) | IN_PROGRESS; recorded-observation CLI and research probes |
+| 04 Test | [04-TEST](../lifecycle/04-TEST.md) | IN_PROGRESS; CLI integration tests and probe tests |
 | 05 Review | [05-REVIEW](../lifecycle/05-REVIEW.md) | IN_PROGRESS |
 | 06 Document | [06-DOCUMENT](../lifecycle/06-DOCUMENT.md) | IN_PROGRESS |
 | 07 Ship | [07-SHIP](../lifecycle/07-SHIP.md) | NOT_STARTED |

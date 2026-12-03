@@ -26,6 +26,16 @@ For the optional comparison, create an ignored `.venv`, install `hypothesis==6.1
 | Microbenchmark | Two local runs of 1,000 iterations and 22,000 case evaluations took 0.786 and 0.936 seconds; each counted 3,000 seeded discrepancies | Python `tracemalloc` peaks were 10,888 and 10,904 bytes for traced allocations only; not process RSS, Mac memory, or realistic workload |
 | Runtime inventory | Python 3.11.8 and Node 24.12.0 were available; no product model required | Docker daemon was unavailable; no target Apple Silicon measurement |
 
+## Second Windows checkout reproduction
+
+Reran the documented suite from commit `febd95a` on Windows with Python 3.11.9 in `.venv`. The comparison used `hypothesis==6.170.27` with `sortedcontainers==2.4.0`. `pip check` reported no broken requirements.
+
+- All five unit tests passed. Across 16 synthetic cases, the correct controls produced zero discrepancies and the seeded variants produced four.
+- Hypothesis reproduced the 10,000-cent discount threshold counterexample, with expected output `10` and observed output `0`.
+- The microbenchmark ran 22,000 case evaluations in 1.525 seconds and counted 3,000 seeded discrepancies. Peak traced Python allocations were 10,904 bytes.
+
+This run verifies the research suite on the second Windows checkout. Product validation and the 16 GB Apple Silicon run remain Phase 2 release gates.
+
 ## Security and portability decision for research
 
 The probes execute only statically named, trusted in-repository functions. JSON is read as data through a fixed predicate allowlist. They do not safely execute unknown code. Docker's [security documentation](SOURCE_REGISTER.md) warns that default mounts and capabilities may give incomplete isolation [S-009]. The proposed first release therefore limits execution to code the local user explicitly trusts. Unknown repositories, uploaded code, untrusted plug-ins, or remote jobs require an isolation design and platform checks before support. The target Mac check is a Phase 2 release gate, not a completed Phase 1 result. Python's macOS documentation [S-018] supports the portability hypothesis but does not validate this repository on that machine.

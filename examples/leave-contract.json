@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "synthetic-leave",
+  "version": "1",
+  "approval": {"status": "approved", "reviewer": "Synthetic example reviewer", "version": "1"},
+  "assumptions": ["The requested and available balances are nonnegative whole days."],
+  "unresolved": [],
+  "rule_order": "first_match",
+  "fields": {"requested_days": "int", "balance_days": "int"},
+  "rules": [
+    {
+      "id": "L-NEGATIVE-REQUEST",
+      "source": {"text": "Reject negative requests.", "locator": "Synthetic leave example §1"},
+      "when": [{"field": "requested_days", "op": "lt", "value": 0}],
+      "outcome": "invalid"
+    },
+    {
+      "id": "L-NEGATIVE-BALANCE",
+      "source": {"text": "Reject negative balances.", "locator": "Synthetic leave example §2"},
+      "when": [{"field": "balance_days", "op": "lt", "value": 0}],
+      "outcome": "invalid"
+    },
+    {
+      "id": "L-OVER-BALANCE",
+      "source": {"text": "Deny requests that exceed the available balance.", "locator": "Synthetic leave example §3"},
+      "when": [{"field": "requested_days", "op": "gt", "value_field": "balance_days"}],
+      "outcome": "deny"
+    },
+    {
+      "id": "L-DEFAULT",
+      "source": {"text": "Approve all remaining requests.", "locator": "Synthetic leave example §4"},
+      "when": [],
+      "outcome": "approve"
+    }
+  ]
+}

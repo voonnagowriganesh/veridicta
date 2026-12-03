@@ -7,7 +7,7 @@ Status: `IN_PROGRESS`. Dates below are developer-confirmed planning dates, excep
 | Workshop attendance | 2026-11-28 | Developer-confirmed date for deadline calculation | CONFIRMED_BY_DEVELOPER |
 | Project initiation / Phase 0 | 2026-12-02 | Governance and official-form reconciliation | COMPLETED |
 | Phase 1 research and scope decision | 2026-12-03 | Sourced problem/competitor/feasibility findings; narrow MVP baseline and exclusions | COMPLETED; [gate](research/PHASE1_GATE.md) and [ADR-0001](architecture/ADR-0001-first-release-boundary.md) |
-| Phase 2 implementation and validation | Start after Phase 1 | Build one contract-to-evidence workflow, tests and target Mac validation | NOT_STARTED |
+| Phase 2 implementation and validation | Start after Phase 1 | Build one contract-to-evidence workflow, tests and target Mac validation | IN_PROGRESS; DEV-001 complete |
 | Product development complete | By 2026-12-24 | Functional local-first MVP, executable tests, reproducible setup, evidence | NOT_STARTED |
 | Final review, testing, docs, submission readiness | 2026-12-25 to 2026-12-26 | Validate product, security/privacy, release, eight stages, links, and claims | NOT_STARTED |
 | Final submission / hard internal deadline | 2026-12-27 | Submit complete form with public repo, pack, and runnable release or live URL | NOT_STARTED |

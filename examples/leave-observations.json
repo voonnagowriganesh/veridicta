@@ -1,0 +1,4 @@
+[
+  {"id": "at-balance", "input": {"requested_days": 5, "balance_days": 5}, "observed": "approve"},
+  {"id": "over-balance", "input": {"requested_days": 6, "balance_days": 5}, "observed": "approve"}
+]

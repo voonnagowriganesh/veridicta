@@ -13,3 +13,7 @@ Objective: check contract evaluation, known-correct and seeded-defect controls, 
 ## POC-002 — cross-domain and local benchmark
 
 Objective: test reused contract evaluator and measure a tiny local workload. Environment: Python 3.11.8 on this Windows session. Commands and output: [feasibility record](../../docs/research/PHASE1_FEASIBILITY.md). Five unit tests passed; the HR leave control had no discrepancy and the seeded defect had one. Two 22,000-evaluation runs took 0.786 and 0.936 seconds with `tracemalloc` peaks of 10,888 and 10,904 bytes. Those are traced Python allocations, not RSS or a Mac result. Oracle: synthetic contract clauses. Limits: no product test, real workload, target Mac benchmark, or untrusted-code execution. Commit: `7c48c0b`; PR: none. Human authorization: Phase 1 completion requested.
+
+## DEV-001 recorded-observation checks
+
+On Windows with Python 3.11.9, three CLI integration tests and five Phase 1 tests passed. The integration tests exercised repeatable output, a seeded discrepancy and corrected observations, missing or stale approval, unresolved rules, duplicate clauses, unsupported operators, and boolean input in an integer field. The sample returns exit code 1 and traces the discrepancy to `L-OVER-BALANCE`. See the [handoff commands](../../PROJECT_STATE.md#clone-and-continue-from-another-laptop). The target Mac run and broader product checks remain under TST-001.

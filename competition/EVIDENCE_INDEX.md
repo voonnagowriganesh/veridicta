@@ -15,13 +15,15 @@ Status: `IN_PROGRESS`; Phase 0 is published and Phase 1 has started. The [judge-
 | POC-001 / Build, Test | Exercise trusted synthetic contracts and seeded defects | [experiment](../experiments/README.md), [result](../docs/research/PHASE1_POC_RESULT.md) | Four unit tests passed; 11 cases, zero correct-control discrepancies, three seeded-defect discrepancies; untrusted execution untested | `562de09`; no PR | Phase 1 work and push authorized |
 | POC-002 / Understand, Build, Test, Plan | Cross-domain check, ecosystem comparison, scope gate | [feasibility](../docs/research/PHASE1_FEASIBILITY.md), [comparison](../docs/research/COMPETITOR_COMPARISON.md), [Phase 1 gate](../docs/research/PHASE1_GATE.md), [MVP scope](../docs/requirements/MVP_SCOPE.md) | Five tests passed; unrelated HR fixture reused evaluator; Hypothesis found 10,000-cent seeded defect; microbenchmark limited to Windows | `7c48c0b`; no PR | Phase 1 completion authorized |
 
+| DEV-001 / Build and Test | Validate versioned contracts and verify recorded observations | [build](lifecycle/03-BUILD.md), [tests](lifecycle/04-TEST.md) | Three product integration tests passed on Windows | See branch history | Apple Silicon release validation pending |
+
 ## Lifecycle records
 
 | Stage | Record | Status |
 | --- | --- | --- |
 | Understand | [01-UNDERSTAND](lifecycle/01-UNDERSTAND.md) | IN_PROGRESS |
 | Plan | [02-PLAN](lifecycle/02-PLAN.md) | IN_PROGRESS |
-| Build | [03-BUILD](lifecycle/03-BUILD.md) | IN_PROGRESS; research probe only |
+| Build | [03-BUILD](lifecycle/03-BUILD.md) | IN_PROGRESS; recorded-observation CLI and research probes |
 | Test | [04-TEST](lifecycle/04-TEST.md) | IN_PROGRESS; probe tests only |
 | Review | [05-REVIEW](lifecycle/05-REVIEW.md) | IN_PROGRESS |
 | Document | [06-DOCUMENT](lifecycle/06-DOCUMENT.md) | IN_PROGRESS |

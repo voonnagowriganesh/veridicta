@@ -13,3 +13,9 @@ Objective: test whether explicit rule priority can yield a traceable discrepancy
 ## POC-002 — unrelated fixture and comparison scripts
 
 Objective: test whether the same research evaluator handles a non-commerce decision and compare existing generation. Capabilities: code generation and terminal execution. Output: [HR leave fixture and scripts](../../experiments/README.md), [feasibility record](../../docs/research/PHASE1_FEASIBILITY.md). Result: five-case leave rule produced no correct-control discrepancies and one seeded over-balance discrepancy; Hypothesis found the discount threshold at 10,000 cents. Limit: still a trusted synthetic probe, not product implementation or evidence of all-domain support. Commit: `7c48c0b`; PR: none. Human authorization: Phase 1 completion requested.
+
+## DEV-001 recorded-observation CLI
+
+The standard-library CLI validates schema version 1, checks a reviewer attestation for the contract version, and evaluates ordered rules against recorded observations. It emits clause provenance, the contract hash, inputs, and expected and observed outcomes. The [synthetic leave example](../../README.md#run-the-recorded-observation-example) reproduces a discrepancy for an over-balance request. No candidate code runs during this workflow.
+
+Three CLI integration tests and five Phase 1 tests passed on Windows with Python 3.11.9. Deterministic generation, trusted-callable execution, and target Mac validation remain pending.
