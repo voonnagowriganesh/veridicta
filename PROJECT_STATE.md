@@ -16,6 +16,7 @@ Veridicta aims to provide local-first, evidence-driven business intent assurance
 - Phase 0 approval applied to Phase 0 only. The developer separately authorized Phase 1, requested a Phase 1 push, and asked for completion and cross-laptop continuity. No default-branch merge is claimed.
 - Foundation commit `07b46d3` was pushed to `origin/docs/project-foundation` on 2026-12-03. The branch tracks `origin/docs/project-foundation`; inspect Git for later commits and current sync status.
 - Phase 1 research and trusted synthetic probe were published in commit `562de09` to `origin/docs/project-foundation` on 2026-12-03. The branch matched its remote after that push. This is not a product release, scope decision, or default-branch merge.
+- Phase 1 completion, MVP scope baseline, ADR-0001 and cross-laptop handoff were published in commit `7c48c0b` to `origin/docs/project-foundation` on 2026-12-03. Local `HEAD` and the remote-tracking ref matched after the push. This is still a research publication, not a runnable product or default-branch merge.
 
 ## Decisions and assumptions
 
