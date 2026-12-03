@@ -1,5 +1,7 @@
 # Architecture workspace
 
+The [Option B architecture recommendation](../research/OPTION_B_FEASIBILITY.md#architecture-recommendation-for-review) is provisional pending the seven feasibility gates and developer approval. ADR-0001 records the historical Phase 1 boundary.
+
 Status: `IN_PROGRESS`. [ADR-0001](ADR-0001-first-release-boundary.md) accepts the first-release scope and execution boundary after Phase 1 research and small feasibility experiments. Detailed component and data design remain for Phase 2.
 
 ## Design topics to evaluate

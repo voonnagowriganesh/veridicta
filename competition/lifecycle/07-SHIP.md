@@ -10,4 +10,4 @@ Future entry template: task ID; objective; Codex capabilities actually used; inp
 
 ## OPS-001 local release-candidate smoke test
 
-Built a standalone Python zipapp and verified contract validation, a recorded discrepancy and replay, a successful trusted run, and rejection without trust. The checked-in [build instructions](../../README.md#build-and-check-a-release-candidate) reproduce the artifact. Target Mac validation is pending.
+Built a standalone Python zipapp and verified contract validation, a recorded discrepancy and replay, a successful trusted run, and rejection without trust. The checked-in [build instructions](../../README.md#build-and-check-a-release-candidate) reproduce the artifact. Windows is the first release target. The candidate passed the documented Windows checks; stakeholder review and versioned publication remain pending.

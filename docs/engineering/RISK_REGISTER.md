@@ -1,5 +1,7 @@
 # Risk register
 
+**RES-003 schedule risk.** Estimated gate and integration hours may exceed a solo developer?s after-work availability. Confirm focused-hour capacity before finalizing architecture and escalate any P0 trade-off for approval. See the [feasibility handoff](../research/OPTION_B_FEASIBILITY.md#benchmark-and-conditional-roadmap).
+
 Updated: 2026-12-03 (Asia/Calcutta). Status values: `OPEN`, `MITIGATING`, `CLOSED`, `ACCEPTED`. Likelihood and impact are qualitative planning estimates, not measured probabilities. Revisit at each delivery gate.
 
 | ID | Risk / trigger | Likelihood | Impact | Mitigation / next action | Owner | Status |
@@ -14,6 +16,6 @@ Updated: 2026-12-03 (Asia/Calcutta). Status values: `OPEN`, `MITIGATING`, `CLOSE
 | R-008 | Public release or evidence pack leaks credentials, personal form details, employer code, or customer data | Medium | Critical | Manual review plus secret-pattern scans before publish; keep form fields and raw session logs outside repo | Developer | OPEN |
 | R-009 | One-date internal submission buffer leaves little recovery time | High | High | Reach full readiness Dec 26, submit early Dec 27, keep Dec 28 only as contingency pending cutoff clarification | Developer | OPEN |
 | R-010 | Synthetic contracts or seeded defects give a misleading impression of user demand or detection quality | High | High | Keep [Phase 1 gate](../research/PHASE1_GATE.md) explicit about limits; obtain stakeholder review and measure product on clean/defect controls before release | Developer | MITIGATING |
-| R-011 | Target 16 GB Apple Silicon behavior differs from Windows research probe | Medium | High | Run installation, tests, sample workflow and process-memory measurement on target Mac in `TST-001` before release; record environment and result in evidence pack | Developer | OPEN |
+| R-011 | Behavior on macOS may differ from the validated Windows release | Medium | High | Validate macOS setup, tests, sample workflow, and process memory before claiming macOS support; Windows ships first | Developer | OPEN |
 
 The risk register records identified hazards, not incidents or completed mitigations. Link a task and actual validation evidence before closing a risk.

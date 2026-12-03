@@ -4,6 +4,8 @@ Use one row per significant task and a short detail block when the row cannot ho
 
 | ID | Objective | Priority | Status | Dependencies | Acceptance / deliverables | Validation / evidence |
 | --- | --- | --- | --- | --- | --- | --- |
+| RES-002 | Reconcile platform vision and scope | P0 | COMPLETED | Phase 1 and Phase 2 evidence | Conditional B approved with A as release floor | [Historical audit](requirements/PRODUCT_VISION_RECONCILIATION.md) |
+| RES-003 | Validate seven feasibility gates and prepare architecture review | P0 | IN_PROGRESS | Windows environment, model and MCP SDK, reviewer availability | Gate evidence, critical path and explicit decisions | [Plan and handoff](research/OPTION_B_FEASIBILITY.md) |
 | GOV-001 | Establish Phase 0 repository and competition governance | P0 | COMPLETED | Existing repository inspection | Foundational files, indexes, logs, lifecycle templates, public-safe documentation | Structure, 29 Markdown files/0 broken local links, consistency, diff and secret review; [evidence](../competition/EVIDENCE_INDEX.md) |
 | GOV-002 | Define official-source intake and provisional-weight reconciliation | P0 | COMPLETED | GOV-001 | Source provenance, precedence, and reconciliation fields documented | Link and consistency review; [rules](../competition/COMPETITION_RULES.md), [criteria](../competition/JUDGING_CRITERIA.md) |
 | GOV-003 | Capture participant brief and check cited public announcement | P0 | COMPLETED | Developer-provided summary | Provisional claims preserved; only supported public claims identified | [brief](../competition/PARTICIPANT_BRIEF.md), [rules](../competition/COMPETITION_RULES.md) |
@@ -15,7 +17,7 @@ Use one row per significant task and a short detail block when the row cannot ho
 | POC-002 | Check cross-domain reuse, generator overlap and local cost | P0 | COMPLETED | POC-001; RES-001 | Unrelated fixture, hands-on comparison, small reproducible benchmark and limitations | [feasibility record](research/PHASE1_FEASIBILITY.md), [comparison](research/COMPETITOR_COMPARISON.md); 5 tests passed |
 | DEV-001 | Build contract validation, approval and recorded-observation CLI | P0 | COMPLETED | ADR-0001; REQ-001, REQ-003, REQ-005 | Reject ambiguity/unapproved contracts; verify observations offline with clause trace | [MVP baseline](requirements/MVP_SCOPE.md) |
 | DEV-002 | Add deterministic scenarios, trusted Python adapter and replay evidence | P0 | COMPLETED | DEV-001; REQ-002, REQ-004 | Boundary/invalid cases, discrepancy report, fix retest and explicit trust warning | [Build evidence](../competition/lifecycle/03-BUILD.md), [test evidence](../competition/lifecycle/04-TEST.md) |
-| TST-001 | Validate product controls, privacy and target Mac behavior | P0 | IN_PROGRESS | DEV-001, DEV-002 | Meaningful unit/integration tests; clean/defect corpus; 16 GB Apple Silicon run and measured limits | [Phase 1 gate](research/PHASE1_GATE.md), [risk register](engineering/RISK_REGISTER.md) |
+| TST-001 | Validate product controls, privacy and Windows release behavior | P0 | IN_PROGRESS | DEV-001, DEV-002 | Meaningful unit/integration tests; clean/defect corpus; Windows release-candidate run and measured limits; stakeholder review | [Windows validation](../competition/lifecycle/04-TEST.md), [risk register](engineering/RISK_REGISTER.md) |
 | OPS-001 | Package runnable release and setup evidence | P0 | IN_PROGRESS | DEV-001, DEV-002, TST-001 | Reproducible setup, smoke demo, versioned release and evidence pack | `CMP-014`–`CMP-015`; [roadmap](ROADMAP.md) |
 
 ## Task detail template

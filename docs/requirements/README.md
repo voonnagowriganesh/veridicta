@@ -1,6 +1,6 @@
 # Requirements workspace
 
-Status: `IN_PROGRESS`. The [Phase 1 MVP baseline](MVP_SCOPE.md) specifies the first release's intended behavior, exclusions, and Phase 2 gates. The developer's synthetic discount/refund examples are research inputs, not approved customer policies. Product implementation and validation have not begun.
+Status: `IN_PROGRESS`. The [product vision reconciliation](PRODUCT_VISION_RECONCILIATION.md) and [feature matrix](PRODUCT_SCOPE_MATRIX.md) record the scope audit. The [approved direction and feasibility plan](../research/OPTION_B_FEASIBILITY.md) supersede the historical priorities. The [Phase 1 baseline](MVP_SCOPE.md) records the historical first-release proposal and Phase 2 gates. The developer supplied discount/refund examples as synthetic research inputs. The [test evidence](../../competition/lifecycle/04-TEST.md) records the validation of the current foundation.
 
 ## Records to create as evidence develops
 

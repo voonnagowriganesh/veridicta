@@ -1,5 +1,7 @@
 # Veridicta delivery roadmap
 
+**Conditional Option B is approved as the target, with A as the release floor.** The [updated feasibility roadmap](research/OPTION_B_FEASIBILITY.md#benchmark-and-conditional-roadmap) governs the next checkpoint. The historical sequence below reflects the previous baseline.
+
 Status: `IN_PROGRESS`. Dates below are developer-confirmed planning dates, except the **estimated official submission date**, which follows the form's “within one month of your workshop date” wording. The official cutoff time and time zone are `UNKNOWN`; do not infer them. The hard internal submission deadline is **2026-12-27**.
 
 | Milestone | Date / window | Gate and outcome | Current status |
@@ -7,7 +9,7 @@ Status: `IN_PROGRESS`. Dates below are developer-confirmed planning dates, excep
 | Workshop attendance | 2026-11-28 | Developer-confirmed date for deadline calculation | CONFIRMED_BY_DEVELOPER |
 | Project initiation / Phase 0 | 2026-12-02 | Governance and official-form reconciliation | COMPLETED |
 | Phase 1 research and scope decision | 2026-12-03 | Sourced problem/competitor/feasibility findings; narrow MVP baseline and exclusions | COMPLETED; [gate](research/PHASE1_GATE.md) and [ADR-0001](architecture/ADR-0001-first-release-boundary.md) |
-| Phase 2 implementation and validation | Start after Phase 1 | Build one contract-to-evidence workflow, tests and target Mac validation | IN_PROGRESS; DEV-001 and DEV-002 complete, Windows validation passed |
+| Phase 2 implementation and validation | Start after Phase 1 | Build one contract-to-evidence workflow, tests and Windows release validation | IN_PROGRESS; DEV-001 and DEV-002 complete, Windows validation passed |
 | Product development complete | By 2026-12-24 | Functional local-first MVP, executable tests, reproducible setup, evidence | NOT_STARTED |
 | Final review, testing, docs, submission readiness | 2026-12-25 to 2026-12-26 | Validate product, security/privacy, release, eight stages, links, and claims | NOT_STARTED |
 | Final submission / hard internal deadline | 2026-12-27 | Submit complete form with public repo, pack, and runnable release or live URL | NOT_STARTED |
@@ -15,13 +17,26 @@ Status: `IN_PROGRESS`. Dates below are developer-confirmed planning dates, excep
 
 From project initiation on 2026-12-02 through the product target on December 24 there are **23 calendar dates** inclusive. As of 2026-12-03, **22 calendar dates** remain through December 24 inclusive, followed by two review/readiness dates and December 27 for submission. The internal submission date is one calendar date before the estimated organizer date, so the originally desired two-day buffer is not met by the final-submit milestone. Aim to be submission-ready by December 26 and submit early on December 27; seek organizer clarification on the cutoff.
 
-Phase 1 closed on 2026-12-03 with a [sourced gate record](research/PHASE1_GATE.md), [MVP baseline](requirements/MVP_SCOPE.md), and [ADR-0001](architecture/ADR-0001-first-release-boundary.md). The first release is a local contract-to-evidence workflow for recorded observations and explicitly trusted Python code. The developer's synthetic discount/refund rules guided research but remain unapproved business policies. Stakeholder review, product tests, and target Mac measurement are Phase 2 release gates. Unknown-code isolation and concurrent refund scheduling are excluded from the first release; their risks and future work remain documented.
+Phase 1 closed on 2026-12-03 with a [sourced gate record](research/PHASE1_GATE.md), [MVP baseline](requirements/MVP_SCOPE.md), and [ADR-0001](architecture/ADR-0001-first-release-boundary.md). The first release is a local contract-to-evidence workflow for recorded observations and explicitly trusted Python code. The developer's synthetic discount/refund rules guided research but remain unapproved business policies. Stakeholder review, product tests, and Windows measurements are Phase 2 release gates. Unknown-code isolation and concurrent refund scheduling are excluded from the first release; their risks and future work remain documented.
 
 ## Priority order for the selected MVP
 
 1. Implement [REQ-001 through REQ-006](requirements/MVP_SCOPE.md) as one reliable end-to-end workflow with reproducible evidence and clear limits.
-2. Validate it with stakeholder review, clean and defective controls, a target Mac run, and a public-safe sample from two unrelated domains.
+2. Validate it with stakeholder review, clean and defective controls, a Windows release-candidate run, and a public-safe sample from two unrelated domains.
 3. Maintain tests, security/privacy review, runnable release, setup instructions, and evidence for all eight mandatory lifecycle stages as part of delivery.
 4. Add optional `@codex review`, scheduled tasks, skills, GitHub Actions, extra interfaces, or model features only when they improve engineering and do not threaten the required product and evidence.
 
 Do not compromise core functionality, security, testing, reproducibility, or mandatory organizer requirements to fit optional features. Revisit scope and remaining calendar dates after Phase 1 approval and at each major gate; record any risk-driven change in [tasks](TASKS.md), [state](../PROJECT_STATE.md), and [risk register](engineering/RISK_REGISTER.md). A runnable release is the preferred submission path for a local-first product; a live site is optional.
+
+## Delivery order
+
+MCP, API, and dashboard ideas were recorded in the [participant brief](../competition/PARTICIPANT_BRIEF.md) and [architecture workspace](architecture/README.md). The initial release boundary remains the [local CLI](architecture/ADR-0001-first-release-boundary.md). The sequence below proposes how the same verification engine can reach additional users after the Windows release.
+
+| Order | Delivery | Scope and readiness |
+| --- | --- | --- |
+| 1 | Windows CLI and runnable `.pyz` | Implemented and tested on Windows. Complete stakeholder review, version the artifact, and publish with setup and replay instructions. |
+| 2 | Local MCP integration | Planned. Expose contract validation, generation, and recorded-observation verification to a compatible client. Check client interoperability and keep execution authority explicit. |
+| 3 | Local API | Proposed. Add only when there is a consumer that needs programmatic integration. Reuse the contract and report schemas and verify request validation and local-only defaults. |
+| 4 | Dashboard | Proposed. Use the same reports to review coverage, trace a discrepancy to its clause, and inspect replay results. Validate with reviewers before release. |
+
+macOS is a separate compatibility milestone and can be evaluated when suitable hardware is available. The initial release remains Windows-first.

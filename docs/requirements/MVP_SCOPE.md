@@ -29,7 +29,7 @@ The implementation language baseline is Python 3.11+ with a standard-library cor
 
 ## Release gates carried into Phase 2
 
-1. Reproduce installation, unit tests, and sample run on 16 GB Apple Silicon and record wall time and process memory. Python's macOS support [S-018](../research/SOURCE_REGISTER.md) is not a substitute for this run.
+1. Reproduce setup, unit tests, and sample run on Windows and record wall time and peak process working set. Validate macOS separately before adding platform support.
 2. Compare generated cases with hand-written tests on clean and seeded-defect controls; record false positives and actual detection without extrapolating from tiny fixtures.
 3. Validate the local trust warning and prevent unapproved contract execution; review output for secrets and personal data.
 4. Give an independent stakeholder the source clause, ambiguity list, candidate contract and report for review. Revise scope if the workflow is unusable. No actual customer policy is needed.

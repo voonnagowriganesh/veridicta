@@ -47,7 +47,7 @@ python -B scripts/build_release.py dist/veridicta.pyz
 python -B dist/veridicta.pyz verify examples/leave-contract.json examples/leave-observations.json
 ```
 
-The zipapp requires Python 3.11+. The example command intentionally exits 1. A versioned release remains pending target-platform validation.
+The zipapp requires Python 3.11+. The example command intentionally exits 1. Windows is the first release target. The Windows candidate has passed the local checks; the versioned release is pending review. See the [delivery order](docs/ROADMAP.md#delivery-order) for MCP, API, and dashboard plans.
 
 ## Repository layout
 

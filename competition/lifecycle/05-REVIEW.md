@@ -2,6 +2,8 @@
 
 Stage status: `IN_PROGRESS`. Phase 0 received a Codex self-review; independent human review remains pending. Do not claim independent review without a separate reviewer.
 
+**RES-002 scope review (2026-12-03).** Compared the initial Git vision, current developer vision, Phase 1 decisions, product source, tests, and primary research. The [audit](../../docs/requirements/PRODUCT_VISION_RECONCILIATION.md) records where the scope narrowed, supporting evidence and open approvals. Developer approved conditional B with A as the floor. Architecture and stakeholder review remain pending. [Decision and gate record](../../docs/research/OPTION_B_FEASIBILITY.md).
+
 Organizer mapping: `CMP-010`, `CMP-016`–`CMP-018`; optional `CMP-019` only if useful and actually exercised. Final review window: 2026-12-25–26.
 
 | Field | GOV-001 record |

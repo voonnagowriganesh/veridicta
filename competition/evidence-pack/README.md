@@ -7,6 +7,8 @@
 | Question | Record |
 | --- | --- |
 | What is the project and current state? | [Project README](../../README.md), [project state](../../PROJECT_STATE.md) |
+| How was product scope reconciled? | [Audit and scope proposal](../../docs/requirements/PRODUCT_VISION_RECONCILIATION.md), [feature matrix](../../docs/requirements/PRODUCT_SCOPE_MATRIX.md). Conditional Option B approved |
+| What was approved and what is next? | [Conditional Option B and feasibility handoff](../../docs/research/OPTION_B_FEASIBILITY.md). Architecture review remains open |
 | What does the submission form require? | [Rules and source provenance](../COMPETITION_RULES.md), [22-row compliance matrix](../COMPLIANCE_MATRIX.md) |
 | How does evidence connect to work? | [Evidence index](../EVIDENCE_INDEX.md), [task tracker](../../docs/TASKS.md), [requirement traceability](../COMPLIANCE_MATRIX.md) |
 | Which Codex capabilities were actually used? | [Codex usage log](../CODEX_USAGE_LOG.md) |

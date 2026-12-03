@@ -1,5 +1,7 @@
 # 02 — Plan
 
+**RES-003.** Conditional B and the Option A floor were approved by the developer. See [feasibility gates, effort and dependencies](../../docs/research/OPTION_B_FEASIBILITY.md). Architecture remains open.
+
 Stage status: `IN_PROGRESS`. This records Phase 0 planning and initial Phase 1 feasibility planning.
 
 Organizer mapping: `CMP-003`, `CMP-004`, and `CMP-010`. The developer confirmed attendance on 2026-11-28 and the [internal roadmap](../../docs/ROADMAP.md); official cutoff time/zone remain unknown. Product architecture and MVP plan await feasibility evidence and a scope decision.

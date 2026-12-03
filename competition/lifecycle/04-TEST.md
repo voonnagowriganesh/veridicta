@@ -1,8 +1,10 @@
 # 04 — Test
 
-Stage status: `IN_PROGRESS` for synthetic experiment tests. No product tests or benchmarks exist. Phase 0 documentation validation is recorded under Document and Review.
+Stage status: `IN_PROGRESS`. Research tests, product integration tests and synthetic measurements are recorded below. Phase 0 documentation validation is recorded under Document and Review.
 
 Organizer mapping: `CMP-009`, `CMP-010`. Executable product tests and observed results are mandatory evidence; a test plan alone is insufficient. Protect the 2026-12-25–26 final validation window.
+
+**RES-002 audit rerun (2026-12-03).** Seven product tests and five research tests passed. The probe benchmark took 1.079 seconds for 22,000 evaluations with 3,000 seeded discrepancies and 10,904 bytes of peak traced Python allocations. The [test audit](../../docs/requirements/PRODUCT_VISION_RECONCILIATION.md#3-implementation-and-test-audit) lists individual checks and limits. Developer review pending.
 
 Future entry template: task ID; objective; Codex capabilities actually used; input artifacts; output artifacts; test environment and commands; actual results and failures; findings and limitations; associated Git commit; PR reference; evidence links; human approval status. Identify the oracle, reproducibility conditions, and gaps. A passing check is not proof of bug-free software.
 
@@ -16,10 +18,10 @@ Objective: test reused contract evaluator and measure a tiny local workload. Env
 
 ## DEV-001 recorded-observation checks
 
-On Windows with Python 3.11.9, three CLI integration tests and five Phase 1 tests passed. The integration tests exercised repeatable output, a seeded discrepancy and corrected observations, missing or stale approval, unresolved rules, duplicate clauses, unsupported operators, and boolean input in an integer field. The sample returns exit code 1 and traces the discrepancy to `L-OVER-BALANCE`. See the [handoff commands](../../PROJECT_STATE.md#clone-and-continue-from-another-laptop). The target Mac run and broader product checks remain under TST-001.
+On Windows with Python 3.11.9, three CLI integration tests and five Phase 1 tests passed. The integration tests exercised repeatable output, a seeded discrepancy and corrected observations, missing or stale approval, unresolved rules, duplicate clauses, unsupported operators, and boolean input in an integer field. The sample returns exit code 1 and traces the discrepancy to `L-OVER-BALANCE`. See the [handoff commands](../../PROJECT_STATE.md#clone-and-continue-from-another-laptop). This entry records DEV-001; the current Windows release criteria are below.
 
 ## DEV-002 and TST-001 Windows checks
 
 Windows with Python 3.11.9 passed seven product integration tests and five Phase 1 tests. Generated leave and discount controls produced zero discrepancies for the correct targets and one and two respectively for the seeded defects. The integration tests replayed one finding per domain and retested each against the correct target. They also confirmed exact threshold sampling, repeatable output, missed-clause reporting, and rejection before target loading when trust or approval is missing. A local zipapp smoke test verified exit codes 0, 1 and 2 and replayed the recorded leave discrepancy.
 
-For target validation, run the [release-candidate checks](../../README.md#build-and-check-a-release-candidate) and the two trusted controls on a 16 GB Apple Silicon machine. Record the macOS version, Python version, CPU and RAM details, wall time and peak process memory. Have a stakeholder review the source clauses, resolved assumptions and report in one synthetic domain. Record their feedback before the release decision.
+Windows is the first release target. On Windows build 26300 (AMD64) with Python 3.11.9, all seven product and five research tests passed again. A fresh zipapp detected both seeded discount discrepancies and exited 1. One instrumented run measured 0.0984 seconds for archive invocation and a peak process working set of 20,815,872 bytes, including the Python harness. This is a synthetic sample and a single timing. Have a stakeholder review the source clauses, resolved assumptions and report in one synthetic domain, then record their feedback before publication. Validate macOS before advertising macOS support.
