@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "synthetic-discount",
+  "version": "1",
+  "approval": {"status": "approved", "reviewer": "Synthetic example reviewer", "version": "1"},
+  "assumptions": ["Subtotals are expressed in whole cents."],
+  "unresolved": [],
+  "rule_order": "first_match",
+  "fields": {"subtotal_cents": "int", "vip": "bool"},
+  "rules": [
+    {
+      "id": "D-INVALID",
+      "source": {"text": "Return -1 for a negative subtotal.", "locator": "Synthetic discount example, clause 1"},
+      "when": [{"field": "subtotal_cents", "op": "lt", "value": 0}],
+      "outcome": -1
+    },
+    {
+      "id": "D-VIP",
+      "source": {"text": "VIP customers receive 20 percent at or above 10000 cents.", "locator": "Synthetic discount example, clause 2"},
+      "when": [{"field": "vip", "op": "eq", "value": true}, {"field": "subtotal_cents", "op": "gte", "value": 10000}],
+      "outcome": 20
+    },
+    {
+      "id": "D-STANDARD",
+      "source": {"text": "Remaining customers receive 10 percent at or above 10000 cents.", "locator": "Synthetic discount example, clause 3"},
+      "when": [{"field": "subtotal_cents", "op": "gte", "value": 10000}],
+      "outcome": 10
+    },
+    {
+      "id": "D-DEFAULT",
+      "source": {"text": "Otherwise there is no discount.", "locator": "Synthetic discount example, clause 4"},
+      "when": [],
+      "outcome": 0
+    }
+  ]
+}

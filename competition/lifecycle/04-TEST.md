@@ -17,3 +17,9 @@ Objective: test reused contract evaluator and measure a tiny local workload. Env
 ## DEV-001 recorded-observation checks
 
 On Windows with Python 3.11.9, three CLI integration tests and five Phase 1 tests passed. The integration tests exercised repeatable output, a seeded discrepancy and corrected observations, missing or stale approval, unresolved rules, duplicate clauses, unsupported operators, and boolean input in an integer field. The sample returns exit code 1 and traces the discrepancy to `L-OVER-BALANCE`. See the [handoff commands](../../PROJECT_STATE.md#clone-and-continue-from-another-laptop). The target Mac run and broader product checks remain under TST-001.
+
+## DEV-002 and TST-001 Windows checks
+
+Windows with Python 3.11.9 passed seven product integration tests and five Phase 1 tests. Generated leave and discount controls produced zero discrepancies for the correct targets and one and two respectively for the seeded defects. The integration tests replayed one finding per domain and retested each against the correct target. They also confirmed exact threshold sampling, repeatable output, missed-clause reporting, and rejection before target loading when trust or approval is missing. A local zipapp smoke test verified exit codes 0, 1 and 2 and replayed the recorded leave discrepancy.
+
+For target validation, run the [release-candidate checks](../../README.md#build-and-check-a-release-candidate) and the two trusted controls on a 16 GB Apple Silicon machine. Record the macOS version, Python version, CPU and RAM details, wall time and peak process memory. Have a stakeholder review the source clauses, resolved assumptions and report in one synthetic domain. Record their feedback before the release decision.

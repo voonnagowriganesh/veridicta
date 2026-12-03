@@ -4,9 +4,12 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import platform
 import sys
 
 from .contracts import validate_contract
+from .scenarios import generate
+from .trusted import collect
 from .verification import verify
 
 
@@ -36,7 +39,7 @@ def read_json(path):
 def main(argv=None):
     parser = argparse.ArgumentParser(
         prog="veridicta",
-        description="Verify local JSON data without executing candidate code.",
+        description="Verify recorded local data or explicitly trusted Python code.",
         epilog="Approval is a local reviewer attestation. Reports include input and source text.",
     )
     commands = parser.add_subparsers(dest="command", required=True)
@@ -45,15 +48,42 @@ def main(argv=None):
     recorded = commands.add_parser("verify", help="compare recorded JSON observations locally")
     recorded.add_argument("contract", type=Path)
     recorded.add_argument("observations", type=Path)
+    recorded.add_argument("--case", help="report only this observation ID")
+    generated = commands.add_parser("generate", help="derive deterministic scenarios from a contract")
+    generated.add_argument("contract", type=Path)
+    trusted = commands.add_parser("run", help="execute a trusted local Python function")
+    trusted.add_argument("contract", type=Path)
+    trusted.add_argument("target", type=Path)
+    trusted.add_argument("function")
+    trusted.add_argument("--trust-local-code", action="store_true", required=True)
+    trusted.add_argument("--case", help="run only this generated scenario ID")
     args = parser.parse_args(argv)
     try:
         contract, digest = read_json(args.contract)
         validate_contract(contract)
         report = {"contract_id": contract["id"], "contract_version": contract["version"],
                   "contract_sha256": digest}
-        if args.command == "verify":
-            observations, _ = read_json(args.observations)
-            results = verify(contract, observations)
+        if args.command == "generate":
+            report.update(generate(contract))
+        elif args.command in {"verify", "run"}:
+            if args.command == "verify":
+                observations, input_hash = read_json(args.observations)
+                results = verify(contract, observations)
+                results = select_case(results, args.case)
+                replay = ["verify", str(args.contract), str(args.observations)]
+                report["observations_sha256"] = input_hash
+            else:
+                generated_cases = generate(contract)
+                scenarios = select_case(generated_cases["scenarios"], args.case)
+                observations, target_hash = collect(args.target, args.function, scenarios)
+                results = verify(contract, observations)
+                replay = ["run", str(args.contract), str(args.target), args.function, "--trust-local-code"]
+                report["target_sha256"] = target_hash
+                report["clauses_without_scenarios"] = generated_cases["clauses_without_scenarios"]
+            launcher = [sys.argv[0]] if Path(sys.argv[0]).suffix == ".pyz" else ["-m", "veridicta"]
+            for result in results:
+                result["replay_args"] = [*launcher, *replay, "--case", result["id"]]
+            report["environment"] = {"platform": platform.system(), "python": platform.python_version()}
             report["results"] = results
             report["discrepancies"] = sum(not row["match"] for row in results)
         print(json.dumps(report, sort_keys=True))
@@ -61,3 +91,12 @@ def main(argv=None):
     except (OSError, ValueError) as exc:
         print(f"veridicta: {exc}", file=sys.stderr)
         return 2
+
+
+def select_case(rows, case):
+    if case is None:
+        return rows
+    selected = [row for row in rows if row["id"] == case]
+    if not selected:
+        raise ValueError(f"unknown case {case!r}")
+    return selected

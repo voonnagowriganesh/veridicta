@@ -4,7 +4,7 @@
 
 Veridicta is a proposed local-first, evidence-driven software assurance platform. Its aim is to challenge software implementations against approved business intent and produce reproducible verification evidence. It is intended for human-written and AI-generated software.
 
-**Status: Phase 2 in progress.** [Phase 1 research](docs/research/PHASE1_GATE.md) established the [MVP baseline](docs/requirements/MVP_SCOPE.md). The current CLI validates a local contract and verifies recorded observations. Verification will never be represented as a guarantee that software is bug-free.
+**Status: Phase 2 in progress.** [Phase 1 research](docs/research/PHASE1_GATE.md) established the [MVP baseline](docs/requirements/MVP_SCOPE.md). The CLI validates local contracts, generates boundary scenarios, and reports clause-linked discrepancies with single-case replay. Verification will never be represented as a guarantee that software is bug-free.
 
 This is an independent open-source project being prepared for the OpenAI and GeeksforGeeks Build with Codex Challenge. The developer-supplied [submission instructions](competition/COMPETITION_RULES.md) establish mandatory deliverables; the separate judging weights remain provisional. The hard internal submission deadline is **27 December 2026**. The target is a useful solo-developer MVP, with scope chosen through evidence rather than the breadth of the initial concept.
 
@@ -25,12 +25,37 @@ Exit status `0` indicates valid input with no discrepancies, `1` indicates discr
 
 Schema version 1 evaluates the first matching rule. Conditions in a rule must all match, and the final rule provides the fallback. Integer fields support `eq`, `gt`, `gte`, `lt`, and `lte`. Boolean fields support `eq`. Comparisons accept a literal of the field's declared type or a field of the same type. Outcomes are strings, integers, or booleans. Record rule priority and resolve open questions before attesting to the contract version. Approval is a local reviewer attestation. Reports include inputs, outputs, source text, and locators, so use public-safe sample data when sharing them.
 
+## Generate, verify, and replay
+
+```sh
+python -B -m veridicta generate examples/discount-contract.json
+python -B -m veridicta run examples/discount-contract.json examples/trusted_targets.py discount_defect --trust-local-code
+```
+
+The defective discount example returns exit status 1 with two discrepancies at 10,000 cents. For a single-case replay, invoke `python` with the report row's `replay_args` from the same working directory. Switch the callable to `discount_correct` to retest that input against the corrected implementation. The report records the contract hash, source clause, inputs, expected and observed values, environment, and the target or observations hash. Compare those hashes when reviewing a replay.
+
+The generator probes integer boundaries and both boolean values. It lists clauses that no generated scenario reached so a reviewer can investigate whether the rule is shadowed or the grid missed it. That list reflects sampled coverage. The grid is limited to 10,000 cases. Generated wrong-type examples describe verifier rejection and are separate from valid inputs passed to trusted targets.
+
+Only run a Python file you trust. It executes with your user permissions and can read files and contact the network. Use recorded observations to compare outputs without loading a target.
+
+## Build and check a release candidate
+
+```sh
+python -B -m unittest discover -s tests -v
+python -B -m unittest discover -s experiments -v
+python -B scripts/build_release.py dist/veridicta.pyz
+python -B dist/veridicta.pyz verify examples/leave-contract.json examples/leave-observations.json
+```
+
+The zipapp requires Python 3.11+. The example command intentionally exits 1. A versioned release remains pending target-platform validation.
+
 ## Repository layout
 
 | Folder | Contents |
 | --- | --- |
 | `veridicta/` | Product package with the CLI, contract validation, and recorded-observation verification |
 | `tests/` | Product integration tests |
+| `scripts/` | Standalone release-candidate builder |
 | `examples/` | Synthetic contracts and observation files for the CLI |
 | `experiments/` | Phase 1 research probes, fixtures, and tests |
 | `docs/` | Requirements, architecture, research, and delivery plans |

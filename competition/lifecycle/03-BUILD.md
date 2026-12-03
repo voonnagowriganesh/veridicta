@@ -19,3 +19,7 @@ Objective: test whether the same research evaluator handles a non-commerce decis
 The standard-library CLI validates schema version 1, checks a reviewer attestation for the contract version, and evaluates ordered rules against recorded observations. It emits clause provenance, the contract hash, inputs, and expected and observed outcomes. The [synthetic leave example](../../README.md#run-the-recorded-observation-example) reproduces a discrepancy for an over-balance request. No candidate code runs during this workflow.
 
 Three CLI integration tests and five Phase 1 tests passed on Windows with Python 3.11.9. Deterministic generation, trusted-callable execution, and target Mac validation remain pending.
+
+## DEV-002 deterministic scenarios and replay
+
+The CLI samples integer boundaries and boolean values, reports which clauses lack a generated case, and accepts explicitly trusted local Python targets. Reports carry case-specific replay arguments and hashes for the contract and observations or target. The [README](../../README.md#generate-verify-and-replay) demonstrates two synthetic domains and how to retest a fix.

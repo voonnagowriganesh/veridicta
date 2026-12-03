@@ -8,6 +8,20 @@ def condition_matches(condition, inputs):
     return OPERATORS[condition["op"]](inputs[condition["field"]], right)
 
 
+def matching_rule(contract, inputs):
+    return next(
+        rule for rule in contract["rules"]
+        if all(condition_matches(condition, inputs) for condition in rule["when"])
+    )
+
+
+def validate_inputs(contract, inputs, case):
+    require_keys(inputs, tuple(contract["fields"]), f"{case} input")
+    for field, kind in contract["fields"].items():
+        if type(inputs[field]) is not FIELD_TYPES[kind]:
+            raise ValueError(f"{case} input field {field!r} has the wrong type")
+
+
 def verify(contract, observations):
     if not isinstance(observations, list) or not observations:
         raise ValueError("observations must be a nonempty list")
@@ -21,15 +35,11 @@ def verify(contract, observations):
             raise ValueError(f"duplicate observation id {case!r}")
         seen.add(case)
         inputs = row["input"]
-        require_keys(inputs, tuple(contract["fields"]), f"{case} input")
-        for field, kind in contract["fields"].items():
-            if type(inputs[field]) is not FIELD_TYPES[kind]:
-                raise ValueError(f"{case} input field {field!r} has the wrong type")
+        validate_inputs(contract, inputs, case)
         observed = row["observed"]
         if type(observed) not in OUTCOME_TYPES:
             raise ValueError(f"{case} has an unsupported observed outcome")
-        rule = next(rule for rule in contract["rules"]
-                    if all(condition_matches(condition, inputs) for condition in rule["when"]))
+        rule = matching_rule(contract, inputs)
         expected = rule["outcome"]
         results.append({
             **row,
