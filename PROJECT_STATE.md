@@ -15,6 +15,7 @@ Veridicta aims to provide local-first, evidence-driven business intent assurance
 - Repository at inspection: `docs/project-foundation`, clean, initial commit `6d96d3c`; remote `origin`; branch has no upstream. No product code or test commands existed.
 - Phase 0 changes are approved for commit and push to `docs/project-foundation`; no merge or Phase 1 research is authorized by that approval.
 - Foundation commit `07b46d3` was pushed to `origin/docs/project-foundation` on 2026-12-03. The branch tracks `origin/docs/project-foundation`; inspect Git for later commits and current sync status.
+- Phase 1 research and trusted synthetic probe were published in commit `562de09` to `origin/docs/project-foundation` on 2026-12-03. The branch matched its remote after that push. This is not a product release, scope decision, or default-branch merge.
 
 ## Decisions and assumptions
 
