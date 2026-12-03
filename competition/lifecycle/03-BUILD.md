@@ -9,3 +9,7 @@ Future entry template: task ID; objective; Codex capabilities actually used; inp
 ## POC-001 — trusted synthetic contract probe
 
 Objective: test whether explicit rule priority can yield a traceable discrepancy. Capabilities: code generation, terminal execution, debugging, documentation. Input: [Phase 1 candidate](../../docs/research/PHASE1_DISCOVERY.md). Output: [experiment](../../experiments/README.md) with two synthetic contracts and trusted correct/seeded-defect controls. Actual result: 11 cases, zero correct-control discrepancies, three seeded-defect discrepancies. Limitation: no candidate-code execution, generated cases, product integration, or accepted architecture. Commit: `562de09`; PR: none. Human approval: Phase 1 work and push explicitly authorized.
+
+## POC-002 — unrelated fixture and comparison scripts
+
+Objective: test whether the same research evaluator handles a non-commerce decision and compare existing generation. Capabilities: code generation and terminal execution. Output: [HR leave fixture and scripts](../../experiments/README.md), [feasibility record](../../docs/research/PHASE1_FEASIBILITY.md). Result: five-case leave rule produced no correct-control discrepancies and one seeded over-balance discrepancy; Hypothesis found the discount threshold at 10,000 cents. Limit: still a trusted synthetic probe, not product implementation or evidence of all-domain support. Commit/PR: pending publication; no PR. Human authorization: Phase 1 completion requested.

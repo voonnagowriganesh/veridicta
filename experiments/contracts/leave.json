@@ -1,0 +1,18 @@
+{
+  "id": "synthetic-leave",
+  "fields": {"requested_days": "int", "balance_days": "int", "manager_approved": "bool"},
+  "rules": [
+    {"id": "L-INVALID", "when": [{"field": "requested_days", "op": "lt", "value": 0}], "outcome": "invalid"},
+    {"id": "L-NO-BALANCE", "when": [{"field": "balance_days", "op": "lt", "value": 0}], "outcome": "invalid"},
+    {"id": "L-OVER-BALANCE", "when": [{"field": "requested_days", "op": "gt", "value_field": "balance_days"}], "outcome": "deny"},
+    {"id": "L-NO-APPROVAL", "when": [{"field": "manager_approved", "op": "eq", "value": false}], "outcome": "deny"},
+    {"id": "L-DEFAULT", "when": [], "outcome": "approve"}
+  ],
+  "cases": [
+    {"id": "negative-request", "input": {"requested_days": -1, "balance_days": 5, "manager_approved": true}},
+    {"id": "negative-balance", "input": {"requested_days": 2, "balance_days": -1, "manager_approved": true}},
+    {"id": "over-balance", "input": {"requested_days": 6, "balance_days": 5, "manager_approved": true}},
+    {"id": "no-approval", "input": {"requested_days": 2, "balance_days": 5, "manager_approved": false}},
+    {"id": "approved", "input": {"requested_days": 2, "balance_days": 5, "manager_approved": true}}
+  ]
+}

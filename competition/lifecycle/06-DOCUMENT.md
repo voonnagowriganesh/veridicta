@@ -1,6 +1,6 @@
 # 06 — Document
 
-Stage status: `IN_PROGRESS`. Phase 0 documentation is being prepared and validated.
+Stage status: `IN_PROGRESS`. Phase 0 is published; Phase 1 research and scope records are prepared. Product setup documentation remains for Phase 2.
 
 Organizer mapping: `CMP-008`, `CMP-010`–`CMP-013`, `CMP-015`. The [evidence pack](../evidence-pack/README.md) links these source-of-truth records; setup instructions must be validated against the future product.
 
@@ -29,3 +29,7 @@ Objective: preserve supplied workshop summary while keeping original organizer r
 ## GOV-004 — official-form reconciliation
 
 Objective: provide a public-safe judge entry and source-backed requirement map. Capabilities: documentation, planning, terminal execution. Inputs: developer-supplied original submission text and dates, earlier Phase 0 files. Outputs: [evidence-pack entry](../evidence-pack/README.md), [rules](../COMPETITION_RULES.md), [compliance matrix](../COMPLIANCE_MATRIX.md), [roadmap](../../docs/ROADMAP.md), and [risk register](../../docs/engineering/RISK_REGISTER.md). Validation: 22 unique CMP IDs (18 mandatory, four encouraged); 33 Markdown files/zero broken local links; `git diff --check` clean; secret/personal-path scan zero matches. Limitation: live form not independently checked; cutoff time/zone and judging weights unknown. Commit/PR: none. Human approval: changes authorized, commit/push pending.
+
+## RES-001 — Phase 1 research and handoff
+
+Objective: publish sourced research, decision and reproducible resumption steps. Capabilities: documentation and terminal validation. Outputs: [Phase 1 gate](../../docs/research/PHASE1_GATE.md), [MVP scope](../../docs/requirements/MVP_SCOPE.md), [ADR-0001](../../docs/architecture/ADR-0001-first-release-boundary.md), [single tracked handoff](../../PROJECT_STATE.md), updated [task tracker](../../docs/TASKS.md) and [evidence pack](../evidence-pack/README.md). Validation and limitations: [daily progress](../DAILY_PROGRESS.md); target Mac and stakeholder review remain Phase 2 gates. Commit/PR: pending publication; no PR. Human authorization: Phase 1 completion requested.

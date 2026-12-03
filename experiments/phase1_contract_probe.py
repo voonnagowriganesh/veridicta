@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parent
 OPERATORS = {
     "eq": lambda actual, value: actual == value,
     "gte": lambda actual, value: actual >= value,
+    "gt": lambda actual, value: actual > value,
     "lt": lambda actual, value: actual < value,
     "lte": lambda actual, value: actual <= value,
 }
@@ -35,7 +36,12 @@ def validate_contract(contract):
             if condition["field"] not in fields or condition["op"] not in OPERATORS:
                 raise ValueError("unknown field or operator")
             kind = fields[condition["field"]]
-            if type(condition["value"]) is not (int if kind == "int" else bool):
+            if ("value" in condition) == ("value_field" in condition):
+                raise ValueError("condition needs exactly one comparison value")
+            if "value_field" in condition:
+                if fields.get(condition["value_field"]) != kind:
+                    raise ValueError("comparison field has invalid type")
+            elif type(condition["value"]) is not (int if kind == "int" else bool):
                 raise ValueError("condition value has invalid type")
             if kind == "bool" and condition["op"] != "eq":
                 raise ValueError("only equality is supported for booleans")
@@ -54,7 +60,10 @@ def expected_for(contract, values):
     for rule in contract["rules"]:
         if all(
             OPERATORS[condition["op"]](
-                values[condition["field"]], condition["value"]
+                values[condition["field"]],
+                values[condition["value_field"]]
+                if "value_field" in condition
+                else condition["value"],
             )
             for condition in rule["when"]
         ):

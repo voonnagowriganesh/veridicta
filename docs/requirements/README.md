@@ -1,6 +1,6 @@
 # Requirements workspace
 
-Status: `NOT_STARTED`. The [README](../../README.md) states a preliminary product vision, not approved product requirements. Phase 1 should validate users, problem, and scope before implementation.
+Status: `IN_PROGRESS`. The [Phase 1 MVP baseline](MVP_SCOPE.md) specifies the first release's intended behavior, exclusions, and Phase 2 gates. The developer's synthetic discount/refund examples are research inputs, not approved customer policies. Product implementation and validation have not begun.
 
 ## Records to create as evidence develops
 
@@ -17,4 +17,4 @@ Status: `NOT_STARTED`. The [README](../../README.md) states a preliminary produc
 
 `REQ-###` — title; status; source IDs; stakeholder; priority; assumption/risk; acceptance criteria; related task IDs; design/ADR IDs; implementation references; test IDs; evidence links; validation result. Use `UNKNOWN` when an item is not yet established. Keep a requirement's observed result separate from its intended behavior.
 
-No requirement has been approved yet. Do not interpret the proposed capability list as an implementation commitment.
+`REQ-001`–`REQ-006` are internal MVP requirements from the Phase 1 scope decision. Keep observed implementation and test results separate from these targets.

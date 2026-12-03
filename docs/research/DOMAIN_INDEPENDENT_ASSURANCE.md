@@ -1,6 +1,6 @@
 # Phase 1: domain-independent assurance research
 
-Task: `RES-001`. Date: 2026-12-03 (Asia/Calcutta). Status: `IN_PROGRESS`. Inputs: the developer's public-safe illustrative discount and refund scenarios, the [initial discovery](PHASE1_DISCOVERY.md), [bounded probe](PHASE1_POC_RESULT.md), and sources S-001 through S-014 in the [register](SOURCE_REGISTER.md). These examples are research inputs, not approved business policies or final product requirements.
+Task: `RES-001`. Date: 2026-12-03 (Asia/Calcutta). This is an underlying Phase 1 research record; the [gate](PHASE1_GATE.md) has the final disposition. Inputs: the developer's public-safe illustrative discount and refund scenarios, the [initial discovery](PHASE1_DISCOVERY.md), [bounded probe](PHASE1_POC_RESULT.md), and sources S-001 through S-014 in the [register](SOURCE_REGISTER.md). These examples are research inputs, not approved business policies or final product requirements.
 
 ## Intended workflow and authority
 
@@ -49,4 +49,4 @@ The illustrative ₹1,000 paid / two ₹700 concurrent refund requests should ne
 4. Evaluate LLM-assisted extraction only after a manual baseline. Measure unsupported clauses, ambiguity detection, reviewer correction effort, and contract-to-source traceability on synthetic inputs. No mandatory model or paid service is assumed.
 5. Establish a safe execution boundary before processing unknown code. The current trusted-only probe is insufficient; Docker defaults do not prove isolation [S-009].
 
-No architecture or MVP scope is selected by this report. The product target is 2026-12-24, with internal submission on 2026-12-27 and an `UNKNOWN` organizer cutoff. A release covering every listed domain, concurrency failure mode, and natural-language conversion is not supported by the current evidence or schedule. The next decision gate is an approved contract example and a demonstrable domain-neutral vertical slice; record any architecture choice in an ADR after that evidence.
+This report did not itself select the architecture or MVP. The subsequent [Phase 1 gate](PHASE1_GATE.md) and [ADR-0001](../architecture/ADR-0001-first-release-boundary.md) select a bounded first-release workflow. The product target is 2026-12-24, with internal submission on 2026-12-27 and an `UNKNOWN` organizer cutoff. A release covering every listed domain, concurrency failure mode, and natural-language conversion is not supported by the current evidence or schedule.

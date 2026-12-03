@@ -15,6 +15,7 @@
 | What remains unresolved? | [Risk register](../../docs/engineering/RISK_REGISTER.md), [submission checklist](../SUBMISSION_CHECKLIST.md) |
 | What has Phase 1 found so far? | [Initial discovery and feasibility gates](../../docs/research/PHASE1_DISCOVERY.md), [domain-independent analysis](../../docs/research/DOMAIN_INDEPENDENT_ASSURANCE.md), [source register](../../docs/research/SOURCE_REGISTER.md) |
 | What has Phase 1 tested? | [Bounded synthetic probe and limitations](../../docs/research/PHASE1_POC_RESULT.md), [reproducible experiment](../../experiments/README.md) |
+| What did Phase 1 decide? | [Gate and carried limits](../../docs/research/PHASE1_GATE.md), [MVP baseline](../../docs/requirements/MVP_SCOPE.md), [ADR-0001](../../docs/architecture/ADR-0001-first-release-boundary.md) |
 
 ## Lifecycle evidence
 

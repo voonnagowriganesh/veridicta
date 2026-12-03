@@ -11,4 +11,13 @@ python -B -m unittest discover -s experiments -p 'test_*.py' -v
 
 The two contracts declare ordered rules for a discount and refund decision. The first matching rule provides the expected outcome and its ID. Cases exercise thresholds, priority, and invalid values. The trusted correct controls should produce no discrepancies; the trusted seeded defects should produce discrepancies containing a case ID, input, expected and observed values, and rule ID. Repeated runs should produce identical output. `None` outcomes and malformed field types are rejected.
 
-This experiment does not generate cases, minimize failures, confirm the human contract, execute arbitrary implementations, establish a safe sandbox, or measure target hardware. See the [observed result and threat boundary](../docs/research/PHASE1_POC_RESULT.md).
+The same evaluator is also exercised against a synthetic HR leave rule, and an optional Hypothesis comparison and microbenchmark are available:
+
+```sh
+python -B experiments/phase1_cross_domain_probe.py
+python -B experiments/phase1_benchmark.py
+```
+
+`phase1_hypothesis_comparison.py` needs the optional `hypothesis==6.170.27` installed in an ignored local virtual environment. See the [feasibility record](../docs/research/PHASE1_FEASIBILITY.md) for commands and observed results.
+
+These experiments do not generate cases in Veridicta, minimize failures, confirm a human contract, execute arbitrary implementations, establish a safe sandbox, or measure target hardware. See the [initial result and threat boundary](../docs/research/PHASE1_POC_RESULT.md) and [Phase 1 gate](../docs/research/PHASE1_GATE.md).

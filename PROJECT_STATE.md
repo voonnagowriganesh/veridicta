@@ -9,11 +9,11 @@ Veridicta aims to provide local-first, evidence-driven business intent assurance
 ## Current status
 
 - Phase 0: repository foundation and official-form reconciliation under `GOV-001` through `GOV-004` completed; the developer approved commit and push on 2026-12-03. Verify publication state from Git.
-- Product implementation: `NOT_STARTED`. Phase 1 research: `IN_PROGRESS` after explicit approval on 2026-12-03. A bounded trusted-code contract probe passed; architecture, MVP scope, stack, and model selection remain unapproved.
+- Product implementation: `NOT_STARTED`. Phase 1 research and scope selection: `COMPLETED` on 2026-12-03 under `RES-001`, `POC-001`, and `POC-002`. [MVP baseline](docs/requirements/MVP_SCOPE.md) and [ADR-0001](docs/architecture/ADR-0001-first-release-boundary.md) select a local Python 3.11+ contract-to-evidence workflow. Phase 2 implementation and target-Mac validation have not started.
 - The developer supplied original [project-submission form instructions](competition/COMPETITION_RULES.md), which establish 18 mandatory requirements and four encouraged additions in the [compliance matrix](competition/COMPLIANCE_MATRIX.md). The form was not independently checked online. Separate original announcement, full rulebook (if any), and judging criteria remain pending; the 30/25/20/15/10 weights remain provisional.
 - Workshop attendance: **2026-11-28**; project initiation: **2026-12-02** (developer-confirmed). Estimated form-derived submission date: **2026-12-28**; official cutoff time and zone `UNKNOWN`. **Hard internal submission deadline: 2026-12-27**. Product work target: 2026-12-24; review/test/docs/readiness: 2026-12-25–26; submit 2026-12-27. See [roadmap](docs/ROADMAP.md) and [risks](docs/engineering/RISK_REGISTER.md).
 - Repository at inspection: `docs/project-foundation`, clean, initial commit `6d96d3c`; remote `origin`; branch has no upstream. No product code or test commands existed.
-- Phase 0 changes are approved for commit and push to `docs/project-foundation`; no merge or Phase 1 research is authorized by that approval.
+- Phase 0 approval applied to Phase 0 only. The developer separately authorized Phase 1, requested a Phase 1 push, and asked for completion and cross-laptop continuity. No default-branch merge is claimed.
 - Foundation commit `07b46d3` was pushed to `origin/docs/project-foundation` on 2026-12-03. The branch tracks `origin/docs/project-foundation`; inspect Git for later commits and current sync status.
 - Phase 1 research and trusted synthetic probe were published in commit `562de09` to `origin/docs/project-foundation` on 2026-12-03. The branch matched its remote after that push. This is not a product release, scope decision, or default-branch merge.
 
@@ -24,19 +24,19 @@ Veridicta aims to provide local-first, evidence-driven business intent assurance
 - The eight lifecycle stages are evidence categories. Templates alone do not complete a stage.
 - Official requirements must retain source provenance and take precedence over internal engineering goals for competition compliance. Record discrepancies rather than silently rewriting either.
 - Prioritize the mandatory runnable product, tests, evidence, setup, and privacy/security review before optional capabilities. Do not trade core functionality or mandatory compliance for optional features.
-- Phase 1 was approved on 2026-12-03. [Discovery](docs/research/PHASE1_DISCOVERY.md), [domain-independent analysis](docs/research/DOMAIN_INDEPENDENT_ASSURANCE.md), and a [bounded synthetic probe](docs/research/PHASE1_POC_RESULT.md) support a contract-to-counterexample workflow for further validation. Developer-supplied discount/refund rules and stakeholder roles are illustrative research inputs, not approved policies or a domain restriction. No product technology choice is approved yet.
-- No ADR has been approved. Record future decisions in [architecture](docs/architecture/README.md).
+- Phase 1 [gate](docs/research/PHASE1_GATE.md), [comparison](docs/research/COMPETITOR_COMPARISON.md), [feasibility record](docs/research/PHASE1_FEASIBILITY.md), [MVP baseline](docs/requirements/MVP_SCOPE.md), and [ADR-0001](docs/architecture/ADR-0001-first-release-boundary.md) define the selected first-release boundary and its evidence. Developer-supplied discount/refund rules and stakeholder roles are illustrative research inputs, not approved policies or a domain restriction.
+- The first release excludes unknown-code execution, concurrent refund scheduling, mandatory inference, and broad multi-language integrations. These are explicit scope decisions, not claims that the underlying problems are solved. Detailed Phase 2 architecture is still open.
 
 ## Where to resume
 
 1. Read [AGENTS.md](AGENTS.md), inspect `git status`, and review the assigned task.
 2. Review [tasks](docs/TASKS.md), [roadmap](docs/ROADMAP.md), [compliance matrix](competition/COMPLIANCE_MATRIX.md), [evidence pack](competition/evidence-pack/README.md), and [risk register](docs/engineering/RISK_REGISTER.md).
-3. Review the Phase 0 validation record in [lifecycle evidence](competition/lifecycle/06-DOCUMENT.md), [self-review](competition/lifecycle/05-REVIEW.md), and the [daily progress log](competition/DAILY_PROGRESS.md).
-4. Continue `RES-001` with review of the illustrative rules and ambiguity list, hands-on tool comparison, target-platform measurement, and candidate execution isolation. Confirm official cutoff time/zone and any separate rulebook or judging source when available.
+3. Read the [Phase 1 gate](docs/research/PHASE1_GATE.md), [MVP scope](docs/requirements/MVP_SCOPE.md), [ADR-0001](docs/architecture/ADR-0001-first-release-boundary.md), [feasibility record](docs/research/PHASE1_FEASIBILITY.md), and [daily log](competition/DAILY_PROGRESS.md). The experimental probe is research code, not the product.
+4. Start `DEV-001` from [tasks](docs/TASKS.md), then `DEV-002` and `TST-001`. Preserve the trust boundary and unresolved-rule behavior. `GOV-005` remains blocked on organizer cutoff/rulebook information.
 
 ## Clone and continue from another laptop
 
-This is the **single tracked handoff document**. After the approved Phase 0 push, clone the working branch:
+This is the **single tracked handoff document**. The current working branch is `docs/project-foundation`, tracking `origin/docs/project-foundation`. On another laptop, clone that branch:
 
 ```sh
 git clone --branch docs/project-foundation https://github.com/voonnagowriganesh/veridicta.git
@@ -44,4 +44,13 @@ cd veridicta
 git status --short --branch
 ```
 
-Then read `AGENTS.md` and this file, review the current task and [roadmap](docs/ROADMAP.md), and check [compliance](competition/COMPLIANCE_MATRIX.md) and the [evidence pack](competition/evidence-pack/README.md). Recalculate remaining calendar dates before choosing work. The default branch may not yet contain Phase 0; use `docs/project-foundation` until a merge is explicitly approved. No application dependencies or local models have been selected or installed. Keep machine-specific credentials, private form responses, and raw session logs outside the public repository; never copy them into this handoff.
+If the repository already exists on that laptop, first inspect `git status --short --branch` and preserve any local changes. On a clean checkout, use:
+
+```sh
+git fetch origin
+git switch docs/project-foundation
+git pull --ff-only origin docs/project-foundation
+git status --short --branch
+```
+
+Read `AGENTS.md`, this file, [tasks](docs/TASKS.md), [roadmap](docs/ROADMAP.md), [scope](docs/requirements/MVP_SCOPE.md), [compliance](competition/COMPLIANCE_MATRIX.md), and the [evidence pack](competition/evidence-pack/README.md). Recalculate remaining dates before work. After updating from the other laptop, commit and push reviewed changes to the same branch. Back on this laptop, inspect its local status and use `git pull --ff-only origin docs/project-foundation` on a clean checkout before resuming. If either checkout has local changes, reconcile them first; never discard them to force a pull. The default branch may not contain this work until a merge is approved. Local `.venv` and optional Hypothesis installation are ignored and must be recreated as needed; the first-release runtime baseline requires Python 3.11+ with no mandatory model. Keep machine-specific credentials, private form responses, and raw session logs outside the public repository.

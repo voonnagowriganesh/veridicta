@@ -1,6 +1,6 @@
 # Phase 1 discovery: initial evidence and feasibility gates
 
-Task: `RES-001`. Status: `IN_PROGRESS`. Accessed 2026-12-03. This is a desk-research and local-tool inventory, not user validation or an approved architecture. Organizer requirements are tracked separately in the [compliance matrix](../../competition/COMPLIANCE_MATRIX.md); provisional judging weights did not determine this scope.
+Task: `RES-001`. This was an initial in-progress snapshot accessed 2026-12-03; the final disposition is in the [Phase 1 gate](PHASE1_GATE.md). This is desk research and a local-tool inventory, not customer validation. Organizer requirements are tracked separately in the [compliance matrix](../../competition/COMPLIANCE_MATRIX.md); provisional judging weights did not determine the scope.
 
 ## Question and method
 
@@ -54,4 +54,4 @@ Local inventory on 2026-12-03: Python 3.11.8 and Node 24.12.0 respond to version
 
 ## Decision and next action
 
-No stack or architecture is approved. `RES-001` remains in progress. The [bounded probe](PHASE1_POC_RESULT.md) supports traceable discrepancies for trusted synthetic functions. Next, assess the [broader synthetic rules and ambiguities](DOMAIN_INDEPENDENT_ASSURANCE.md) with stakeholders, compare a hands-on workflow with established tools, and evaluate candidate execution isolation and target hardware. If no credible safe execution route is available by the scope gate, limit the first release to trusted local code with explicit warnings and do not describe it as an adversarial sandbox. The deadline remains 2026-12-24 for product work and 2026-12-27 for internal submission; the organizer cutoff time and zone remain `UNKNOWN`.
+At this initial snapshot, no stack or architecture was selected. The subsequent [Phase 1 gate](PHASE1_GATE.md) and [ADR-0001](../architecture/ADR-0001-first-release-boundary.md) record the selected first-release boundary. The [bounded probe](PHASE1_POC_RESULT.md) supports traceable discrepancies for trusted synthetic functions. Target Mac validation, stakeholder review, and product implementation remain later work. The deadline remains 2026-12-24 for product work and 2026-12-27 for internal submission; the organizer cutoff time and zone remain `UNKNOWN`.

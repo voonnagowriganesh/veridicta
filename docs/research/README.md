@@ -1,6 +1,6 @@
 # Research plan and index
 
-Status: `IN_PROGRESS`. Phase 1 was authorized on 2026-12-03. Record a question, source, date accessed, method, observations, uncertainty, and implication for MVP choices. Separate sourced facts from inference and avoid importing confidential material. The [discovery report](PHASE1_DISCOVERY.md), [domain-independent analysis](DOMAIN_INDEPENDENT_ASSURANCE.md), [source register](SOURCE_REGISTER.md), and [bounded probe result](PHASE1_POC_RESULT.md) record progress; they do not close `RES-001`.
+Status: `COMPLETED` for Phase 1 discovery and bounded scope selection on 2026-12-03. The [Phase 1 gate](PHASE1_GATE.md) states evidence and carried limits. The [discovery report](PHASE1_DISCOVERY.md), [domain-independent analysis](DOMAIN_INDEPENDENT_ASSURANCE.md), [competitor comparison](COMPETITOR_COMPARISON.md), [feasibility results](PHASE1_FEASIBILITY.md), [source register](SOURCE_REGISTER.md), and [initial probe](PHASE1_POC_RESULT.md) preserve the underlying work. Product validation remains in Phase 2.
 
 ## Workstreams
 

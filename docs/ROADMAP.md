@@ -6,7 +6,8 @@ Status: `IN_PROGRESS`. Dates below are developer-confirmed planning dates, excep
 | --- | --- | --- | --- |
 | Workshop attendance | 2026-11-28 | Developer-confirmed date for deadline calculation | CONFIRMED_BY_DEVELOPER |
 | Project initiation / Phase 0 | 2026-12-02 | Governance and official-form reconciliation | COMPLETED |
-| Phase 1 research and scope decision | Started 2026-12-03 | Sourced problem/competitor/feasibility findings; select narrow MVP and record exclusions | IN_PROGRESS; trusted synthetic probe passed, scope decision pending |
+| Phase 1 research and scope decision | 2026-12-03 | Sourced problem/competitor/feasibility findings; narrow MVP baseline and exclusions | COMPLETED; [gate](research/PHASE1_GATE.md) and [ADR-0001](architecture/ADR-0001-first-release-boundary.md) |
+| Phase 2 implementation and validation | Start after Phase 1 | Build one contract-to-evidence workflow, tests and target Mac validation | NOT_STARTED |
 | Product development complete | By 2026-12-24 | Functional local-first MVP, executable tests, reproducible setup, evidence | NOT_STARTED |
 | Final review, testing, docs, submission readiness | 2026-12-25 to 2026-12-26 | Validate product, security/privacy, release, eight stages, links, and claims | NOT_STARTED |
 | Final submission / hard internal deadline | 2026-12-27 | Submit complete form with public repo, pack, and runnable release or live URL | NOT_STARTED |
@@ -14,12 +15,12 @@ Status: `IN_PROGRESS`. Dates below are developer-confirmed planning dates, excep
 
 From project initiation on 2026-12-02 through the product target on December 24 there are **23 calendar dates** inclusive. As of 2026-12-03, **22 calendar dates** remain through December 24 inclusive, followed by two review/readiness dates and December 27 for submission. The internal submission date is one calendar date before the estimated organizer date, so the originally desired two-day buffer is not met by the final-submit milestone. Aim to be submission-ready by December 26 and submit early on December 27; seek organizer clarification on the cutoff.
 
-Phase 1 began on 2026-12-03 with [desk research](research/PHASE1_DISCOVERY.md). A [trusted synthetic probe](research/PHASE1_POC_RESULT.md) demonstrated traceable discrepancies. The developer supplied broader synthetic rules and a [domain-independent direction](research/DOMAIN_INDEPENDENT_ASSURANCE.md); the contract-to-counterexample workflow remains a candidate, not a selected MVP. Stakeholder review of an approved contract, untrusted-code execution safety, and target-hardware measurement remain gates before scope approval.
+Phase 1 closed on 2026-12-03 with a [sourced gate record](research/PHASE1_GATE.md), [MVP baseline](requirements/MVP_SCOPE.md), and [ADR-0001](architecture/ADR-0001-first-release-boundary.md). The first release is a local contract-to-evidence workflow for recorded observations and explicitly trusted Python code. The developer's synthetic discount/refund rules guided research but remain unapproved business policies. Stakeholder review, product tests, and target Mac measurement are Phase 2 release gates. Unknown-code isolation and concurrent refund scheduling are excluded from the first release; their risks and future work remain documented.
 
-## Priority order before scope is finalized
+## Priority order for the selected MVP
 
-1. Verify the user problem and choose the smallest useful, defensible MVP through approved Phase 1 research and feasibility checks.
-2. Build one reliable end-to-end workflow with meaningful business verification, reproducible evidence, and clear limitations. The exact mechanism remains undecided.
+1. Implement [REQ-001 through REQ-006](requirements/MVP_SCOPE.md) as one reliable end-to-end workflow with reproducible evidence and clear limits.
+2. Validate it with stakeholder review, clean and defective controls, a target Mac run, and a public-safe sample from two unrelated domains.
 3. Maintain tests, security/privacy review, runnable release, setup instructions, and evidence for all eight mandatory lifecycle stages as part of delivery.
 4. Add optional `@codex review`, scheduled tasks, skills, GitHub Actions, extra interfaces, or model features only when they improve engineering and do not threaten the required product and evidence.
 

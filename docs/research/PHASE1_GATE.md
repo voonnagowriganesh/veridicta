@@ -1,0 +1,15 @@
+# Phase 1 research gate and disposition
+
+Task: `RES-001`. Date: 2026-12-03 (Asia/Calcutta). Status: `COMPLETED` for discovery, feasibility prioritization and a bounded scope decision. This status does not mean product implementation, customer validation, target-Mac certification, competition submission or approval of the illustrative business policies is complete. The [MVP baseline](../requirements/MVP_SCOPE.md) and [ADR-0001](../architecture/ADR-0001-first-release-boundary.md) define what Phase 2 may build.
+
+| Phase 1 workstream | Evidence and conclusion | Outstanding validation moved to Phase 2 or later |
+| --- | --- | --- |
+| Problem and user | Developer supplied roles and realistic synthetic discount/refund risks; public [WooCommerce issue reports](SOURCE_REGISTER.md) show discount discrepancies can matter. User adoption is unmeasured. | Stakeholder contract/report review; no claim of customer demand |
+| Competitors and differentiation | [Comparison](COMPETITOR_COMPARISON.md) covers Hypothesis, fast-check, Schemathesis, Accordant, OPA, Porcupine and Cosmic Ray. Existing tools already find inputs, run policy tests and check concurrent histories. | Prove value of approval and clause-linked evidence in an actual workflow |
+| Academic and oracle research | [Source register](SOURCE_REGISTER.md) records metamorphic testing, controlled language and interactive formalization abstracts. An approved contract remains the authority; ambiguity blocks expectation generation. | No evaluated natural-language extraction or automatic approval |
+| Open-source ecosystem | [Comparison](COMPETITOR_COMPARISON.md) records observed licenses and integration candidates. | Dependency and redistribution review before adopting any package in release |
+| Technical feasibility | [Probe](PHASE1_POC_RESULT.md) found three seeded discrepancies with no clean-control false positives across 11 synthetic cases; [cross-domain and benchmark record](PHASE1_FEASIBILITY.md) adds HR leave and a narrow Hypothesis comparison. | Target Apple Silicon test, real workload and safe untrusted-code isolation; unknown code excluded from first release |
+| Innovation and MVP | [ADR-0001](../architecture/ADR-0001-first-release-boundary.md) selects a local, domain-neutral contract-to-evidence workflow. | Validate usability and revise if the authority chain is burdensome |
+| Benchmark and cost | Five tests passed in the latest probe; synthetic control corpus and commands are reproducible; no mandatory paid service or model. | Product benchmark, release performance and target hardware measurement |
+
+The old broad vision is still a long-term direction. Phase 1 deliberately excludes concurrent refund scheduling and untrusted-code execution from the first runnable release because their safety and feasibility have not been shown. Their requirements remain research inputs, not discarded business goals. The selected boundary lets Phase 2 deliver an end-to-end, testable workflow before the December 24 product target. Organizer cutoff time/zone and independent live-form verification remain unresolved under `GOV-005`; the hard internal date is December 27.
