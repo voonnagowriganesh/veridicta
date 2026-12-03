@@ -4,12 +4,12 @@ These are working indexes and templates, not claims of completed research or app
 
 | Area | Purpose | Current state |
 | --- | --- | --- |
-| [Research](research/README.md) | Discovery, sources, feasibility, differentiation | Prepared for Phase 1 |
+| [Research](research/README.md) | Discovery, sources, feasibility, differentiation | Phase 1 initial discovery in progress |
 | [Requirements](requirements/README.md) | Vision, users, requirements, acceptance, MVP | Preliminary vision only |
 | [Architecture](architecture/README.md) | Design options and ADRs | No approved architecture |
 | [Engineering](engineering/README.md) | Standards, security, tests, benchmarks, deployment, risks | Governance outline |
-| [Tasks](TASKS.md) | Solo-developer work queue and acceptance | Phase 0 tracked |
+| [Tasks](TASKS.md) | Solo-developer work queue and acceptance | Phase 1 discovery tracked |
 | [Roadmap](ROADMAP.md) | Deadline and delivery gates | Dates confirmed by developer; scope pending research |
-| [Competition](../competition/EVIDENCE_INDEX.md) | Lifecycle and judging evidence | Phase 0 entries only |
+| [Competition](../competition/EVIDENCE_INDEX.md) | Lifecycle and judging evidence | Phase 0 and initial Phase 1 entries |
 
 Status vocabulary throughout: `NOT_STARTED`, `IN_PROGRESS`, `COMPLETED`, `BLOCKED`, `DEFERRED`, `NOT_APPLICABLE`. Status describes work and evidence, never file existence.

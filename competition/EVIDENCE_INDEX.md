@@ -1,6 +1,6 @@
 # Evidence index
 
-Status: `IN_PROGRESS` for Phase 0. The [judge-facing evidence-pack entry](evidence-pack/README.md) is the navigation start. Evidence entries point to public-safe artifacts and observed validation. A template is not evidence of task completion. Associate task IDs, [official requirement IDs](COMPLIANCE_MATRIX.md), commits/PRs when they exist, and human approval status.
+Status: `IN_PROGRESS`; Phase 0 is published and Phase 1 has started. The [judge-facing evidence-pack entry](evidence-pack/README.md) is the navigation start. Evidence entries point to public-safe artifacts and observed validation. A template is not evidence of task completion. Associate task IDs, [official requirement IDs](COMPLIANCE_MATRIX.md), commits/PRs when they exist, and human approval status.
 
 | Task / stage | Objective | Artifact and evidence | Validation result | Commit / PR | Approval |
 | --- | --- | --- | --- | --- | --- |
@@ -11,6 +11,8 @@ Status: `IN_PROGRESS` for Phase 0. The [judge-facing evidence-pack entry](eviden
 | GOV-002 / Document | Separate official requirements from internal goals and prepare judging reconciliation | [rules](COMPETITION_RULES.md), [criteria](JUDGING_CRITERIA.md), [compliance](COMPLIANCE_MATRIX.md) | 29 Markdown files / 0 broken local links; diff and secret-pattern checks passed | None | Governance update authorized; commit/push pending |
 | GOV-003 / Understand, Document | Capture participant claims and check cited public announcement | [participant brief](PARTICIPANT_BRIEF.md), [source register](COMPETITION_RULES.md), [judging register](JUDGING_CRITERIA.md) | Public announcement supports collaboration/prizes; 30 Markdown files checked with zero broken local links; detailed rules and weights remain unverified | None | Brief supplied; commit/push pending |
 | GOV-004 / Understand, Plan, Document | Reconcile original submission-form text and confirmed planning dates | [rules](COMPETITION_RULES.md), [matrix](COMPLIANCE_MATRIX.md), [pack](evidence-pack/README.md), [roadmap](../docs/ROADMAP.md) | 22 unique CMP rows: 18 mandatory/4 encouraged; 33 Markdown files/0 broken links; no independent form check | None | Form and dates supplied; commit/push pending |
+| RES-001 / Understand, Plan | Start Phase 1 discovery and feasibility prioritization | [initial discovery](../docs/research/PHASE1_DISCOVERY.md), [domain-independent analysis](../docs/research/DOMAIN_INDEPENDENT_ASSURANCE.md), [source register](../docs/research/SOURCE_REGISTER.md), [task tracker](../docs/TASKS.md) | Primary documentation and research reviewed; developer supplied illustrative rules/stakeholder roles; local Python/Node versions observed; Docker daemon unavailable; target-hardware validation pending | Pending publication | Phase 1 work and push authorized |
+| POC-001 / Build, Test | Exercise trusted synthetic contracts and seeded defects | [experiment](../experiments/README.md), [result](../docs/research/PHASE1_POC_RESULT.md) | Four unit tests passed; 11 cases, zero correct-control discrepancies, three seeded-defect discrepancies; untrusted execution untested | Pending publication | Phase 1 work and push authorized |
 
 ## Lifecycle records
 
@@ -18,8 +20,8 @@ Status: `IN_PROGRESS` for Phase 0. The [judge-facing evidence-pack entry](eviden
 | --- | --- | --- |
 | Understand | [01-UNDERSTAND](lifecycle/01-UNDERSTAND.md) | IN_PROGRESS |
 | Plan | [02-PLAN](lifecycle/02-PLAN.md) | IN_PROGRESS |
-| Build | [03-BUILD](lifecycle/03-BUILD.md) | NOT_STARTED |
-| Test | [04-TEST](lifecycle/04-TEST.md) | NOT_STARTED |
+| Build | [03-BUILD](lifecycle/03-BUILD.md) | IN_PROGRESS; research probe only |
+| Test | [04-TEST](lifecycle/04-TEST.md) | IN_PROGRESS; probe tests only |
 | Review | [05-REVIEW](lifecycle/05-REVIEW.md) | IN_PROGRESS |
 | Document | [06-DOCUMENT](lifecycle/06-DOCUMENT.md) | IN_PROGRESS |
 | Ship | [07-SHIP](lifecycle/07-SHIP.md) | NOT_STARTED |

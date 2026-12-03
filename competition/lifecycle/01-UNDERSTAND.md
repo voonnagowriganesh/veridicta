@@ -2,7 +2,7 @@
 
 Stage status: `IN_PROGRESS`. Status describes recorded project work, not the existence of this file.
 
-Organizer mapping: `CMP-010` requires actual work in this stage. The supplied form asks for a problem the developer cares about; product problem validation is still pending Phase 1 approval. Phase 0 source intake is partial Understand evidence only.
+Organizer mapping: `CMP-010` requires actual work in this stage. The supplied form asks for a problem the developer cares about; product problem validation is still pending. Phase 0 source intake and initial Phase 1 desk research are partial Understand evidence only.
 
 | Field | GOV-001 record |
 | --- | --- |
@@ -17,6 +17,10 @@ Organizer mapping: `CMP-010` requires actual work in this stage. The supplied fo
 | Human approval status | Phase 0 task authorized; commit/push not approved |
 
 Future entry template: task ID; objective; capabilities used; input/output artifacts; actual validation and result; findings/limitations; commit/PR; evidence links; human approval status.
+
+## RES-001 — initial product discovery
+
+Objective: identify a narrow, differentiated business-intent verification problem. Capabilities: repository understanding, web research, comparison, terminal inventory. Inputs: project vision, roadmap and compliance records; primary tool documentation and research sources. Outputs: [initial discovery](../../docs/research/PHASE1_DISCOVERY.md) and [source register](../../docs/research/SOURCE_REGISTER.md). Observation: existing tools cover stateful and schema-based generation, replay, behavioral models, and mutation testing; contract traceability is a candidate distinction, not proven differentiation. Validation: source URLs recorded; Python 3.11.8 and Node 24.12.0 observed; Docker daemon unavailable in this session. Limitations: no user interviews, installed-tool comparison, Apple Silicon benchmark, or candidate execution. Commit/PR: none. Human approval: Phase 1 authorized 2026-12-03.
 
 ## GOV-003 — participant brief intake
 

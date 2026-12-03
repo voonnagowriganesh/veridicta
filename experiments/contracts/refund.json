@@ -1,0 +1,18 @@
+{
+  "id": "synthetic-refund",
+  "fields": {"days": "int", "receipt": "bool", "damaged": "bool"},
+  "rules": [
+    {"id": "R-INVALID", "when": [{"field": "days", "op": "lt", "value": 0}], "outcome": "invalid"},
+    {"id": "R-DAMAGED", "when": [{"field": "damaged", "op": "eq", "value": true}], "outcome": "review"},
+    {"id": "R-WITHIN-WINDOW", "when": [{"field": "days", "op": "lte", "value": 30}, {"field": "receipt", "op": "eq", "value": true}], "outcome": "approve"},
+    {"id": "R-DEFAULT", "when": [], "outcome": "deny"}
+  ],
+  "cases": [
+    {"id": "invalid", "input": {"days": -1, "receipt": true, "damaged": true}},
+    {"id": "damaged-priority", "input": {"days": 1, "receipt": true, "damaged": true}},
+    {"id": "within-window", "input": {"days": 29, "receipt": true, "damaged": false}},
+    {"id": "last-day", "input": {"days": 30, "receipt": true, "damaged": false}},
+    {"id": "no-receipt", "input": {"days": 30, "receipt": false, "damaged": false}},
+    {"id": "outside-window", "input": {"days": 31, "receipt": true, "damaged": false}}
+  ]
+}

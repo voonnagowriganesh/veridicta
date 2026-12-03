@@ -1,0 +1,17 @@
+{
+  "id": "synthetic-discount",
+  "fields": {"subtotal_cents": "int", "vip": "bool"},
+  "rules": [
+    {"id": "D-INVALID", "when": [{"field": "subtotal_cents", "op": "lt", "value": 0}], "outcome": -1},
+    {"id": "D-VIP", "when": [{"field": "vip", "op": "eq", "value": true}, {"field": "subtotal_cents", "op": "gte", "value": 10000}], "outcome": 20},
+    {"id": "D-STANDARD", "when": [{"field": "subtotal_cents", "op": "gte", "value": 10000}], "outcome": 10},
+    {"id": "D-DEFAULT", "when": [], "outcome": 0}
+  ],
+  "cases": [
+    {"id": "negative", "input": {"subtotal_cents": -1, "vip": false}},
+    {"id": "below", "input": {"subtotal_cents": 9999, "vip": false}},
+    {"id": "standard-boundary", "input": {"subtotal_cents": 10000, "vip": false}},
+    {"id": "vip-boundary", "input": {"subtotal_cents": 10000, "vip": true}},
+    {"id": "vip-above", "input": {"subtotal_cents": 10001, "vip": true}}
+  ]
+}

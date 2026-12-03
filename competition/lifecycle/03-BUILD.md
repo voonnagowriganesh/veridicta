@@ -1,7 +1,11 @@
 # 03 — Build
 
-Stage status: `NOT_STARTED`. No product implementation has begun. Governance documents are recorded under Document.
+Stage status: `IN_PROGRESS` for a bounded Phase 1 research probe. No product implementation has begun. Governance documents are recorded under Document.
 
-Organizer mapping: `CMP-002`, `CMP-006`, `CMP-007`, `CMP-010`. The [roadmap](../../docs/ROADMAP.md) targets product completion by 2026-12-24. No source implementation or Phase 0 commit is claimed.
+Organizer mapping: `CMP-002`, `CMP-006`, `CMP-007`, `CMP-010`. The [roadmap](../../docs/ROADMAP.md) targets product completion by 2026-12-24. The prototype is partial Build-stage evidence and does not satisfy runnable product source or release requirements.
 
 Future entry template: task ID; objective; Codex capabilities actually used; input artifacts; output artifacts; actual validation commands and results; findings and limitations; associated Git commit; PR reference; evidence links; human approval status. Link requirements and ADRs where applicable. A template or generated code alone does not complete this stage.
+
+## POC-001 — trusted synthetic contract probe
+
+Objective: test whether explicit rule priority can yield a traceable discrepancy. Capabilities: code generation, terminal execution, debugging, documentation. Input: [Phase 1 candidate](../../docs/research/PHASE1_DISCOVERY.md). Output: [experiment](../../experiments/README.md) with two synthetic contracts and trusted correct/seeded-defect controls. Actual result: 11 cases, zero correct-control discrepancies, three seeded-defect discrepancies. Limitation: no candidate-code execution, generated cases, product integration, or accepted architecture. Commit/PR: pending Phase 1 publication. Human approval: Phase 1 work and push explicitly authorized.

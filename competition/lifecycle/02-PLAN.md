@@ -1,8 +1,8 @@
 # 02 — Plan
 
-Stage status: `IN_PROGRESS`. This records Phase 0 planning only.
+Stage status: `IN_PROGRESS`. This records Phase 0 planning and initial Phase 1 feasibility planning.
 
-Organizer mapping: `CMP-003`, `CMP-004`, and `CMP-010`. The developer confirmed attendance on 2026-11-28 and the [internal roadmap](../../docs/ROADMAP.md); official cutoff time/zone remain unknown. Product architecture and MVP plan await Phase 1 approval.
+Organizer mapping: `CMP-003`, `CMP-004`, and `CMP-010`. The developer confirmed attendance on 2026-11-28 and the [internal roadmap](../../docs/ROADMAP.md); official cutoff time/zone remain unknown. Product architecture and MVP plan await feasibility evidence and a scope decision.
 
 | Field | GOV-001 record |
 | --- | --- |
@@ -17,6 +17,10 @@ Organizer mapping: `CMP-003`, `CMP-004`, and `CMP-010`. The developer confirmed 
 | Human approval status | Phase 0 task authorized; Phase 1 pending explicit approval |
 
 Future entry template: task ID; objective; capabilities used; input/output artifacts; actual validation and result; findings/limitations; commit/PR; evidence links; human approval status.
+
+## RES-001 — feasibility plan
+
+Objective: constrain the product decision to the remaining delivery window. Capabilities: research synthesis, planning, documentation. Inputs: [initial discovery](../../docs/research/PHASE1_DISCOVERY.md), [roadmap](../../docs/ROADMAP.md), risk register. Output: candidate contract-to-counterexample workflow, explicit exclusions, and observable gates for user validation, deterministic behavior, isolation, portability, and benchmark quality. Result: scope remains a hypothesis; `POC-001` was queued. Limitations: no proof of feasibility or human demand. Commit/PR: none. Human approval: Phase 1 authorized 2026-12-03; no ADR accepted.
 
 ## GOV-004 — deadline and delivery planning
 

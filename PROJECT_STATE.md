@@ -9,7 +9,7 @@ Veridicta aims to provide local-first, evidence-driven business intent assurance
 ## Current status
 
 - Phase 0: repository foundation and official-form reconciliation under `GOV-001` through `GOV-004` completed; the developer approved commit and push on 2026-12-03. Verify publication state from Git.
-- Product implementation: `NOT_STARTED`. Research, architecture, MVP scope, stack, and model selection: `NOT_STARTED` or pending validation.
+- Product implementation: `NOT_STARTED`. Phase 1 research: `IN_PROGRESS` after explicit approval on 2026-12-03. A bounded trusted-code contract probe passed; architecture, MVP scope, stack, and model selection remain unapproved.
 - The developer supplied original [project-submission form instructions](competition/COMPETITION_RULES.md), which establish 18 mandatory requirements and four encouraged additions in the [compliance matrix](competition/COMPLIANCE_MATRIX.md). The form was not independently checked online. Separate original announcement, full rulebook (if any), and judging criteria remain pending; the 30/25/20/15/10 weights remain provisional.
 - Workshop attendance: **2026-11-28**; project initiation: **2026-12-02** (developer-confirmed). Estimated form-derived submission date: **2026-12-28**; official cutoff time and zone `UNKNOWN`. **Hard internal submission deadline: 2026-12-27**. Product work target: 2026-12-24; review/test/docs/readiness: 2026-12-25–26; submit 2026-12-27. See [roadmap](docs/ROADMAP.md) and [risks](docs/engineering/RISK_REGISTER.md).
 - Repository at inspection: `docs/project-foundation`, clean, initial commit `6d96d3c`; remote `origin`; branch has no upstream. No product code or test commands existed.
@@ -23,7 +23,7 @@ Veridicta aims to provide local-first, evidence-driven business intent assurance
 - The eight lifecycle stages are evidence categories. Templates alone do not complete a stage.
 - Official requirements must retain source provenance and take precedence over internal engineering goals for competition compliance. Record discrepancies rather than silently rewriting either.
 - Prioritize the mandatory runnable product, tests, evidence, setup, and privacy/security review before optional capabilities. Do not trade core functionality or mandatory compliance for optional features.
-- Phase 1 comprehensive research requires explicit approval. No technology choice is approved yet.
+- Phase 1 was approved on 2026-12-03. [Discovery](docs/research/PHASE1_DISCOVERY.md), [domain-independent analysis](docs/research/DOMAIN_INDEPENDENT_ASSURANCE.md), and a [bounded synthetic probe](docs/research/PHASE1_POC_RESULT.md) support a contract-to-counterexample workflow for further validation. Developer-supplied discount/refund rules and stakeholder roles are illustrative research inputs, not approved policies or a domain restriction. No product technology choice is approved yet.
 - No ADR has been approved. Record future decisions in [architecture](docs/architecture/README.md).
 
 ## Where to resume
@@ -31,7 +31,7 @@ Veridicta aims to provide local-first, evidence-driven business intent assurance
 1. Read [AGENTS.md](AGENTS.md), inspect `git status`, and review the assigned task.
 2. Review [tasks](docs/TASKS.md), [roadmap](docs/ROADMAP.md), [compliance matrix](competition/COMPLIANCE_MATRIX.md), [evidence pack](competition/evidence-pack/README.md), and [risk register](docs/engineering/RISK_REGISTER.md).
 3. Review the Phase 0 validation record in [lifecycle evidence](competition/lifecycle/06-DOCUMENT.md), [self-review](competition/lifecycle/05-REVIEW.md), and the [daily progress log](competition/DAILY_PROGRESS.md).
-4. Next recommended action after publishing Phase 0: confirm official cutoff time/zone and any separate rulebook or judging source when available. Start Phase 1 only on explicit approval.
+4. Continue `RES-001` with review of the illustrative rules and ambiguity list, hands-on tool comparison, target-platform measurement, and candidate execution isolation. Confirm official cutoff time/zone and any separate rulebook or judging source when available.
 
 ## Clone and continue from another laptop
 

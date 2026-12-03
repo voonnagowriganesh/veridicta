@@ -13,6 +13,8 @@
 | Which models and reasoning settings were used? | [Model/reasoning log](../MODEL_REASONING_LOG.md); `UNKNOWN` where not observable |
 | What was built, tested, reviewed, shipped, or automated? | Eight stage records below; status reflects actual work |
 | What remains unresolved? | [Risk register](../../docs/engineering/RISK_REGISTER.md), [submission checklist](../SUBMISSION_CHECKLIST.md) |
+| What has Phase 1 found so far? | [Initial discovery and feasibility gates](../../docs/research/PHASE1_DISCOVERY.md), [domain-independent analysis](../../docs/research/DOMAIN_INDEPENDENT_ASSURANCE.md), [source register](../../docs/research/SOURCE_REGISTER.md) |
+| What has Phase 1 tested? | [Bounded synthetic probe and limitations](../../docs/research/PHASE1_POC_RESULT.md), [reproducible experiment](../../experiments/README.md) |
 
 ## Lifecycle evidence
 
@@ -22,8 +24,8 @@ The source-of-truth stage records live in `../lifecycle/` so the pack does not m
 | --- | --- | --- |
 | 01 Understand | [01-UNDERSTAND](../lifecycle/01-UNDERSTAND.md) | IN_PROGRESS |
 | 02 Plan | [02-PLAN](../lifecycle/02-PLAN.md) | IN_PROGRESS |
-| 03 Build | [03-BUILD](../lifecycle/03-BUILD.md) | NOT_STARTED |
-| 04 Test | [04-TEST](../lifecycle/04-TEST.md) | NOT_STARTED |
+| 03 Build | [03-BUILD](../lifecycle/03-BUILD.md) | IN_PROGRESS; research probe only |
+| 04 Test | [04-TEST](../lifecycle/04-TEST.md) | IN_PROGRESS; probe tests only |
 | 05 Review | [05-REVIEW](../lifecycle/05-REVIEW.md) | IN_PROGRESS |
 | 06 Document | [06-DOCUMENT](../lifecycle/06-DOCUMENT.md) | IN_PROGRESS |
 | 07 Ship | [07-SHIP](../lifecycle/07-SHIP.md) | NOT_STARTED |

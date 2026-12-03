@@ -1,6 +1,6 @@
 # Research plan and index
 
-Status: `NOT_STARTED`. Comprehensive research starts only after explicit Phase 1 approval. Record a question, source, date accessed, method, observations, uncertainty, and implication for MVP choices. Separate sourced facts from inference and avoid importing confidential material.
+Status: `IN_PROGRESS`. Phase 1 was authorized on 2026-12-03. Record a question, source, date accessed, method, observations, uncertainty, and implication for MVP choices. Separate sourced facts from inference and avoid importing confidential material. The [discovery report](PHASE1_DISCOVERY.md), [domain-independent analysis](DOMAIN_INDEPENDENT_ASSURANCE.md), [source register](SOURCE_REGISTER.md), and [bounded probe result](PHASE1_POC_RESULT.md) record progress; they do not close `RES-001`.
 
 ## Workstreams
 
