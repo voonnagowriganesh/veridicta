@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "django-oscar-global-offer-cap-proposal",
+  "version": "draft-1",
+  "approval": {"status": "pending", "reviewer": "PENDING_HUMAN_REVIEW", "version": "draft-1"},
+  "assumptions": [
+    "Proposal isolates the global application cap; offer is open, within its date window, and has no user, basket, voucher or discount cap.",
+    "Zero max_global_applications is treated as no configured global cap, subject to human confirmation against the pinned release.",
+    "The comparison is a single availability decision; concurrent redemption and persistence are outside this slice."
+  ],
+  "unresolved": ["Confirm the zero-cap meaning and whether this isolated decision represents the documented availability clause before approval."],
+  "rule_order": "first_match",
+  "fields": {"max_global_applications": "int", "num_applications": "int"},
+  "rules": [
+    {"id": "OSCAR-GLOBAL-CAP-REACHED", "source": {"text": "A configured global application cap makes the offer unavailable once usage reaches the cap.", "locator": "https://docs.oscarcommerce.com/en/latest/ref/apps/offer.html — Availability, Max global applications"}, "when": [{"field": "max_global_applications", "op": "gt", "value": 0}, {"field": "num_applications", "op": "gte", "value_field": "max_global_applications"}], "outcome": false},
+    {"id": "OSCAR-GLOBAL-CAP-AVAILABLE", "source": {"text": "The global cap alone does not block the offer below its configured limit.", "locator": "https://docs.oscarcommerce.com/en/latest/ref/apps/offer.html — Availability, Max global applications"}, "when": [], "outcome": true}
+  ]
+}

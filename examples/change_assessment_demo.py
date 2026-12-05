@@ -36,16 +36,31 @@ def main(output=None):
     git(repo, "init", "-q")
     git(repo, "config", "user.name", "Synthetic Veridicta Fixture")
     git(repo, "config", "user.email", "fixture@example.invalid")
-    (repo / "leave_rule.py").write_text("# synthetic baseline\n", encoding="utf-8")
+    (repo / "leave_rule.py").write_text(
+        "def decide(requested_days, balance_days):\n"
+        "    if min(requested_days, balance_days) < 0:\n"
+        "        return 'invalid'\n"
+        "    return 'approve'\n", encoding="utf-8")
     git(repo, "add", ".")
     git(repo, "commit", "-qm", "synthetic baseline")
     base_ref = git(repo, "rev-parse", "HEAD")
     git(repo, "mv", "leave_rule.py", "leave_policy.py")
-    (repo / "leave_policy.py").write_text("# synthetic candidate with seeded defect\n", encoding="utf-8")
+    (repo / "leave_policy.py").write_text(
+        "def decide(requested_days, balance_days):\n"
+        "    if min(requested_days, balance_days) < 0:\n"
+        "        return 'invalid'\n"
+        "    if requested_days == balance_days or requested_days == 2:\n"
+        "        return 'deny'\n"
+        "    return 'approve'\n", encoding="utf-8")
     git(repo, "add", ".")
     git(repo, "commit", "-qm", "synthetic candidate")
     candidate_ref = git(repo, "rev-parse", "HEAD")
-    (repo / "leave_policy.py").write_text("# synthetic fixed candidate\n", encoding="utf-8")
+    (repo / "leave_policy.py").write_text(
+        "def decide(requested_days, balance_days):\n"
+        "    if min(requested_days, balance_days) < 0:\n"
+        "        return 'invalid'\n"
+        "    return 'deny' if requested_days == balance_days else 'approve'\n",
+        encoding="utf-8")
     git(repo, "add", ".")
     git(repo, "commit", "-qm", "synthetic fix")
     fixed_ref = git(repo, "rev-parse", "HEAD")
@@ -98,6 +113,23 @@ def main(output=None):
                                             "requirement": "L-OVER-BALANCE",
                                             "reviewer": "Synthetic fixture reviewer"})
     write(data / "fixed-manifest.json", fixed_manifest)
+
+    live_cases = [{"id": item["id"], "input": item["input"]}
+                  for item in json.loads((data / "baseline-observations.json").read_text(encoding="utf-8"))]
+    write(data / "live-cases.json", live_cases)
+    live_manifest = {"schema_version": 1, "id": "synthetic-live-leave-change",
+                     "base_ref": base_ref, "candidate_ref": candidate_ref,
+                     "baseline": {"contract": "baseline-contract.json", "target": "leave_rule.py",
+                                  "function": "decide"},
+                     "candidate": {"contract": "candidate-contract.json", "target": "leave_policy.py",
+                                   "function": "decide"},
+                     "cases": "live-cases.json",
+                     "path_mappings": fixed_manifest["path_mappings"], "suggestions": [],
+                     "approved_changes": manifest["approved_changes"]}
+    write(data / "live-manifest.json", live_manifest)
+    fixed_live_manifest = copy.deepcopy(live_manifest)
+    fixed_live_manifest["candidate_ref"] = fixed_ref
+    write(data / "fixed-live-manifest.json", fixed_live_manifest)
 
     original = assess(data / "original-manifest.json", repo)
     fix = assess_fix(data / "original-manifest.json", data / "fixed-manifest.json", repo)

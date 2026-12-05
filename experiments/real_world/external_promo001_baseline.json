@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "PROMO-001-pristine-import-2026-12-05",
+  "contract": {"path": "experiments/real_world/promotion_refund_cap_contract_proposal.json", "sha256": "71abd511ef76c1d04e9c07fe560fa998b7d424b85c6692164b7a2f10c7eea74f"},
+  "observations": {"path": "dist/real-world/promotion-refund-observations.json", "sha256": "5d179ce68a9bff419645edf3875fb75ce819823ec8b1fa914a43fb9ed867bf20"},
+  "raw_output": {"path": "dist/real-world/promotion-refund-approved-raw.json", "sha256": "4586e08d5c3d7e25e04e7099a2f238e2e9af043ee9934925370942120b0ad392"},
+  "adapter": {"path": "experiments/real_world/normalize_promotion_refund.py", "sha256": "383ac05b5d6c30da76ea408ff460a9847e22c99c2e0528ac93be5fb66431d08f"},
+  "provenance": {
+    "project": "mypromotion-engine-core", "repository": "https://github.com/faqtong39/mypromotion-engine-core", "license": "Apache-2.0",
+    "release": "0.1.0 untagged source snapshot", "commit": "e7f3c077371a9b9ecea53ca171a607765b322215",
+    "artifact_sha256": "d561b2fa088b00cdce2ae78a4b1c55bb12a1f9c545655590b1e539c276a19b92",
+    "rule_source": "https://github.com/faqtong39/mypromotion-engine-core/blob/e7f3c077371a9b9ecea53ca171a607765b322215/tests/test_refund.py",
+    "execution_command": "restricted Docker run of pinned promotion_engine/refund.py; see REAL_WORLD_EXECUTION_2026-12-05.md",
+    "environment": "Windows host; Docker Python 3.11 Linux, network none, read-only, UID 65534, 256 MiB, 1 CPU, 30 second timeout",
+    "approval_scope": "PROMO-001 promo-001-v1 categorical cumulative refund cap only; exact amount checks are separate evidence"
+  }
+}

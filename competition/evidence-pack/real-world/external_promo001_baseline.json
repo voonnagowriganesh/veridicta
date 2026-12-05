@@ -1,0 +1,418 @@
+{
+  "adapter_sha256": "383ac05b5d6c30da76ea408ff460a9847e22c99c2e0528ac93be5fb66431d08f",
+  "cases": [
+    {
+      "id": "partial_refund",
+      "normalized": {
+        "id": "partial_refund",
+        "input": {
+          "gross_refund_cents": 8750,
+          "remaining_refundable_cents": 35000
+        },
+        "observed": false
+      },
+      "normalized_sha256": "1e3ccf673f3e27aa7b3dbd2a505336a318b573d5fe2b4ddfa30731f161d37741",
+      "raw": {
+        "discounts": [
+          {
+            "allocated_discount": "25.00",
+            "original_price": "200.00",
+            "payable": "175.00",
+            "quantity": 2,
+            "sku": "A",
+            "strategy": "proportional"
+          },
+          {
+            "allocated_discount": "25.00",
+            "original_price": "200.00",
+            "payable": "175.00",
+            "quantity": 1,
+            "sku": "B",
+            "strategy": "proportional"
+          }
+        ],
+        "duration_ns": 149198,
+        "id": "partial_refund",
+        "result": {
+          "refund_amount": "87.50",
+          "refund_items": [
+            {
+              "allocated_discount": "12.50",
+              "original_price": "100.00",
+              "quantity": 1,
+              "refund_amount": "87.50",
+              "sku": "A"
+            }
+          ],
+          "refunded_total": "87.50",
+          "remaining_payable": "262.50"
+        },
+        "status": "executed"
+      },
+      "raw_sha256": "f633fb4265965c75e6dbfb922312d992c4292159ba00507d293dc9e0ef7791d8",
+      "status": "executed",
+      "verdict": "compliant",
+      "verification": {
+        "clause_id": "PROMO-NO-CAP",
+        "expected": false,
+        "id": "partial_refund",
+        "input": {
+          "gross_refund_cents": 8750,
+          "remaining_refundable_cents": 35000
+        },
+        "match": true,
+        "observed": false,
+        "source": {
+          "locator": "https://github.com/faqtong39/mypromotion-engine-core/blob/e7f3c077371a9b9ecea53ca171a607765b322215/README.en.md#L68-L77",
+          "text": "A selected-item gross refund within the remaining refundable amount does not require a cap."
+        }
+      }
+    },
+    {
+      "id": "cumulative_cap",
+      "normalized": {
+        "id": "cumulative_cap",
+        "input": {
+          "gross_refund_cents": 9000,
+          "remaining_refundable_cents": 1000
+        },
+        "observed": true
+      },
+      "normalized_sha256": "87ce2db5182a6dab6cee36492c2509e97c476eaa9f516e52ac8c375fd6576bf2",
+      "raw": {
+        "discounts": [
+          {
+            "allocated_discount": "10.00",
+            "original_price": "100.00",
+            "payable": "90.00",
+            "quantity": 1,
+            "sku": "A",
+            "strategy": "proportional"
+          }
+        ],
+        "duration_ns": 428695,
+        "id": "cumulative_cap",
+        "result": {
+          "cap_reason": "计算退款金额 90.00 超过剩余可退金额 10.00，已截断",
+          "capped": true,
+          "refund_amount": "10.00",
+          "refund_items": [
+            {
+              "allocated_discount": "10.00",
+              "capped": true,
+              "original_price": "100.00",
+              "quantity": 1,
+              "refund_amount": "10.00",
+              "sku": "A"
+            }
+          ],
+          "refunded_total": "90.00",
+          "remaining_payable": "0.00"
+        },
+        "status": "executed"
+      },
+      "raw_sha256": "278e40f1d85eec186777ea21fc0df429487e68753869ecdb5c46240faf6b23f0",
+      "status": "executed",
+      "verdict": "compliant",
+      "verification": {
+        "clause_id": "PROMO-CAP-REQUIRED",
+        "expected": true,
+        "id": "cumulative_cap",
+        "input": {
+          "gross_refund_cents": 9000,
+          "remaining_refundable_cents": 1000
+        },
+        "match": true,
+        "observed": true,
+        "source": {
+          "locator": "https://github.com/faqtong39/mypromotion-engine-core/blob/e7f3c077371a9b9ecea53ca171a607765b322215/tests/test_refund.py#L87-L107",
+          "text": "If the selected-item gross refund exceeds the remaining refundable amount, the refund must be capped."
+        }
+      }
+    },
+    {
+      "id": "already_fully_refunded",
+      "normalized": {
+        "id": "already_fully_refunded",
+        "input": {
+          "gross_refund_cents": 9000,
+          "remaining_refundable_cents": 0
+        },
+        "observed": true
+      },
+      "normalized_sha256": "bc8b53b0aada653de06e3b79755331a278108f3f85f9bd590022fe710dfe7f4c",
+      "raw": {
+        "discounts": [
+          {
+            "allocated_discount": "10.00",
+            "original_price": "100.00",
+            "payable": "90.00",
+            "quantity": 1,
+            "sku": "A",
+            "strategy": "proportional"
+          }
+        ],
+        "duration_ns": 34699,
+        "id": "already_fully_refunded",
+        "result": {
+          "message": "该订单已无剩余可退金额",
+          "refund_amount": "0.00",
+          "refund_items": [],
+          "refunded_total": "90.00",
+          "remaining_payable": "0.00"
+        },
+        "status": "executed"
+      },
+      "raw_sha256": "fd6e3446b0cd550de9e611d7072eb6d49e479b2727610efcf5adcc5df554d2bb",
+      "status": "executed",
+      "verdict": "compliant",
+      "verification": {
+        "clause_id": "PROMO-CAP-REQUIRED",
+        "expected": true,
+        "id": "already_fully_refunded",
+        "input": {
+          "gross_refund_cents": 9000,
+          "remaining_refundable_cents": 0
+        },
+        "match": true,
+        "observed": true,
+        "source": {
+          "locator": "https://github.com/faqtong39/mypromotion-engine-core/blob/e7f3c077371a9b9ecea53ca171a607765b322215/tests/test_refund.py#L87-L107",
+          "text": "If the selected-item gross refund exceeds the remaining refundable amount, the refund must be capped."
+        }
+      }
+    },
+    {
+      "id": "two_item_cap",
+      "normalized": {
+        "id": "two_item_cap",
+        "input": {
+          "gross_refund_cents": 18000,
+          "remaining_refundable_cents": 1000
+        },
+        "observed": true
+      },
+      "normalized_sha256": "22dff7cee39b07d7567fbcf00d9547417afd19be362d83787a72a202297d3696",
+      "raw": {
+        "discounts": [
+          {
+            "allocated_discount": "10.00",
+            "original_price": "100.00",
+            "payable": "90.00",
+            "quantity": 1,
+            "sku": "A",
+            "strategy": "proportional"
+          },
+          {
+            "allocated_discount": "10.00",
+            "original_price": "100.00",
+            "payable": "90.00",
+            "quantity": 1,
+            "sku": "B",
+            "strategy": "proportional"
+          }
+        ],
+        "duration_ns": 103599,
+        "id": "two_item_cap",
+        "result": {
+          "cap_reason": "计算退款金额 180.00 超过剩余可退金额 10.00，已截断",
+          "capped": true,
+          "refund_amount": "10.00",
+          "refund_items": [
+            {
+              "allocated_discount": "10.00",
+              "capped": true,
+              "original_price": "100.00",
+              "quantity": 1,
+              "refund_amount": "5.00",
+              "sku": "A"
+            },
+            {
+              "allocated_discount": "10.00",
+              "capped": true,
+              "original_price": "100.00",
+              "quantity": 1,
+              "refund_amount": "5.00",
+              "sku": "B"
+            }
+          ],
+          "refunded_total": "180.00",
+          "remaining_payable": "0.00"
+        },
+        "status": "executed"
+      },
+      "raw_sha256": "223467015b7b423735392c127fe35dc192f81bc7610e5fb5fbeaa00b895170c3",
+      "status": "executed",
+      "verdict": "compliant",
+      "verification": {
+        "clause_id": "PROMO-CAP-REQUIRED",
+        "expected": true,
+        "id": "two_item_cap",
+        "input": {
+          "gross_refund_cents": 18000,
+          "remaining_refundable_cents": 1000
+        },
+        "match": true,
+        "observed": true,
+        "source": {
+          "locator": "https://github.com/faqtong39/mypromotion-engine-core/blob/e7f3c077371a9b9ecea53ca171a607765b322215/tests/test_refund.py#L87-L107",
+          "text": "If the selected-item gross refund exceeds the remaining refundable amount, the refund must be capped."
+        }
+      }
+    },
+    {
+      "id": "holdout_equal_remaining",
+      "normalized": {
+        "id": "holdout_equal_remaining",
+        "input": {
+          "gross_refund_cents": 9000,
+          "remaining_refundable_cents": 9000
+        },
+        "observed": false
+      },
+      "normalized_sha256": "0ca573d349f1bfdb9c2ab862fe4c4747608bc4b9890b369a09dc7e1a3ecb66d4",
+      "raw": {
+        "discounts": [
+          {
+            "allocated_discount": "10.00",
+            "original_price": "100.00",
+            "payable": "90.00",
+            "quantity": 1,
+            "sku": "A",
+            "strategy": "proportional"
+          }
+        ],
+        "duration_ns": 40199,
+        "id": "holdout_equal_remaining",
+        "result": {
+          "refund_amount": "90.00",
+          "refund_items": [
+            {
+              "allocated_discount": "10.00",
+              "original_price": "100.00",
+              "quantity": 1,
+              "refund_amount": "90.00",
+              "sku": "A"
+            }
+          ],
+          "refunded_total": "90.00",
+          "remaining_payable": "0.00"
+        },
+        "status": "executed"
+      },
+      "raw_sha256": "3fef833b5daf82fbfaca082161c861f0e6da077b82447ee37cf4c388a86fa80c",
+      "status": "executed",
+      "verdict": "compliant",
+      "verification": {
+        "clause_id": "PROMO-NO-CAP",
+        "expected": false,
+        "id": "holdout_equal_remaining",
+        "input": {
+          "gross_refund_cents": 9000,
+          "remaining_refundable_cents": 9000
+        },
+        "match": true,
+        "observed": false,
+        "source": {
+          "locator": "https://github.com/faqtong39/mypromotion-engine-core/blob/e7f3c077371a9b9ecea53ca171a607765b322215/README.en.md#L68-L77",
+          "text": "A selected-item gross refund within the remaining refundable amount does not require a cap."
+        }
+      }
+    },
+    {
+      "id": "holdout_partial_cap",
+      "normalized": {
+        "id": "holdout_partial_cap",
+        "input": {
+          "gross_refund_cents": 10000,
+          "remaining_refundable_cents": 7500
+        },
+        "observed": true
+      },
+      "normalized_sha256": "77de55d04f94527f140d51370899905ad25cd5838e6b363ba66e1a2815bedcd6",
+      "raw": {
+        "discounts": [
+          {
+            "allocated_discount": "0.00",
+            "original_price": "100.00",
+            "payable": "100.00",
+            "quantity": 1,
+            "sku": "A",
+            "strategy": "proportional"
+          }
+        ],
+        "duration_ns": 44100,
+        "id": "holdout_partial_cap",
+        "result": {
+          "cap_reason": "计算退款金额 100.00 超过剩余可退金额 75.00，已截断",
+          "capped": true,
+          "refund_amount": "75.00",
+          "refund_items": [
+            {
+              "allocated_discount": "0.00",
+              "capped": true,
+              "original_price": "100.00",
+              "quantity": 1,
+              "refund_amount": "75.00",
+              "sku": "A"
+            }
+          ],
+          "refunded_total": "100.00",
+          "remaining_payable": "0.00"
+        },
+        "status": "executed"
+      },
+      "raw_sha256": "b7aab9c047bf0b7789ec7d09cbcbd66edb38090e9a5acb2df450ebd8ec9be872",
+      "status": "executed",
+      "verdict": "compliant",
+      "verification": {
+        "clause_id": "PROMO-CAP-REQUIRED",
+        "expected": true,
+        "id": "holdout_partial_cap",
+        "input": {
+          "gross_refund_cents": 10000,
+          "remaining_refundable_cents": 7500
+        },
+        "match": true,
+        "observed": true,
+        "source": {
+          "locator": "https://github.com/faqtong39/mypromotion-engine-core/blob/e7f3c077371a9b9ecea53ca171a607765b322215/tests/test_refund.py#L87-L107",
+          "text": "If the selected-item gross refund exceeds the remaining refundable amount, the refund must be capped."
+        }
+      }
+    }
+  ],
+  "contract_id": "PROMO-001-cumulative-refund-cap",
+  "contract_sha256": "71abd511ef76c1d04e9c07fe560fa998b7d424b85c6692164b7a2f10c7eea74f",
+  "contract_version": "promo-001-v1",
+  "counts": {
+    "compliant": 6
+  },
+  "id": "PROMO-001-pristine-import-2026-12-05",
+  "kind": "external_observation_passport",
+  "limitations": [
+    "Local hashes pin imported files; they do not authenticate upstream execution.",
+    "The adapter's semantic mapping from raw output to normalized observations is not independently verified here.",
+    "Only the approved scalar contract determines Veridicta verdicts.",
+    "No third-party code was executed by this import."
+  ],
+  "manifest_sha256": "ad74ca5fd6c7f64a203c00bcc5ef2bbb8e95b90ccf05f026d77c3bdb6868c78c",
+  "mode": "imported_external_observations",
+  "observations_sha256": "5d179ce68a9bff419645edf3875fb75ce819823ec8b1fa914a43fb9ed867bf20",
+  "provenance": {
+    "approval_scope": "PROMO-001 promo-001-v1 categorical cumulative refund cap only; exact amount checks are separate evidence",
+    "artifact_sha256": "d561b2fa088b00cdce2ae78a4b1c55bb12a1f9c545655590b1e539c276a19b92",
+    "commit": "e7f3c077371a9b9ecea53ca171a607765b322215",
+    "environment": "Windows host; Docker Python 3.11 Linux, network none, read-only, UID 65534, 256 MiB, 1 CPU, 30 second timeout",
+    "execution_command": "restricted Docker run of pinned promotion_engine/refund.py; see REAL_WORLD_EXECUTION_2026-12-05.md",
+    "license": "Apache-2.0",
+    "project": "mypromotion-engine-core",
+    "release": "0.1.0 untagged source snapshot",
+    "repository": "https://github.com/faqtong39/mypromotion-engine-core",
+    "rule_source": "https://github.com/faqtong39/mypromotion-engine-core/blob/e7f3c077371a9b9ecea53ca171a607765b322215/tests/test_refund.py"
+  },
+  "provenance_status": "declared_unverified",
+  "raw_output_sha256": "4586e08d5c3d7e25e04e7099a2f238e2e9af043ee9934925370942120b0ad392",
+  "review_state": "human_review_required",
+  "schema_version": 1
+}

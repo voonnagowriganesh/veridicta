@@ -8,6 +8,8 @@ Stage status: `IN_PROGRESS`. Phase 0 received a Codex self-review; independent h
 
 **DEV-003 review pending.** The developer reviewed [ADR-0002](../../docs/architecture/ADR-0002-option-b-integration-proposal.md) and requested continued product work on this laptop. The implemented [Passport](../../veridicta/passport.py) passed automated escaping and classification checks, but its generated product report still needs a human walkthrough and a business-approved contract. The earlier research fixture review does not transfer automatically to the product report.
 
+**RES-004 source review.** Independently read the [Beancount balance-assertion documentation](https://beancount.github.io/docs/balance_assertions_in_beancount/), pinned source and tests, the [Oscar offer documentation](https://docs.oscarcommerce.com/en/latest/ref/apps/offer.html), pinned source and availability tests, and Frappe leave rules. [Comparison and limits](../../docs/research/REAL_WORLD_VALIDATION_2026-12-05.md) identify Beancount as the first Windows candidate. Contract authority and third-party execution require developer review; no upstream defect is claimed.
+
 Organizer mapping: `CMP-010`, `CMP-016`–`CMP-018`; optional `CMP-019` only if useful and actually exercised. Final review window: 2026-12-25–26.
 
 | Field | GOV-001 record |
@@ -31,3 +33,11 @@ Codex self-reviewed the supplied-form mapping and public-safe documents. Inputs:
 ## RES-001 / POC-002 — Phase 1 self-review
 
 Reviewer: Codex self-review. Inputs: [Phase 1 gate](../../docs/research/PHASE1_GATE.md), [MVP scope](../../docs/requirements/MVP_SCOPE.md), [feasibility](../../docs/research/PHASE1_FEASIBILITY.md), code and Git diff. Focus: distinguish synthetic probes from product claims, preserve human rule authority, check exclusion of untrusted-code execution, keep competition requirements separate, and verify cross-laptop handoff. Actual validation and public-safety scan are recorded in [daily progress](../DAILY_PROGRESS.md). Independent reviewer and target Mac validation remain pending. Commit: `7c48c0b`; PR: none. Human authorization: Phase 1 completion requested.
+
+## RES-004 — real-world evidence review
+
+The developer conditionally approved BC-001 after its date, tolerance, account/currency and adapter questions were resolved, then explicitly approved the narrow PROMO-001 refund cap. [Passports](../evidence-pack/real-world/) were checked for independent expected values, exact source/image hashes, error classification and seeded-versus-historical labels. No current upstream defect is claimed; Beancount issue #48 is historical research without an affected/fixed execution pair. Reviewer names remain attestations, and the external Passports are produced by validation scripts from actual upstream and Veridicta output rather than a first-class product external provenance mode. Commit/PR: none; publication not approved.
+
+## 2026-12-06 specialist audit and disposition
+
+Three Codex review tasks independently examined product provenance, validation controls, and evidence accuracy. They identified the lack of a first-class external import, stale active `NOT_RUN` wording, and a seeded-metric formula that depended on the expected Boolean rather than an independent behavior-change label. The [importer](../../veridicta/external.py) and [product Passports](../evidence-pack/real-world/) now cover the first gap; the active wording and metric formula were corrected. The audit also confirmed PROMO-001's Veridicta verdict checks the cap category, while six exact refund amounts are a separate experiment check. These were agent reviews, not independent human signoff or authenticated upstream provenance. Commit/PR: none.

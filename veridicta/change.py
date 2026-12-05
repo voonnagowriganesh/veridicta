@@ -199,6 +199,11 @@ def assess_fix(original_manifest, fixed_manifest, repo_root):
     """Reassess a distinct fix revision while preserving original results."""
     original = assess(original_manifest, repo_root)
     fixed = assess(fixed_manifest, repo_root)
+    return compare_fix_reports(original, fixed)
+
+
+def compare_fix_reports(original, fixed):
+    """Pin identities and classify fix evidence from two complete passports."""
     for side in ("baseline", "candidate"):
         if original[side]["contract_sha256"] != fixed[side]["contract_sha256"]:
             raise ValueError("contract identity changed during fix verification")

@@ -16,6 +16,8 @@ Status: `IN_PROGRESS`; Phase 0 is published and Phase 1 has started. The [judge-
 | POC-002 / Understand, Build, Test, Plan | Cross-domain check, ecosystem comparison, scope gate | [feasibility](../docs/research/PHASE1_FEASIBILITY.md), [comparison](../docs/research/COMPETITOR_COMPARISON.md), [Phase 1 gate](../docs/research/PHASE1_GATE.md), [MVP scope](../docs/requirements/MVP_SCOPE.md) | Five tests passed; unrelated HR fixture reused evaluator; Hypothesis found 10,000-cent seeded defect; microbenchmark limited to Windows | `7c48c0b`; no PR | Phase 1 completion authorized |
 | RES-003 / Build, Test, Review | Exercise bounded Option B feasibility gates on Windows | [pilots](../experiments/README.md), [gate record](../docs/research/OPTION_B_FEASIBILITY.md#2026-12-05-windows-pilot-update), [review](lifecycle/05-REVIEW.md) | Four new deterministic tests and MCP smoke passed; 4B model 10/12 rubric with two ambiguity misses; one synthetic reviewer walkthrough succeeded | None; no PR | Isolated experiments and phased architecture authorized |
 | DEV-003/004 / Build, Test | Integrate Git-scoped paired assessment, Passport, fix check and bounded MCP adapter | [architecture](../docs/architecture/ADR-0002-option-b-integration-proposal.md), [demo](../examples/change_assessment_demo.py), [build](lifecycle/03-BUILD.md), [test](lifecycle/04-TEST.md), [flow](../docs/architecture/veridicta-flow.svg) | 13 product tests passed across two synthetic domains; original demo risk found, fixed controls passed; zipapp and five-tool MCP SDK smokes passed | None; no PR | Phased architecture and further work authorized; business rule and product-report acceptance pending |
+| DEV-005 / Build, Test | Run trusted Python from pinned synthetic Git revisions on matched cases | [engine](../veridicta/live.py), [fixture](../examples/change_assessment_demo.py), [tests](../tests/test_live.py), [test record](lifecycle/04-TEST.md#dev-005-controlled-synthetic-live-checks) | Five matched live cases classified, seeded regression found, fixed revision passed controls; trust/path/pinned-worktree controls passed | None; no PR | Synthetic validation authorized; current-user execution boundary explicit |
+| RES-004 / Understand, Plan, Build, Test, Review, Document, Automate | Verify two genuine public implementations against narrow approved rules | [comparison](../docs/research/REAL_WORLD_VALIDATION_2026-12-05.md), [actual execution](../docs/research/REAL_WORLD_EXECUTION_2026-12-05.md), [Beancount Passport](evidence-pack/real-world/beancount-bc001-passport.json), [promotion Passport](evidence-pack/real-world/promotion-promo001-passport.json) | Beancount baseline/fix 10/10 each, three seeded violations detected and replayed; promotion refunds 6/6 matched; historical upstream reproduction unavailable | None; no PR | Restricted execution and BC-001/PROMO-001 approved; publication withheld |
 
 | DEV-001 / Build and Test | Validate versioned contracts and verify recorded observations | [build](lifecycle/03-BUILD.md), [tests](lifecycle/04-TEST.md) | Three product integration tests passed on Windows | See branch history | Apple Silicon release validation pending |
 
@@ -29,10 +31,12 @@ Status: `IN_PROGRESS`; Phase 0 is published and Phase 1 has started. The [judge-
 | Test | [04-TEST](lifecycle/04-TEST.md) | IN_PROGRESS; product integration and research tests |
 | Review | [05-REVIEW](lifecycle/05-REVIEW.md) | IN_PROGRESS |
 | Document | [06-DOCUMENT](lifecycle/06-DOCUMENT.md) | IN_PROGRESS |
-| Ship | [07-SHIP](lifecycle/07-SHIP.md) | NOT_STARTED |
-| Automate | [08-AUTOMATE](lifecycle/08-AUTOMATE.md) | NOT_STARTED |
+| Ship | [07-SHIP](lifecycle/07-SHIP.md) | IN_PROGRESS; local zipapp candidate only, no publication |
+| Automate | [08-AUTOMATE](lifecycle/08-AUTOMATE.md) | IN_PROGRESS; repeatable local tests and evidence scripts |
 
 Stage status reflects substantive lifecycle work, not merely a created file. Keep source data, commands, findings, and limitations reproducible without publishing personal paths or secrets.
+
+The [2026-12-06 product-generated external Passports](evidence-pack/real-world/external_bc001_baseline.html) and [import tests](../tests/test_external.py) connect the approved public-policy runs to the product CLI. The [execution report](../docs/research/REAL_WORLD_EXECUTION_2026-12-05.md) remains the source for Docker commands, measured outcomes and limits. These local changes are not yet committed or published.
 
 ## Phase 0 publication record
 

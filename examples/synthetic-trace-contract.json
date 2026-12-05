@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "kind": "sequential_sum_cap",
+  "id": "SYNTHETIC-TRACE-001",
+  "version": "1",
+  "approval": {"status": "approved", "reviewer": "synthetic fixture only", "version": "1"},
+  "source": {"text": "Approved amounts for one synthetic resource must not exceed 100 cents in sequence.", "locator": "synthetic fixture, not a real business policy"},
+  "unresolved": [],
+  "maximum_cents": 100
+}

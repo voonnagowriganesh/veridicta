@@ -33,3 +33,7 @@ Objective: distinguish participant-reported competition claims from the original
 ## GOV-004 — original form intake
 
 Objective: extract organizer requirements without promoting project goals or provisional weights. Capabilities: repository understanding, planning, documentation. Inputs: developer-supplied original form text and confirmed workshop date. Outputs: [source record](../COMPETITION_RULES.md), [22-row matrix](../COMPLIANCE_MATRIX.md), [roadmap](../../docs/ROADMAP.md). Validation: 18 mandatory and four encouraged requirements mapped; no independent live-form check. Limitation: cutoff time/zone and official judging criteria unknown. Commit/PR: none. Human approval: reconciliation authorized; commit/push pending.
+
+## RES-004 — independent public-policy intake
+
+Primary-source research and static source/test inspection mapped [Beancount balance assertions and a promotion refund cap](../../docs/research/REAL_WORLD_EXECUTION_2026-12-05.md) to pinned upstream implementations. The developer approved only BC-001 and PROMO-001; Oscar and HRMS remain research candidates. No private requirements or customer data were used. Historical Beancount issue #48 was found but not reproduced. Commit/PR: none; publication approval absent.

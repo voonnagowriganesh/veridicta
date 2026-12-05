@@ -1,0 +1,8 @@
+[
+  {"id":"partial_refund","order_items":[{"sku":"A","price":"100.00","quantity":2},{"sku":"B","price":"200.00","quantity":1}],"total_discount":"50.00","refund_items":[{"sku":"A","quantity":1}],"total_paid":"350.00","refunded_total":"0.00"},
+  {"id":"cumulative_cap","order_items":[{"sku":"A","price":"100.00","quantity":1}],"total_discount":"10.00","refund_items":[{"sku":"A","quantity":1}],"total_paid":"90.00","refunded_total":"80.00"},
+  {"id":"already_fully_refunded","order_items":[{"sku":"A","price":"100.00","quantity":1}],"total_discount":"10.00","refund_items":[{"sku":"A","quantity":1}],"total_paid":"90.00","refunded_total":"90.00"},
+  {"id":"two_item_cap","order_items":[{"sku":"A","price":"100.00","quantity":1},{"sku":"B","price":"100.00","quantity":1}],"total_discount":"20.00","refund_items":[{"sku":"A","quantity":1},{"sku":"B","quantity":1}],"total_paid":"180.00","refunded_total":"170.00"},
+  {"id":"holdout_equal_remaining","order_items":[{"sku":"A","price":"100.00","quantity":1}],"total_discount":"10.00","refund_items":[{"sku":"A","quantity":1}],"total_paid":"90.00","refunded_total":"0.00"},
+  {"id":"holdout_partial_cap","order_items":[{"sku":"A","price":"100.00","quantity":1}],"total_discount":"0.00","refund_items":[{"sku":"A","quantity":1}],"total_paid":"100.00","refunded_total":"25.00"}
+]

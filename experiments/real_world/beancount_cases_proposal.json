@@ -1,0 +1,12 @@
+[
+  {"id": "two_postings_match", "postings_cents": [7000, 3000], "calculated_cents": 10000, "asserted_cents": 10000, "expected": true},
+  {"id": "one_cent_mismatch", "postings_cents": [7000, 3000], "calculated_cents": 10000, "asserted_cents": 9999, "expected": false},
+  {"id": "negative_balance_match", "postings_cents": [-6000, 1000], "calculated_cents": -5000, "asserted_cents": -5000, "expected": true},
+  {"id": "duplicate_posting_mismatch", "postings_cents": [7000, 3000, 3000], "calculated_cents": 13000, "asserted_cents": 10000, "expected": false},
+  {"id": "zero_balance_empty", "postings_cents": [], "calculated_cents": 0, "asserted_cents": 0, "expected": true},
+  {"id": "zero_balance_net", "postings_cents": [1000, -1000], "calculated_cents": 0, "asserted_cents": 0, "expected": true},
+  {"id": "multiple_withdrawals", "postings_cents": [10000, -2500, -3000], "calculated_cents": 4500, "asserted_cents": 4500, "expected": true},
+  {"id": "cumulative_mismatch", "postings_cents": [2000, 3000, -500, 100], "calculated_cents": 4600, "asserted_cents": 4500, "expected": false},
+  {"id": "large_amount", "postings_cents": [1000000000000, -1], "calculated_cents": 999999999999, "asserted_cents": 999999999999, "expected": true},
+  {"id": "holdout_mixed_postings", "postings_cents": [-900, 1250, -275, 400], "calculated_cents": 475, "asserted_cents": 475, "expected": true}
+]

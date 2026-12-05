@@ -1,0 +1,6 @@
+[
+  {"id": "first", "amount_cents": 70, "approved": true},
+  {"id": "rejected", "amount_cents": 50, "approved": false},
+  {"id": "overshoot", "amount_cents": 40, "approved": false},
+  {"id": "later", "amount_cents": 5, "approved": true}
+]

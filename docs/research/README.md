@@ -2,6 +2,8 @@
 
 Status: `COMPLETED` for Phase 1 discovery and bounded scope selection on 2026-12-03. The [Phase 1 gate](PHASE1_GATE.md) states evidence and carried limits. The [discovery report](PHASE1_DISCOVERY.md), [domain-independent analysis](DOMAIN_INDEPENDENT_ASSURANCE.md), [competitor comparison](COMPETITOR_COMPARISON.md), [feasibility results](PHASE1_FEASIBILITY.md), [source register](SOURCE_REGISTER.md), and [initial probe](PHASE1_POC_RESULT.md) preserve the underlying work. Product validation remains in Phase 2.
 
+Phase 2 now includes a separate [real-world project comparison and policy map](REAL_WORLD_VALIDATION_2026-12-05.md) and [actual two-domain execution record](REAL_WORLD_EXECUTION_2026-12-05.md). Synthetic controls, externally executed public software and historical issue research are labeled separately.
+
 ## Workstreams
 
 | Workstream | Questions to resolve |

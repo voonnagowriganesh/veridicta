@@ -4,6 +4,8 @@
 
 As of 2026-12-05, [Windows gate pilots](research/OPTION_B_FEASIBILITY.md#2026-12-05-windows-pilot-update) informed accepted [ADR-0002](architecture/ADR-0002-option-b-integration-proposal.md). The developer estimated 8–12 focused hours per week, roughly 22–33 hours before the December 24 product target. A first Git-scoped paired assessment, Passport and MCP adapter now run locally; a controlled approved-policy corpus, sequential invariant, reviewer acceptance and release work remain. Keep the December 16–19 reliable Option A checkpoint and protect December 25–26 for release review. No P0 scope cut has been approved.
 
+The [synthetic trusted live path](../README.md#controlled-live-change-validation) now runs pinned Git blobs on matched cases. The separate [public-policy execution track](research/REAL_WORLD_EXECUTION_2026-12-05.md) ran approved Beancount and promotion-refund cases in restricted local containers, with actual Passports and measured limits. A [first-class external recording importer](../veridicta/external.py) now produces bounded product Passports while labeling producer claims unverified. Preserve both tracks and prioritize sequential invariants and release checks over a large additional application setup.
+
 Status: `IN_PROGRESS`. Dates below are developer-confirmed planning dates, except the **estimated official submission date**, which follows the form's “within one month of your workshop date” wording. The official cutoff time and time zone are `UNKNOWN`; do not infer them. The hard internal submission deadline is **2026-12-27**.
 
 | Milestone | Date / window | Gate and outcome | Current status |

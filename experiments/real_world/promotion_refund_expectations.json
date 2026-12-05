@@ -1,0 +1,8 @@
+[
+  {"id":"partial_refund","gross_refund_cents":8750,"remaining_refundable_cents":35000,"expected_refund_cents":8750,"expected_cap":false},
+  {"id":"cumulative_cap","gross_refund_cents":9000,"remaining_refundable_cents":1000,"expected_refund_cents":1000,"expected_cap":true},
+  {"id":"already_fully_refunded","gross_refund_cents":9000,"remaining_refundable_cents":0,"expected_refund_cents":0,"expected_cap":true},
+  {"id":"two_item_cap","gross_refund_cents":18000,"remaining_refundable_cents":1000,"expected_refund_cents":1000,"expected_cap":true},
+  {"id":"holdout_equal_remaining","gross_refund_cents":9000,"remaining_refundable_cents":9000,"expected_refund_cents":9000,"expected_cap":false},
+  {"id":"holdout_partial_cap","gross_refund_cents":10000,"remaining_refundable_cents":7500,"expected_refund_cents":7500,"expected_cap":true}
+]

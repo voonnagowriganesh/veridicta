@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "PROMO-001-cumulative-refund-cap",
+  "version": "promo-001-v1",
+  "approval": {"status": "approved", "reviewer": "developer approval 2026-12-05; scope recorded in real-world validation report", "version": "promo-001-v1"},
+  "assumptions": [
+    "Only proportional refund allocation for a nonnegative order paid amount and nonnegative prior refunds is proposed.",
+    "The remaining refundable amount is independently calculated as total paid minus already refunded; gross selected-item refund must be independently derived from the order snapshot.",
+    "A cap is expected when gross selected-item refund exceeds remaining refundable amount. Repeated quantities, invalid states and concurrency are outside this proposal."
+  ],
+  "unresolved": [],
+  "rule_order": "first_match",
+  "fields": {"gross_refund_cents": "int", "remaining_refundable_cents": "int"},
+  "rules": [
+    {"id": "PROMO-CAP-REQUIRED", "source": {"text": "If the selected-item gross refund exceeds the remaining refundable amount, the refund must be capped.", "locator": "https://github.com/faqtong39/mypromotion-engine-core/blob/e7f3c077371a9b9ecea53ca171a607765b322215/tests/test_refund.py#L87-L107"}, "when": [{"field": "gross_refund_cents", "op": "gt", "value_field": "remaining_refundable_cents"}], "outcome": true},
+    {"id": "PROMO-NO-CAP", "source": {"text": "A selected-item gross refund within the remaining refundable amount does not require a cap.", "locator": "https://github.com/faqtong39/mypromotion-engine-core/blob/e7f3c077371a9b9ecea53ca171a607765b322215/README.en.md#L68-L77"}, "when": [], "outcome": false}
+  ]
+}

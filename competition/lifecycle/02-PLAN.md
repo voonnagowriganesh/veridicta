@@ -35,3 +35,7 @@ Objective: translate confirmed workshop and internal milestone dates into a deli
 ## RES-003 — Option B architecture proposal
 
 On 2026-12-05, the [bounded gate evidence](../../docs/research/OPTION_B_FEASIBILITY.md#2026-12-05-windows-pilot-update), developer's 8–12-hour/week capacity, and [ADR-0002](../../docs/architecture/ADR-0002-option-b-integration-proposal.md) defined a reviewable integration order. Option A remains the release floor. The developer reviewed the ADR and requested phased product work on this laptop. No P0 cut or publication is authorized by this planning record. Commit/PR: none.
+
+## RES-004 — two-domain controlled validation plan
+
+The [research matrix](../../docs/research/REAL_WORLD_VALIDATION_2026-12-05.md) selected a lightweight accounting policy first and a separate commerce refund cap after reviewer approval. The [run plan](../../experiments/real_world/BEANCOUNT_OFFLINE_RUN_PLAN.md) specified pinned dependencies, offline container controls, independent cases, raw/normalized observation separation, seeded defect labeling and replay. Actual runs and measured limits are in the [execution record](../../docs/research/REAL_WORLD_EXECUTION_2026-12-05.md). As of December 5, 19 days remain until the December 24 product target and 22 until the December 27 hard internal submission; organizer cutoff time/zone remain unknown. Commit/PR: none.

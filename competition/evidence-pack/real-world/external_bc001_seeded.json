@@ -1,0 +1,439 @@
+{
+  "adapter_sha256": "564bc6b5643d36294604b7395e357409350a4a5d4b3f1647b54ab52e88b465ea",
+  "cases": [
+    {
+      "id": "two_postings_match",
+      "normalized": {
+        "id": "two_postings_match",
+        "input": {
+          "asserted_cents": 10000,
+          "calculated_cents": 10000
+        },
+        "observed": true
+      },
+      "normalized_sha256": "21709dad333ad8c995c28d7d67588f8fc53825f619d4ab74714c1bd6dcc041c1",
+      "raw": {
+        "id": "two_postings_match",
+        "input": {
+          "asserted_cents": 10000,
+          "calculated_cents": 10000
+        },
+        "ledger_sha256": "8565170437d583fbb758fa86eee399fc2bf5eb246f2a4683699d799c6a3b1c03",
+        "observed": true,
+        "upstream_errors": []
+      },
+      "raw_sha256": "d15d4b99e1b846d53385d2910e04383127effb520ac3c1e24ec4b9c759ff207d",
+      "status": "executed",
+      "verdict": "compliant",
+      "verification": {
+        "clause_id": "BC-BALANCE-MATCH",
+        "expected": true,
+        "id": "two_postings_match",
+        "input": {
+          "asserted_cents": 10000,
+          "calculated_cents": 10000
+        },
+        "match": true,
+        "observed": true,
+        "source": {
+          "locator": "https://beancount.github.io/docs/balance_assertions_in_beancount/ — Partial vs. Complete Assertions; File vs. Date Assertions",
+          "text": "A single-currency assertion succeeds when the calculated prior balance equals its asserted amount."
+        }
+      }
+    },
+    {
+      "id": "one_cent_mismatch",
+      "normalized": {
+        "id": "one_cent_mismatch",
+        "input": {
+          "asserted_cents": 9999,
+          "calculated_cents": 10000
+        },
+        "observed": true
+      },
+      "normalized_sha256": "c7e71c74c5cee10ddd5cdb02f7145a8ed3aa529f6c415791bf80e26fe220dc79",
+      "raw": {
+        "id": "one_cent_mismatch",
+        "input": {
+          "asserted_cents": 9999,
+          "calculated_cents": 10000
+        },
+        "ledger_sha256": "a9b04a5589c799f7b983836e10d827c790a1f6bbacb9279695d8ac686aa4641f",
+        "observed": true,
+        "upstream_errors": []
+      },
+      "raw_sha256": "78f0e3af2afa2c576481f3a18382dc0fbd64950a3496d002e36dc787adb40d79",
+      "status": "executed",
+      "verdict": "violation",
+      "verification": {
+        "clause_id": "BC-BALANCE-MISMATCH",
+        "expected": false,
+        "id": "one_cent_mismatch",
+        "input": {
+          "asserted_cents": 9999,
+          "calculated_cents": 10000
+        },
+        "match": false,
+        "observed": true,
+        "source": {
+          "locator": "https://beancount.github.io/docs/balance_assertions_in_beancount/ — Partial vs. Complete Assertions",
+          "text": "A different calculated prior balance produces a balance assertion failure."
+        }
+      }
+    },
+    {
+      "id": "negative_balance_match",
+      "normalized": {
+        "id": "negative_balance_match",
+        "input": {
+          "asserted_cents": -5000,
+          "calculated_cents": -5000
+        },
+        "observed": true
+      },
+      "normalized_sha256": "8f7acec416764580e7f1a8d1da082fe87f3e2d1cf2fa0213da2c382b2004406b",
+      "raw": {
+        "id": "negative_balance_match",
+        "input": {
+          "asserted_cents": -5000,
+          "calculated_cents": -5000
+        },
+        "ledger_sha256": "72729b02199afd0d1216df521f27127ec98597d6a59edfd12e2185f060aca728",
+        "observed": true,
+        "upstream_errors": []
+      },
+      "raw_sha256": "1e21a8fb5a484d16344154b303ca847c19e36661e1339e178f642c8970063287",
+      "status": "executed",
+      "verdict": "compliant",
+      "verification": {
+        "clause_id": "BC-BALANCE-MATCH",
+        "expected": true,
+        "id": "negative_balance_match",
+        "input": {
+          "asserted_cents": -5000,
+          "calculated_cents": -5000
+        },
+        "match": true,
+        "observed": true,
+        "source": {
+          "locator": "https://beancount.github.io/docs/balance_assertions_in_beancount/ — Partial vs. Complete Assertions; File vs. Date Assertions",
+          "text": "A single-currency assertion succeeds when the calculated prior balance equals its asserted amount."
+        }
+      }
+    },
+    {
+      "id": "duplicate_posting_mismatch",
+      "normalized": {
+        "id": "duplicate_posting_mismatch",
+        "input": {
+          "asserted_cents": 10000,
+          "calculated_cents": 13000
+        },
+        "observed": true
+      },
+      "normalized_sha256": "e10f05e0a47b3e1d8a24d07b50f253c867bafc56666aa73f0cdac23f9c9391ba",
+      "raw": {
+        "id": "duplicate_posting_mismatch",
+        "input": {
+          "asserted_cents": 10000,
+          "calculated_cents": 13000
+        },
+        "ledger_sha256": "edccd6e74f1daf9d50436f4601c3242007cb7531e26676c081c994cd8bd469a2",
+        "observed": true,
+        "upstream_errors": []
+      },
+      "raw_sha256": "cf3a84dfa9c516219b8cc6844514d2d2a8cbd2b305645e794c1055ee947a95a6",
+      "status": "executed",
+      "verdict": "violation",
+      "verification": {
+        "clause_id": "BC-BALANCE-MISMATCH",
+        "expected": false,
+        "id": "duplicate_posting_mismatch",
+        "input": {
+          "asserted_cents": 10000,
+          "calculated_cents": 13000
+        },
+        "match": false,
+        "observed": true,
+        "source": {
+          "locator": "https://beancount.github.io/docs/balance_assertions_in_beancount/ — Partial vs. Complete Assertions",
+          "text": "A different calculated prior balance produces a balance assertion failure."
+        }
+      }
+    },
+    {
+      "id": "zero_balance_empty",
+      "normalized": {
+        "id": "zero_balance_empty",
+        "input": {
+          "asserted_cents": 0,
+          "calculated_cents": 0
+        },
+        "observed": true
+      },
+      "normalized_sha256": "7bcf78eb73b68ff2876616ac19fc30fa97b0b29461a9117fc0f298da6091e686",
+      "raw": {
+        "id": "zero_balance_empty",
+        "input": {
+          "asserted_cents": 0,
+          "calculated_cents": 0
+        },
+        "ledger_sha256": "98b553f6dd7b4ac7dfb7278bc499e1c6342dfa41b17945c7e92ae766ecbb58c1",
+        "observed": true,
+        "upstream_errors": []
+      },
+      "raw_sha256": "a8ab7f701eafb32de2160f52df64a0d8f1660ef8b4a5e525a6e1fd78f120a5e1",
+      "status": "executed",
+      "verdict": "compliant",
+      "verification": {
+        "clause_id": "BC-BALANCE-MATCH",
+        "expected": true,
+        "id": "zero_balance_empty",
+        "input": {
+          "asserted_cents": 0,
+          "calculated_cents": 0
+        },
+        "match": true,
+        "observed": true,
+        "source": {
+          "locator": "https://beancount.github.io/docs/balance_assertions_in_beancount/ — Partial vs. Complete Assertions; File vs. Date Assertions",
+          "text": "A single-currency assertion succeeds when the calculated prior balance equals its asserted amount."
+        }
+      }
+    },
+    {
+      "id": "zero_balance_net",
+      "normalized": {
+        "id": "zero_balance_net",
+        "input": {
+          "asserted_cents": 0,
+          "calculated_cents": 0
+        },
+        "observed": true
+      },
+      "normalized_sha256": "58fcbbedeb53d43c21d2a7afd216d9fd6f1c6ffcdd0393485e4dd9c8cfccb452",
+      "raw": {
+        "id": "zero_balance_net",
+        "input": {
+          "asserted_cents": 0,
+          "calculated_cents": 0
+        },
+        "ledger_sha256": "6f3f4778e4dbe2df8eb0ad99ed66f9b1b466e2b77a913c317b8803169e490370",
+        "observed": true,
+        "upstream_errors": []
+      },
+      "raw_sha256": "4019112b8a747f07b31d54f390dfc5ea17b03dcd3406edded115fbcfc4b85f92",
+      "status": "executed",
+      "verdict": "compliant",
+      "verification": {
+        "clause_id": "BC-BALANCE-MATCH",
+        "expected": true,
+        "id": "zero_balance_net",
+        "input": {
+          "asserted_cents": 0,
+          "calculated_cents": 0
+        },
+        "match": true,
+        "observed": true,
+        "source": {
+          "locator": "https://beancount.github.io/docs/balance_assertions_in_beancount/ — Partial vs. Complete Assertions; File vs. Date Assertions",
+          "text": "A single-currency assertion succeeds when the calculated prior balance equals its asserted amount."
+        }
+      }
+    },
+    {
+      "id": "multiple_withdrawals",
+      "normalized": {
+        "id": "multiple_withdrawals",
+        "input": {
+          "asserted_cents": 4500,
+          "calculated_cents": 4500
+        },
+        "observed": true
+      },
+      "normalized_sha256": "958d4ff0c29d0d6fe69ecfcf17d4d345f83eb9387d616184c8092661ca086bf2",
+      "raw": {
+        "id": "multiple_withdrawals",
+        "input": {
+          "asserted_cents": 4500,
+          "calculated_cents": 4500
+        },
+        "ledger_sha256": "57d66ed02dc9010243cd8d5c6a832d31dfb562a0ac33ee7b94e2351b661fe341",
+        "observed": true,
+        "upstream_errors": []
+      },
+      "raw_sha256": "9bb0406c49584d2b528fb01b1139773874d47955f1b384734a3c15b2649c2486",
+      "status": "executed",
+      "verdict": "compliant",
+      "verification": {
+        "clause_id": "BC-BALANCE-MATCH",
+        "expected": true,
+        "id": "multiple_withdrawals",
+        "input": {
+          "asserted_cents": 4500,
+          "calculated_cents": 4500
+        },
+        "match": true,
+        "observed": true,
+        "source": {
+          "locator": "https://beancount.github.io/docs/balance_assertions_in_beancount/ — Partial vs. Complete Assertions; File vs. Date Assertions",
+          "text": "A single-currency assertion succeeds when the calculated prior balance equals its asserted amount."
+        }
+      }
+    },
+    {
+      "id": "cumulative_mismatch",
+      "normalized": {
+        "id": "cumulative_mismatch",
+        "input": {
+          "asserted_cents": 4500,
+          "calculated_cents": 4600
+        },
+        "observed": true
+      },
+      "normalized_sha256": "12beca0a1b409af585b0cd45d19f176c342f93b60e817940daa9ef181562145e",
+      "raw": {
+        "id": "cumulative_mismatch",
+        "input": {
+          "asserted_cents": 4500,
+          "calculated_cents": 4600
+        },
+        "ledger_sha256": "2c93bcad99028e02b8bf2102ef5938eb1901b3c5eab804cb7ee79a34a0f9f5fb",
+        "observed": true,
+        "upstream_errors": []
+      },
+      "raw_sha256": "4193f8c98ff6d3648a14304971070073f8dc4cd5b26431d5f4c25940ae82102f",
+      "status": "executed",
+      "verdict": "violation",
+      "verification": {
+        "clause_id": "BC-BALANCE-MISMATCH",
+        "expected": false,
+        "id": "cumulative_mismatch",
+        "input": {
+          "asserted_cents": 4500,
+          "calculated_cents": 4600
+        },
+        "match": false,
+        "observed": true,
+        "source": {
+          "locator": "https://beancount.github.io/docs/balance_assertions_in_beancount/ — Partial vs. Complete Assertions",
+          "text": "A different calculated prior balance produces a balance assertion failure."
+        }
+      }
+    },
+    {
+      "id": "large_amount",
+      "normalized": {
+        "id": "large_amount",
+        "input": {
+          "asserted_cents": 999999999999,
+          "calculated_cents": 999999999999
+        },
+        "observed": true
+      },
+      "normalized_sha256": "37a5878f28453b723d36a0ec816bca1a14c092fbfbc2806cead4f63be9c92727",
+      "raw": {
+        "id": "large_amount",
+        "input": {
+          "asserted_cents": 999999999999,
+          "calculated_cents": 999999999999
+        },
+        "ledger_sha256": "68df3ee542d0a572894229420a0ad110e84279bd97b40ff64894dee00d87263b",
+        "observed": true,
+        "upstream_errors": []
+      },
+      "raw_sha256": "6a241b51d225d59a5787b3505c38a0c891f1a433d1436bad5a33bc0d0b9f1139",
+      "status": "executed",
+      "verdict": "compliant",
+      "verification": {
+        "clause_id": "BC-BALANCE-MATCH",
+        "expected": true,
+        "id": "large_amount",
+        "input": {
+          "asserted_cents": 999999999999,
+          "calculated_cents": 999999999999
+        },
+        "match": true,
+        "observed": true,
+        "source": {
+          "locator": "https://beancount.github.io/docs/balance_assertions_in_beancount/ — Partial vs. Complete Assertions; File vs. Date Assertions",
+          "text": "A single-currency assertion succeeds when the calculated prior balance equals its asserted amount."
+        }
+      }
+    },
+    {
+      "id": "holdout_mixed_postings",
+      "normalized": {
+        "id": "holdout_mixed_postings",
+        "input": {
+          "asserted_cents": 475,
+          "calculated_cents": 475
+        },
+        "observed": true
+      },
+      "normalized_sha256": "1fb1e109d4147398b43a1172b4c4e4fe062cc8ccefb4ed23c2951efdc5640d8a",
+      "raw": {
+        "id": "holdout_mixed_postings",
+        "input": {
+          "asserted_cents": 475,
+          "calculated_cents": 475
+        },
+        "ledger_sha256": "f019c13a80740dda815968338e137c8f3732a88271c77eb15bb187cfe81ed109",
+        "observed": true,
+        "upstream_errors": []
+      },
+      "raw_sha256": "cb12be17de65f8bc7f637fa78850311ceacadc698d33782d06b5640cf0b9915e",
+      "status": "executed",
+      "verdict": "compliant",
+      "verification": {
+        "clause_id": "BC-BALANCE-MATCH",
+        "expected": true,
+        "id": "holdout_mixed_postings",
+        "input": {
+          "asserted_cents": 475,
+          "calculated_cents": 475
+        },
+        "match": true,
+        "observed": true,
+        "source": {
+          "locator": "https://beancount.github.io/docs/balance_assertions_in_beancount/ — Partial vs. Complete Assertions; File vs. Date Assertions",
+          "text": "A single-currency assertion succeeds when the calculated prior balance equals its asserted amount."
+        }
+      }
+    }
+  ],
+  "contract_id": "BC-001-single-currency-balance-assertion",
+  "contract_sha256": "190a561faaa35ccf8959cda0ab9e0bb7a7bf41030cc45c3251cc3f133f475aa4",
+  "contract_version": "bc-001-v1",
+  "counts": {
+    "compliant": 7,
+    "violation": 3
+  },
+  "id": "BC-001-seeded-import-2026-12-05",
+  "kind": "external_observation_passport",
+  "limitations": [
+    "Local hashes pin imported files; they do not authenticate upstream execution.",
+    "The adapter's semantic mapping from raw output to normalized observations is not independently verified here.",
+    "Only the approved scalar contract determines Veridicta verdicts.",
+    "No third-party code was executed by this import."
+  ],
+  "manifest_sha256": "c8946901c86a001130ddf6ea4d255754fc43875352a9d1f25fc6c8679e818ba3",
+  "mode": "imported_external_observations",
+  "observations_sha256": "e2b3f1993c460dfd1e09feb6356096e445ebdbd574591cffe9e91f7924a68024",
+  "provenance": {
+    "approval_scope": "BC-001 bc-001-v1 single USD account exact-cent beginning-of-day assertion; seeded implementation is not an upstream defect",
+    "artifact_sha256": "4518eaf62c70b77f7bbc25e2518f2860476f44f180cdc0cda4c822f01c4c31f2",
+    "commit": "eeda2aa2a3204ffb980dab11220b2abde5e80b38 plus labeled local comparator bypass",
+    "environment": "Windows host; Docker Linux amd64, network none, read-only, UID 65534, 512 MiB, 1 CPU, 30 second timeout",
+    "execution_command": "restricted Docker run of deliberately seeded image; see BEANCOUNT_OFFLINE_RUN_PLAN.md",
+    "license": "GPL-2.0-only",
+    "project": "Beancount deliberately seeded derivative",
+    "release": "3.2.3 derived test image",
+    "repository": "https://github.com/beancount/beancount",
+    "rule_source": "https://beancount.github.io/docs/balance_assertions_in_beancount/"
+  },
+  "provenance_status": "declared_unverified",
+  "raw_output_sha256": "45107e50a511671b8047ce1172eeb35a813c88fb8804612ae14a2384a3e925e7",
+  "review_state": "human_review_required",
+  "schema_version": 1
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "BC-001-seeded-import-2026-12-05",
+  "contract": {"path": "experiments/real_world/beancount_balance_contract_proposal.json", "sha256": "190a561faaa35ccf8959cda0ab9e0bb7a7bf41030cc45c3251cc3f133f475aa4"},
+  "observations": {"path": "dist/real-world/beancount-seeded-observations.json", "sha256": "e2b3f1993c460dfd1e09feb6356096e445ebdbd574591cffe9e91f7924a68024"},
+  "raw_output": {"path": "dist/real-world/beancount-seeded-raw.json", "sha256": "45107e50a511671b8047ce1172eeb35a813c88fb8804612ae14a2384a3e925e7"},
+  "adapter": {"path": "experiments/real_world/normalize_beancount.py", "sha256": "564bc6b5643d36294604b7395e357409350a4a5d4b3f1647b54ab52e88b465ea"},
+  "provenance": {
+    "project": "Beancount deliberately seeded derivative", "repository": "https://github.com/beancount/beancount", "license": "GPL-2.0-only",
+    "release": "3.2.3 derived test image", "commit": "eeda2aa2a3204ffb980dab11220b2abde5e80b38 plus labeled local comparator bypass",
+    "artifact_sha256": "4518eaf62c70b77f7bbc25e2518f2860476f44f180cdc0cda4c822f01c4c31f2",
+    "rule_source": "https://beancount.github.io/docs/balance_assertions_in_beancount/",
+    "execution_command": "restricted Docker run of deliberately seeded image; see BEANCOUNT_OFFLINE_RUN_PLAN.md",
+    "environment": "Windows host; Docker Linux amd64, network none, read-only, UID 65534, 512 MiB, 1 CPU, 30 second timeout",
+    "approval_scope": "BC-001 bc-001-v1 single USD account exact-cent beginning-of-day assertion; seeded implementation is not an upstream defect"
+  }
+}

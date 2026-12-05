@@ -31,3 +31,19 @@ On 2026-12-05, built isolated [synthetic Git, paired-recording, invariant and fi
 ## DEV-003/004 local integration
 
 Under accepted [ADR-0002](../../docs/architecture/ADR-0002-option-b-integration-proposal.md), added a versioned change manifest, read-only Git scope inspection, paired baseline/candidate evaluation, case-level expected-change attestation, explicit unknowns, raw hashes, fix reassessment and escaped offline [Passport](../../veridicta/passport.py). The [CLI](../../veridicta/cli.py) exposes `assess` and `assess-fix`; the [synthetic generator](../../examples/change_assessment_demo.py) creates a reviewable fixture. The optional [MCP adapter](../../veridicta/mcp_server.py) exposes five bounded read-only tools through the SDK and no target-code runner. Inputs and outputs are local recorded data. Git IDs and producer declarations do not authenticate output provenance. See [test results](04-TEST.md). Commit/PR: none. Human authorization: further development requested on this laptop; publication not authorized.
+
+## DEV-005 trusted pinned-source live validation
+
+The [live engine](../../veridicta/live.py) reads the exact Python blobs at the manifest's Git commits, checks file type/path/size, and executes them only through the CLI's explicit `--trust-local-code` path. Both sides receive the same cases; the report identifies the commits, Git blobs, source hashes and mode. The [demo generator](../../examples/change_assessment_demo.py) supplies synthetic baseline, defective candidate and fixed target commits. The original/fixed reports reuse the deterministic Passport and fix comparison. This is a trusted local execution path with current-user permissions, not a third-party sandbox. See [test results](04-TEST.md). Commit/PR: none for this continuation.
+
+## RES-004 — external adapters and evidence builders
+
+Added reviewed [Beancount adapters, corpus, normalizer, seeded-image recipe and Passport builder](../../experiments/real_world/BEANCOUNT_OFFLINE_RUN_PLAN.md), plus a separate [promotion refund adapter and normalizer](../../experiments/real_world/promotion_refund_explore.py). Third-party code ran only in restricted Docker; Veridicta imported normalized observations via its existing `verify` command. The evidence scripts created [two public-safe Passports](../evidence-pack/real-world/) with source hashes, raw output, expected/observed values, replay and limits. This is validation tooling, not a general product unknown-code runner. Commit/PR: none; developer authorized controlled execution but not publication.
+
+## DEV-005 / RES-004 imported external Passport
+
+On 2026-12-06, added [versioned external import](../../veridicta/external.py) and [single-run escaped renderer](../../veridicta/passport.py). `import-external` reads pinned local artifacts, validates hashes, raw/normalized case links and typed nonexecuted states, applies the approved scalar contract, and records declared project/version/source/command/environment details. It executes no third-party code. The [rebuild script](../../experiments/real_world/render_external_imports.py) generated [product Passports](../evidence-pack/real-world/external_bc001_baseline.html) from the preserved Beancount and promotion recordings. Producer declarations and adapter meaning remain subject to human review. Commit/PR: none; publication not authorized.
+
+## DEV-006 synthetic sequential trace
+
+Added a distinct [versioned trace contract and checker](../../veridicta/trace.py) plus CLI `verify-trace`. It validates the full recorded event sequence, computes the approved cumulative amount, and returns the first failing prefix with contract and trace hashes. The [example policy](../../examples/synthetic-trace-contract.json) is synthetic and has no authority over the real-world contracts. It does not execute targets or claim concurrent safety. Paired revision integration and real-policy approval remain open.

@@ -33,3 +33,7 @@ Objective: provide a public-safe judge entry and source-backed requirement map. 
 ## RES-001 — Phase 1 research and handoff
 
 Objective: publish sourced research, decision and reproducible resumption steps. Capabilities: documentation and terminal validation. Outputs: [Phase 1 gate](../../docs/research/PHASE1_GATE.md), [MVP scope](../../docs/requirements/MVP_SCOPE.md), [ADR-0001](../../docs/architecture/ADR-0001-first-release-boundary.md), [single tracked handoff](../../PROJECT_STATE.md), updated [task tracker](../../docs/TASKS.md) and [evidence pack](../evidence-pack/README.md). Validation and limitations: [daily progress](../DAILY_PROGRESS.md); target Mac and stakeholder review remain Phase 2 gates. Commit: `7c48c0b`; PR: none. Human authorization: Phase 1 completion requested.
+
+## RES-004 — reproducible external-run record
+
+The [research map](../../docs/research/REAL_WORLD_VALIDATION_2026-12-05.md), [actual execution report](../../docs/research/REAL_WORLD_EXECUTION_2026-12-05.md), [offline run instructions](../../experiments/real_world/BEANCOUNT_OFFLINE_RUN_PLAN.md) and [two Passports](../evidence-pack/real-world/) record policy clauses, exact artifacts, commands, inputs, actual outputs, normalized observations, metrics and limits. Historical defect reproduction is explicitly unavailable. Documentation remains local and uncommitted. Commit/PR: none.

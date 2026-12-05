@@ -1,0 +1,519 @@
+{
+  "schema_version": 1,
+  "kind": "software_change_passport",
+  "mode": "external_upstream_recorded_observations",
+  "change_id": "PROMO-001-pristine-baseline",
+  "project": "mypromotion-engine-core",
+  "repository": "https://github.com/faqtong39/mypromotion-engine-core",
+  "license": "Apache-2.0",
+  "project_version": "0.1.0 (untagged source snapshot)",
+  "commit": "e7f3c077371a9b9ecea53ca171a607765b322215",
+  "source_path": "promotion_engine/refund.py",
+  "source_sha256": "d561b2fa088b00cdce2ae78a4b1c55bb12a1f9c545655590b1e539c276a19b92",
+  "rule_sources": [
+    "https://github.com/faqtong39/mypromotion-engine-core/blob/e7f3c077371a9b9ecea53ca171a607765b322215/README.en.md",
+    "https://github.com/faqtong39/mypromotion-engine-core/blob/e7f3c077371a9b9ecea53ca171a607765b322215/tests/test_refund.py"
+  ],
+  "contract_id": "PROMO-001-cumulative-refund-cap",
+  "contract_version": "promo-001-v1",
+  "contract_sha256": "71abd511ef76c1d04e9c07fe560fa998b7d424b85c6692164b7a2f10c7eea74f",
+  "case_set_sha256": "ac8d7ec366ecd5eeb0a02f4db5c0e946ec06ecee0761a6d87ee5c3e0ce4bb344",
+  "independent_expectations_sha256": "9dc0b140339e479faf615fe16e83852b10121a56b9819aa39ad10c4c820ba064",
+  "environment": "Windows laptop, Docker Desktop 29.0.1, pinned Python 3.11 Linux image, network none, read-only root/source/fixture mounts, no capabilities, no-new-privileges, UID 65534, 256 MiB, 1 CPU, 64 PID limit, 32 MiB tmpfs, 30s timeout",
+  "observation_source": "actual pinned upstream refund.py via importlib; imported into Veridicta verify",
+  "container_wall_ms": 1959.7574,
+  "metrics": {
+    "scenarios_attempted": 6,
+    "successfully_executed": 6,
+    "execution_failures": 0,
+    "unsupported_scenarios": 0,
+    "known_correct_controls": 6,
+    "false_positives": 0,
+    "false_negatives": "UNAVAILABLE: no known defective implementation tested",
+    "detection_precision": "UNAVAILABLE: no positive detection target",
+    "detection_recall": "UNAVAILABLE: no known defective implementation tested",
+    "replay_success": "UNAVAILABLE: no discrepancy to replay",
+    "contract_clauses_exercised": 2,
+    "contract_clauses_total": 2
+  },
+  "cases": [
+    {
+      "id": "partial_refund",
+      "input": {
+        "id": "partial_refund",
+        "order_items": [
+          {
+            "sku": "A",
+            "price": "100.00",
+            "quantity": 2
+          },
+          {
+            "sku": "B",
+            "price": "200.00",
+            "quantity": 1
+          }
+        ],
+        "total_discount": "50.00",
+        "refund_items": [
+          {
+            "sku": "A",
+            "quantity": 1
+          }
+        ],
+        "total_paid": "350.00",
+        "refunded_total": "0.00"
+      },
+      "independent_expectation": {
+        "id": "partial_refund",
+        "gross_refund_cents": 8750,
+        "remaining_refundable_cents": 35000,
+        "expected_refund_cents": 8750,
+        "expected_cap": false
+      },
+      "upstream_output": {
+        "discounts": [
+          {
+            "allocated_discount": "25.00",
+            "original_price": "200.00",
+            "payable": "175.00",
+            "quantity": 2,
+            "sku": "A",
+            "strategy": "proportional"
+          },
+          {
+            "allocated_discount": "25.00",
+            "original_price": "200.00",
+            "payable": "175.00",
+            "quantity": 1,
+            "sku": "B",
+            "strategy": "proportional"
+          }
+        ],
+        "duration_ns": 149198,
+        "id": "partial_refund",
+        "result": {
+          "refund_amount": "87.50",
+          "refund_items": [
+            {
+              "allocated_discount": "12.50",
+              "original_price": "100.00",
+              "quantity": 1,
+              "refund_amount": "87.50",
+              "sku": "A"
+            }
+          ],
+          "refunded_total": "87.50",
+          "remaining_payable": "262.50"
+        },
+        "status": "executed"
+      },
+      "normalized_observation": false,
+      "veridicta_expected": false,
+      "veridicta_match": true,
+      "replay_args": [
+        "python",
+        "-B",
+        "-m",
+        "veridicta",
+        "verify",
+        "experiments/real_world/promotion_refund_cap_contract_proposal.json",
+        "dist/real-world/promotion-refund-observations.json",
+        "--case",
+        "partial_refund"
+      ]
+    },
+    {
+      "id": "cumulative_cap",
+      "input": {
+        "id": "cumulative_cap",
+        "order_items": [
+          {
+            "sku": "A",
+            "price": "100.00",
+            "quantity": 1
+          }
+        ],
+        "total_discount": "10.00",
+        "refund_items": [
+          {
+            "sku": "A",
+            "quantity": 1
+          }
+        ],
+        "total_paid": "90.00",
+        "refunded_total": "80.00"
+      },
+      "independent_expectation": {
+        "id": "cumulative_cap",
+        "gross_refund_cents": 9000,
+        "remaining_refundable_cents": 1000,
+        "expected_refund_cents": 1000,
+        "expected_cap": true
+      },
+      "upstream_output": {
+        "discounts": [
+          {
+            "allocated_discount": "10.00",
+            "original_price": "100.00",
+            "payable": "90.00",
+            "quantity": 1,
+            "sku": "A",
+            "strategy": "proportional"
+          }
+        ],
+        "duration_ns": 428695,
+        "id": "cumulative_cap",
+        "result": {
+          "cap_reason": "\u8ba1\u7b97\u9000\u6b3e\u91d1\u989d 90.00 \u8d85\u8fc7\u5269\u4f59\u53ef\u9000\u91d1\u989d 10.00\uff0c\u5df2\u622a\u65ad",
+          "capped": true,
+          "refund_amount": "10.00",
+          "refund_items": [
+            {
+              "allocated_discount": "10.00",
+              "capped": true,
+              "original_price": "100.00",
+              "quantity": 1,
+              "refund_amount": "10.00",
+              "sku": "A"
+            }
+          ],
+          "refunded_total": "90.00",
+          "remaining_payable": "0.00"
+        },
+        "status": "executed"
+      },
+      "normalized_observation": true,
+      "veridicta_expected": true,
+      "veridicta_match": true,
+      "replay_args": [
+        "python",
+        "-B",
+        "-m",
+        "veridicta",
+        "verify",
+        "experiments/real_world/promotion_refund_cap_contract_proposal.json",
+        "dist/real-world/promotion-refund-observations.json",
+        "--case",
+        "cumulative_cap"
+      ]
+    },
+    {
+      "id": "already_fully_refunded",
+      "input": {
+        "id": "already_fully_refunded",
+        "order_items": [
+          {
+            "sku": "A",
+            "price": "100.00",
+            "quantity": 1
+          }
+        ],
+        "total_discount": "10.00",
+        "refund_items": [
+          {
+            "sku": "A",
+            "quantity": 1
+          }
+        ],
+        "total_paid": "90.00",
+        "refunded_total": "90.00"
+      },
+      "independent_expectation": {
+        "id": "already_fully_refunded",
+        "gross_refund_cents": 9000,
+        "remaining_refundable_cents": 0,
+        "expected_refund_cents": 0,
+        "expected_cap": true
+      },
+      "upstream_output": {
+        "discounts": [
+          {
+            "allocated_discount": "10.00",
+            "original_price": "100.00",
+            "payable": "90.00",
+            "quantity": 1,
+            "sku": "A",
+            "strategy": "proportional"
+          }
+        ],
+        "duration_ns": 34699,
+        "id": "already_fully_refunded",
+        "result": {
+          "message": "\u8be5\u8ba2\u5355\u5df2\u65e0\u5269\u4f59\u53ef\u9000\u91d1\u989d",
+          "refund_amount": "0.00",
+          "refund_items": [],
+          "refunded_total": "90.00",
+          "remaining_payable": "0.00"
+        },
+        "status": "executed"
+      },
+      "normalized_observation": true,
+      "veridicta_expected": true,
+      "veridicta_match": true,
+      "replay_args": [
+        "python",
+        "-B",
+        "-m",
+        "veridicta",
+        "verify",
+        "experiments/real_world/promotion_refund_cap_contract_proposal.json",
+        "dist/real-world/promotion-refund-observations.json",
+        "--case",
+        "already_fully_refunded"
+      ]
+    },
+    {
+      "id": "two_item_cap",
+      "input": {
+        "id": "two_item_cap",
+        "order_items": [
+          {
+            "sku": "A",
+            "price": "100.00",
+            "quantity": 1
+          },
+          {
+            "sku": "B",
+            "price": "100.00",
+            "quantity": 1
+          }
+        ],
+        "total_discount": "20.00",
+        "refund_items": [
+          {
+            "sku": "A",
+            "quantity": 1
+          },
+          {
+            "sku": "B",
+            "quantity": 1
+          }
+        ],
+        "total_paid": "180.00",
+        "refunded_total": "170.00"
+      },
+      "independent_expectation": {
+        "id": "two_item_cap",
+        "gross_refund_cents": 18000,
+        "remaining_refundable_cents": 1000,
+        "expected_refund_cents": 1000,
+        "expected_cap": true
+      },
+      "upstream_output": {
+        "discounts": [
+          {
+            "allocated_discount": "10.00",
+            "original_price": "100.00",
+            "payable": "90.00",
+            "quantity": 1,
+            "sku": "A",
+            "strategy": "proportional"
+          },
+          {
+            "allocated_discount": "10.00",
+            "original_price": "100.00",
+            "payable": "90.00",
+            "quantity": 1,
+            "sku": "B",
+            "strategy": "proportional"
+          }
+        ],
+        "duration_ns": 103599,
+        "id": "two_item_cap",
+        "result": {
+          "cap_reason": "\u8ba1\u7b97\u9000\u6b3e\u91d1\u989d 180.00 \u8d85\u8fc7\u5269\u4f59\u53ef\u9000\u91d1\u989d 10.00\uff0c\u5df2\u622a\u65ad",
+          "capped": true,
+          "refund_amount": "10.00",
+          "refund_items": [
+            {
+              "allocated_discount": "10.00",
+              "capped": true,
+              "original_price": "100.00",
+              "quantity": 1,
+              "refund_amount": "5.00",
+              "sku": "A"
+            },
+            {
+              "allocated_discount": "10.00",
+              "capped": true,
+              "original_price": "100.00",
+              "quantity": 1,
+              "refund_amount": "5.00",
+              "sku": "B"
+            }
+          ],
+          "refunded_total": "180.00",
+          "remaining_payable": "0.00"
+        },
+        "status": "executed"
+      },
+      "normalized_observation": true,
+      "veridicta_expected": true,
+      "veridicta_match": true,
+      "replay_args": [
+        "python",
+        "-B",
+        "-m",
+        "veridicta",
+        "verify",
+        "experiments/real_world/promotion_refund_cap_contract_proposal.json",
+        "dist/real-world/promotion-refund-observations.json",
+        "--case",
+        "two_item_cap"
+      ]
+    },
+    {
+      "id": "holdout_equal_remaining",
+      "input": {
+        "id": "holdout_equal_remaining",
+        "order_items": [
+          {
+            "sku": "A",
+            "price": "100.00",
+            "quantity": 1
+          }
+        ],
+        "total_discount": "10.00",
+        "refund_items": [
+          {
+            "sku": "A",
+            "quantity": 1
+          }
+        ],
+        "total_paid": "90.00",
+        "refunded_total": "0.00"
+      },
+      "independent_expectation": {
+        "id": "holdout_equal_remaining",
+        "gross_refund_cents": 9000,
+        "remaining_refundable_cents": 9000,
+        "expected_refund_cents": 9000,
+        "expected_cap": false
+      },
+      "upstream_output": {
+        "discounts": [
+          {
+            "allocated_discount": "10.00",
+            "original_price": "100.00",
+            "payable": "90.00",
+            "quantity": 1,
+            "sku": "A",
+            "strategy": "proportional"
+          }
+        ],
+        "duration_ns": 40199,
+        "id": "holdout_equal_remaining",
+        "result": {
+          "refund_amount": "90.00",
+          "refund_items": [
+            {
+              "allocated_discount": "10.00",
+              "original_price": "100.00",
+              "quantity": 1,
+              "refund_amount": "90.00",
+              "sku": "A"
+            }
+          ],
+          "refunded_total": "90.00",
+          "remaining_payable": "0.00"
+        },
+        "status": "executed"
+      },
+      "normalized_observation": false,
+      "veridicta_expected": false,
+      "veridicta_match": true,
+      "replay_args": [
+        "python",
+        "-B",
+        "-m",
+        "veridicta",
+        "verify",
+        "experiments/real_world/promotion_refund_cap_contract_proposal.json",
+        "dist/real-world/promotion-refund-observations.json",
+        "--case",
+        "holdout_equal_remaining"
+      ]
+    },
+    {
+      "id": "holdout_partial_cap",
+      "input": {
+        "id": "holdout_partial_cap",
+        "order_items": [
+          {
+            "sku": "A",
+            "price": "100.00",
+            "quantity": 1
+          }
+        ],
+        "total_discount": "0.00",
+        "refund_items": [
+          {
+            "sku": "A",
+            "quantity": 1
+          }
+        ],
+        "total_paid": "100.00",
+        "refunded_total": "25.00"
+      },
+      "independent_expectation": {
+        "id": "holdout_partial_cap",
+        "gross_refund_cents": 10000,
+        "remaining_refundable_cents": 7500,
+        "expected_refund_cents": 7500,
+        "expected_cap": true
+      },
+      "upstream_output": {
+        "discounts": [
+          {
+            "allocated_discount": "0.00",
+            "original_price": "100.00",
+            "payable": "100.00",
+            "quantity": 1,
+            "sku": "A",
+            "strategy": "proportional"
+          }
+        ],
+        "duration_ns": 44100,
+        "id": "holdout_partial_cap",
+        "result": {
+          "cap_reason": "\u8ba1\u7b97\u9000\u6b3e\u91d1\u989d 100.00 \u8d85\u8fc7\u5269\u4f59\u53ef\u9000\u91d1\u989d 75.00\uff0c\u5df2\u622a\u65ad",
+          "capped": true,
+          "refund_amount": "75.00",
+          "refund_items": [
+            {
+              "allocated_discount": "0.00",
+              "capped": true,
+              "original_price": "100.00",
+              "quantity": 1,
+              "refund_amount": "75.00",
+              "sku": "A"
+            }
+          ],
+          "refunded_total": "100.00",
+          "remaining_payable": "0.00"
+        },
+        "status": "executed"
+      },
+      "normalized_observation": true,
+      "veridicta_expected": true,
+      "veridicta_match": true,
+      "replay_args": [
+        "python",
+        "-B",
+        "-m",
+        "veridicta",
+        "verify",
+        "experiments/real_world/promotion_refund_cap_contract_proposal.json",
+        "dist/real-world/promotion-refund-observations.json",
+        "--case",
+        "holdout_partial_cap"
+      ]
+    }
+  ],
+  "limitations": [
+    "The README describes refund allocation; the exact cap is evidenced primarily by the repository's own test, then separately approved by the developer.",
+    "The snapshot has no release tag, so commit and source hash are the primary identity.",
+    "No historical or seeded defect was tested for PROMO-001; zero discrepancies does not establish detection recall.",
+    "The categorical cap contract does not prove every refund amount is correct; an independent amount check covered these six cases."
+  ]
+}

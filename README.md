@@ -30,6 +30,18 @@ The first command refuses to replace an existing output directory, so choose ano
 
 An optional local stdio MCP adapter exposes validation, scenario generation, recorded verification, change assessment, and evidence retrieval from a selected data root. It needs the separately installed MCP Python SDK; the core CLI and zipapp do not. See [adapter source](veridicta/mcp_server.py) and [SDK smoke](experiments/option_b_product_mcp_smoke.py). It exposes no target-code execution tool.
 
+## Controlled live change validation
+
+The demo generator also creates two pinned Git revisions containing **synthetic, explicitly trusted** Python targets and a shared case set. From a fresh output directory:
+
+```sh
+python -B -m examples.change_assessment_demo --output dist/my-live-demo
+python -B -m veridicta assess-live dist/my-live-demo/data/live-manifest.json --repo dist/my-live-demo/repo --trust-local-code --html dist/my-live-demo/live-passport.html
+python -B -m veridicta assess-live-fix dist/my-live-demo/data/live-manifest.json dist/my-live-demo/data/fixed-live-manifest.json --repo dist/my-live-demo/repo --trust-local-code
+```
+
+The original live run exits `1` for a seeded regression and a persistent violation. The fixed run exits `0` for corrected recorded controls while retaining the persistent violation for review. This mode executes the exact Python source stored in the selected Git commits, records source hashes, and uses identical inputs for both revisions. The trust flag is required. Trusted code runs with your user permissions; these commands are for the generated synthetic fixture only. Separately, [real-world validation](docs/research/REAL_WORLD_EXECUTION_2026-12-05.md) executed pinned Beancount and promotion-refund implementations inside restricted Docker containers, then imported their observations into Veridicta. The product's normal execution trust boundary remains unchanged.
+
 ## Run the recorded-observation example
 
 From the repository root with Python 3.11 or later:
@@ -55,6 +67,29 @@ The defective discount example returns exit status 1 with two discrepancies at 1
 The generator probes integer boundaries and both boolean values. It lists clauses that no generated scenario reached so a reviewer can investigate whether the rule is shadowed or the grid missed it. That list reflects sampled coverage. The grid is limited to 10,000 cases. Generated wrong-type examples describe verifier rejection and are separate from valid inputs passed to trusted targets.
 
 Only run a Python file you trust. It executes with your user permissions and can read files and contact the network. Use recorded observations to compare outputs without loading a target.
+
+## Import external execution evidence
+
+`import-external` reads an approved contract, normalized observations, raw upstream output, and adapter source through a versioned manifest. It checks local SHA-256 values, case IDs, and direct raw-to-normalized fields where present; it then applies the same deterministic verifier. It never executes the adapter or upstream code. The report calls upstream provenance **declared and unverified** because local hashes cannot authenticate who produced the files. A nonexecuted case is classified as invalid input, execution failure, unsupported scenario, or unknown result, with no Boolean contract verdict.
+
+```powershell
+python -B -m veridicta import-external experiments/real_world/external_bc001_baseline.json --root . --html dist/real-world/bc001-import.html
+python -B -m veridicta import-external experiments/real_world/external_bc001_seeded.json --root . --html dist/real-world/bc001-seeded-import.html
+python -B -m veridicta import-external experiments/real_world/external_promo001_baseline.json --root . --html dist/real-world/promo001-import.html
+```
+
+These commands replay the preserved recordings in ignored `dist/real-world/`; the seeded Beancount import intentionally exits 1. See the [public-safe Passports](competition/evidence-pack/real-world/) and [execution record](docs/research/REAL_WORLD_EXECUTION_2026-12-05.md) for the original restricted Docker runs and reconstruction commands. PROMO-001 verifies the cap category; exact refund amounts were checked separately in the experiment evidence.
+
+## Check a sequential trace
+
+`verify-trace` checks whether cumulative approved amounts in a recorded, ordered trace exceed one contract limit. It reports the first failing position and the shortest prefix from the start that still fails. The included contract is a **synthetic fixture**, with no approval for a real refund or accounting rule.
+
+```powershell
+python -B -m veridicta verify-trace examples/synthetic-trace-contract.json examples/synthetic-trace-defect.json
+python -B -m veridicta verify-trace examples/synthetic-trace-contract.json examples/synthetic-trace-clean.json
+```
+
+The first command exits 1 with a three-event counterexample; the second exits 0. This records a single resource's sequential order and does not establish concurrent transaction safety or authenticate the event producer.
 
 ## Build and check a release candidate
 

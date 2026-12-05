@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "id": "BC-001-single-currency-balance-assertion",
+  "version": "bc-001-v1",
+  "approval": {"status": "approved", "reviewer": "developer conditional approval 2026-12-05; conditions resolved in real-world validation report", "version": "bc-001-v1"},
+  "assumptions": [
+    "Proposal covers a single USD account with integer-cent postings and an explicit balance assertion at the beginning of the assertion date.",
+    "The proposed adapter will independently sum earlier postings and classify whether the upstream balance assertion reports an error.",
+    "The proposed ledger explicitly sets tolerance_multiplier to zero so integer-cent equality is exact; cost lots, parent accounts, padding and same-day postings are outside this first slice.",
+    "The assertion names Assets:Checking and USD, with all postings before the assertion date; other accounts and currencies are outside this approval."
+  ],
+  "unresolved": [],
+  "rule_order": "first_match",
+  "fields": {"calculated_cents": "int", "asserted_cents": "int"},
+  "rules": [
+    {"id": "BC-BALANCE-MATCH", "source": {"text": "A single-currency assertion succeeds when the calculated prior balance equals its asserted amount.", "locator": "https://beancount.github.io/docs/balance_assertions_in_beancount/ — Partial vs. Complete Assertions; File vs. Date Assertions"}, "when": [{"field": "calculated_cents", "op": "eq", "value_field": "asserted_cents"}], "outcome": true},
+    {"id": "BC-BALANCE-MISMATCH", "source": {"text": "A different calculated prior balance produces a balance assertion failure.", "locator": "https://beancount.github.io/docs/balance_assertions_in_beancount/ — Partial vs. Complete Assertions"}, "when": [], "outcome": false}
+  ]
+}
