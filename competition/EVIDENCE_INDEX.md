@@ -36,7 +36,8 @@ Status: `IN_PROGRESS`; Phase 0 is published and Phase 1 has started. The [judge-
 
 Stage status reflects substantive lifecycle work, not merely a created file. Keep source data, commands, findings, and limitations reproducible without publishing personal paths or secrets.
 
-The [2026-12-06 product-generated external Passports](evidence-pack/real-world/external_bc001_baseline.html) and [import tests](../tests/test_external.py) connect the approved public-policy runs to the product CLI. The [execution report](../docs/research/REAL_WORLD_EXECUTION_2026-12-05.md) remains the source for Docker commands, measured outcomes and limits. These local changes are not yet committed or published.
+The [2026-12-06 product-generated external Passports](evidence-pack/real-world/external_bc001_baseline.html) and [import tests](../tests/test_external.py) connect the approved public-policy runs to the product CLI. The [execution report](../docs/research/REAL_WORLD_EXECUTION_2026-12-05.md) remains the source for Docker commands, measured outcomes and limits.
+The December 6 checkpoint was subsequently published as commit [`1d01650`](https://github.com/voonnagowriganesh/veridicta/commit/1d01650241283f8da78a6a3e7750a37fc45e731e) on `docs/project-foundation`. This branch publication is not a versioned release or competition submission.
 
 ## Phase 0 publication record
 
