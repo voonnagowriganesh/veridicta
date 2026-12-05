@@ -57,8 +57,29 @@ def main(argv=None):
     trusted.add_argument("function")
     trusted.add_argument("--trust-local-code", action="store_true", required=True)
     trusted.add_argument("--case", help="run only this generated scenario ID")
+    change = commands.add_parser("assess", help="assess paired recorded change evidence")
+    change.add_argument("manifest", type=Path)
+    change.add_argument("--repo", type=Path, required=True, help="explicitly selected Git repository root")
+    change.add_argument("--html", type=Path, help="write a local, escaped reviewer report")
+    fixed = commands.add_parser("assess-fix", help="reassess an original finding at a distinct fix revision")
+    fixed.add_argument("original_manifest", type=Path)
+    fixed.add_argument("fixed_manifest", type=Path)
+    fixed.add_argument("--repo", type=Path, required=True, help="explicitly selected Git repository root")
     args = parser.parse_args(argv)
     try:
+        if args.command == "assess":
+            from .change import assess
+            report = assess(args.manifest, args.repo)
+            if args.html:
+                from .passport import render_html
+                args.html.write_text(render_html(report), encoding="utf-8")
+            print(json.dumps(report, sort_keys=True))
+            return int(bool(report["risk_flags"]))
+        if args.command == "assess-fix":
+            from .change import assess_fix
+            report = assess_fix(args.original_manifest, args.fixed_manifest, args.repo)
+            print(json.dumps(report, sort_keys=True))
+            return int(report["fix_check"] != "passed_recorded_controls")
         contract, digest = read_json(args.contract)
         validate_contract(contract)
         report = {"contract_id": contract["id"], "contract_version": contract["version"],

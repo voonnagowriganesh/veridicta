@@ -4,6 +4,10 @@ Stage status: `IN_PROGRESS`. Phase 0 received a Codex self-review; independent h
 
 **RES-002 scope review (2026-12-03).** Compared the initial Git vision, current developer vision, Phase 1 decisions, product source, tests, and primary research. The [audit](../../docs/requirements/PRODUCT_VISION_RECONCILIATION.md) records where the scope narrowed, supporting evidence and open approvals. Developer approved conditional B with A as the floor. Architecture and stakeholder review remain pending. [Decision and gate record](../../docs/research/OPTION_B_FEASIBILITY.md).
 
+**RES-003 synthetic reviewer walkthrough (2026-12-05).** The developer opened the [local HTML fixture](../../experiments/option_b_review.html) and reported finding the approved rule change, new regression, missing observation, and remaining violation without confusion. This is one synthetic fixture and one reviewer, with no timed task or independent stakeholder acceptance. The [gate record](../../docs/research/OPTION_B_FEASIBILITY.md#2026-12-05-windows-pilot-update) keeps architecture and production integration subject to later review.
+
+**DEV-003 review pending.** The developer reviewed [ADR-0002](../../docs/architecture/ADR-0002-option-b-integration-proposal.md) and requested continued product work on this laptop. The implemented [Passport](../../veridicta/passport.py) passed automated escaping and classification checks, but its generated product report still needs a human walkthrough and a business-approved contract. The earlier research fixture review does not transfer automatically to the product report.
+
 Organizer mapping: `CMP-010`, `CMP-016`–`CMP-018`; optional `CMP-019` only if useful and actually exercised. Final review window: 2026-12-25–26.
 
 | Field | GOV-001 record |

@@ -8,7 +8,8 @@
 | --- | --- |
 | What is the project and current state? | [Project README](../../README.md), [project state](../../PROJECT_STATE.md) |
 | How was product scope reconciled? | [Audit and scope proposal](../../docs/requirements/PRODUCT_VISION_RECONCILIATION.md), [feature matrix](../../docs/requirements/PRODUCT_SCOPE_MATRIX.md). Conditional Option B approved |
-| What was approved and what is next? | [Conditional Option B and feasibility handoff](../../docs/research/OPTION_B_FEASIBILITY.md). Architecture review remains open |
+| What was approved and what is next? | [Conditional Option B feasibility](../../docs/research/OPTION_B_FEASIBILITY.md), accepted [phased ADR-0002](../../docs/architecture/ADR-0002-option-b-integration-proposal.md), and [task tracker](../../docs/TASKS.md) |
+| How does the current product flow work? | [Flow image](../../docs/architecture/veridicta-flow.svg), [synthetic change demo](../../examples/change_assessment_demo.py), and [Build/Test evidence](../lifecycle/03-BUILD.md) |
 | What does the submission form require? | [Rules and source provenance](../COMPETITION_RULES.md), [22-row compliance matrix](../COMPLIANCE_MATRIX.md) |
 | How does evidence connect to work? | [Evidence index](../EVIDENCE_INDEX.md), [task tracker](../../docs/TASKS.md), [requirement traceability](../COMPLIANCE_MATRIX.md) |
 | Which Codex capabilities were actually used? | [Codex usage log](../CODEX_USAGE_LOG.md) |
@@ -35,5 +36,7 @@ The source-of-truth stage records live in `../lifecycle/` so the pack does not m
 | 08 Automate | [08-AUTOMATE](../lifecycle/08-AUTOMATE.md) | IN_PROGRESS; local build and integration tests |
 
 ## Evidence integrity
+
+The [RES-003 Windows gate record](../../docs/research/OPTION_B_FEASIBILITY.md#2026-12-05-windows-pilot-update) links the bounded probes and local-model rubric. The [DEV-003/004 integration](../lifecycle/04-TEST.md#dev-003004-local-integration-checks) now has synthetic product tests, but is not a release or real-policy claim.
 
 Entries must reflect actual observed work and link to public-safe artifacts. Record model IDs and effective reasoning effort only when visible; otherwise write `UNKNOWN`. Never include hidden chain-of-thought, private form responses, raw private session logs, confidential code/data, or credentials. Git commit and PR references remain `None` until they exist. Final summary and release artifacts will be added when real results exist, without creating empty placeholder files.

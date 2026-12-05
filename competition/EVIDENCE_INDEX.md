@@ -14,6 +14,8 @@ Status: `IN_PROGRESS`; Phase 0 is published and Phase 1 has started. The [judge-
 | RES-001 / Understand, Plan | Start Phase 1 discovery and feasibility prioritization | [initial discovery](../docs/research/PHASE1_DISCOVERY.md), [domain-independent analysis](../docs/research/DOMAIN_INDEPENDENT_ASSURANCE.md), [source register](../docs/research/SOURCE_REGISTER.md), [task tracker](../docs/TASKS.md) | Primary documentation and research reviewed; developer supplied illustrative rules/stakeholder roles; local Python/Node versions observed; Docker daemon unavailable; target-hardware validation pending | `562de09`; no PR | Phase 1 work and push authorized |
 | POC-001 / Build, Test | Exercise trusted synthetic contracts and seeded defects | [experiment](../experiments/README.md), [result](../docs/research/PHASE1_POC_RESULT.md) | Four unit tests passed; 11 cases, zero correct-control discrepancies, three seeded-defect discrepancies; untrusted execution untested | `562de09`; no PR | Phase 1 work and push authorized |
 | POC-002 / Understand, Build, Test, Plan | Cross-domain check, ecosystem comparison, scope gate | [feasibility](../docs/research/PHASE1_FEASIBILITY.md), [comparison](../docs/research/COMPETITOR_COMPARISON.md), [Phase 1 gate](../docs/research/PHASE1_GATE.md), [MVP scope](../docs/requirements/MVP_SCOPE.md) | Five tests passed; unrelated HR fixture reused evaluator; Hypothesis found 10,000-cent seeded defect; microbenchmark limited to Windows | `7c48c0b`; no PR | Phase 1 completion authorized |
+| RES-003 / Build, Test, Review | Exercise bounded Option B feasibility gates on Windows | [pilots](../experiments/README.md), [gate record](../docs/research/OPTION_B_FEASIBILITY.md#2026-12-05-windows-pilot-update), [review](lifecycle/05-REVIEW.md) | Four new deterministic tests and MCP smoke passed; 4B model 10/12 rubric with two ambiguity misses; one synthetic reviewer walkthrough succeeded | None; no PR | Isolated experiments and phased architecture authorized |
+| DEV-003/004 / Build, Test | Integrate Git-scoped paired assessment, Passport, fix check and bounded MCP adapter | [architecture](../docs/architecture/ADR-0002-option-b-integration-proposal.md), [demo](../examples/change_assessment_demo.py), [build](lifecycle/03-BUILD.md), [test](lifecycle/04-TEST.md), [flow](../docs/architecture/veridicta-flow.svg) | 13 product tests passed across two synthetic domains; original demo risk found, fixed controls passed; zipapp and five-tool MCP SDK smokes passed | None; no PR | Phased architecture and further work authorized; business rule and product-report acceptance pending |
 
 | DEV-001 / Build and Test | Validate versioned contracts and verify recorded observations | [build](lifecycle/03-BUILD.md), [tests](lifecycle/04-TEST.md) | Three product integration tests passed on Windows | See branch history | Apple Silicon release validation pending |
 
@@ -23,8 +25,8 @@ Status: `IN_PROGRESS`; Phase 0 is published and Phase 1 has started. The [judge-
 | --- | --- | --- |
 | Understand | [01-UNDERSTAND](lifecycle/01-UNDERSTAND.md) | IN_PROGRESS |
 | Plan | [02-PLAN](lifecycle/02-PLAN.md) | IN_PROGRESS |
-| Build | [03-BUILD](lifecycle/03-BUILD.md) | IN_PROGRESS; recorded-observation CLI and research probes |
-| Test | [04-TEST](lifecycle/04-TEST.md) | IN_PROGRESS; probe tests only |
+| Build | [03-BUILD](lifecycle/03-BUILD.md) | IN_PROGRESS; CLI, paired assessment, Passport, bounded MCP adapter and probes |
+| Test | [04-TEST](lifecycle/04-TEST.md) | IN_PROGRESS; product integration and research tests |
 | Review | [05-REVIEW](lifecycle/05-REVIEW.md) | IN_PROGRESS |
 | Document | [06-DOCUMENT](lifecycle/06-DOCUMENT.md) | IN_PROGRESS |
 | Ship | [07-SHIP](lifecycle/07-SHIP.md) | NOT_STARTED |

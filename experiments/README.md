@@ -21,3 +21,7 @@ python -B experiments/phase1_benchmark.py
 `phase1_hypothesis_comparison.py` needs the optional `hypothesis==6.170.27` installed in an ignored local virtual environment. See the [feasibility record](../docs/research/PHASE1_FEASIBILITY.md) for commands and observed results.
 
 These experiments do not generate cases in Veridicta, minimize failures, confirm a human contract, execute arbitrary implementations, establish a safe sandbox, or measure target hardware. See the [initial result and threat boundary](../docs/research/PHASE1_POC_RESULT.md) and [Phase 1 gate](../docs/research/PHASE1_GATE.md).
+
+## RES-003 Option B feasibility probes
+
+The [Gate 2/3/4/6 probe](option_b_probe.py) and [four deterministic tests](test_option_b_probe.py) use temporary Git revisions and synthetic recordings. Run `python -B -m unittest discover -s experiments -p 'test_option_b_probe.py' -v`. The [MCP pilot](option_b_mcp_server.py) exposes four allow-listed synthetic-data tools without execution authority; run [its stdio smoke client](option_b_mcp_smoke.py) with `mcp==2.3.0` installed in the ignored `.venv`. `python -B -m experiments.build_option_b_review` regenerates the escaped [review fixture](option_b_review.html). The [local model pilot](option_b_model_pilot.py) uses the ignored `.private/` directory for prompts and raw output. Results, limits and source links are in the [feasibility record](../docs/research/OPTION_B_FEASIBILITY.md#2026-12-05-windows-pilot-update). None of these probes is an approved product interface or business policy.

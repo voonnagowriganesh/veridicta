@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 590" role="img" aria-labelledby="title desc">
+  <title id="title">Expected Veridicta change assurance workflow</title>
+  <desc id="desc">A requirement is drafted, reviewed and approved, connected to a Git change and paired observations, checked against a deterministic contract, then replayed and summarized in a Software Change Passport. Model drafting is optional and cannot approve rules.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#35617b"/></marker>
+    <style>
+      text{font-family:Segoe UI,Arial,sans-serif;fill:#183047} .title{font-size:30px;font-weight:700}.sub{font-size:16px;fill:#425b6b}
+      .box{stroke:#9ab3c3;stroke-width:2;rx:14}.core{fill:#e6f3ed}.planned{fill:#e9f0fa}.pilot{fill:#fff1da}
+      .h{font-size:19px;font-weight:700}.body{font-size:15px}.tag{font-size:12px;font-weight:700;letter-spacing:.5px}
+      .line{stroke:#35617b;stroke-width:2.5;fill:none;marker-end:url(#arrow)}.dash{stroke-dasharray:7 5}
+    </style>
+  </defs>
+  <rect width="1440" height="590" fill="#f8fbfd"/>
+  <text x="48" y="53" class="title">Veridicta: from business intent to change evidence</text>
+  <text x="48" y="82" class="sub">Target workflow • local first • deterministic verdicts • unknowns stay visible</text>
+
+  <rect x="48" y="130" width="245" height="128" class="box planned"/>
+  <text x="66" y="158" class="tag">NEXT</text><text x="66" y="188" class="h">1. Capture intent</text>
+  <text x="66" y="215" class="body">Source text and acceptance</text><text x="66" y="236" class="body">criteria, with source locators</text>
+
+  <rect x="327" y="130" width="245" height="128" class="box pilot"/>
+  <text x="345" y="158" class="tag">PILOT • OPTIONAL</text><text x="345" y="188" class="h">2. Draft and question</text>
+  <text x="345" y="215" class="body">Local model suggests rules;</text><text x="345" y="236" class="body">ambiguities remain open</text>
+
+  <rect x="606" y="130" width="245" height="128" class="box core"/>
+  <text x="624" y="158" class="tag">EXISTING CORE</text><text x="624" y="188" class="h">3. Human approval</text>
+  <text x="624" y="215" class="body">Review exact version and</text><text x="624" y="236" class="body">digest before verification</text>
+
+  <rect x="885" y="130" width="245" height="128" class="box core"/>
+  <text x="903" y="158" class="tag">EXISTING CORE</text><text x="903" y="188" class="h">4. Scope the change</text>
+  <text x="903" y="215" class="body">Git refs, changed paths,</text><text x="903" y="236" class="body">reviewed requirement links</text>
+
+  <rect x="1164" y="130" width="228" height="128" class="box core"/>
+  <text x="1182" y="158" class="tag">EXISTING CORE</text><text x="1182" y="188" class="h">5. Pair evidence</text>
+  <text x="1182" y="215" class="body">Same case IDs and inputs</text><text x="1182" y="236" class="body">for baseline and candidate</text>
+
+  <path d="M293 194 H320" class="line dash"/><path d="M572 194 H599" class="line dash"/>
+  <path d="M851 194 H878" class="line"/><path d="M1130 194 H1157" class="line"/>
+
+  <rect x="48" y="338" width="300" height="142" class="box core"/>
+  <text x="66" y="366" class="tag">EXISTING CORE</text><text x="66" y="396" class="h">8. Software Change Passport</text>
+  <text x="66" y="423" class="body">Source, scope, verdicts, unknowns,</text><text x="66" y="445" class="body">fix history and limits for review</text>
+
+  <rect x="393" y="338" width="300" height="142" class="box core"/>
+  <text x="411" y="366" class="tag">EXISTING CORE</text><text x="411" y="396" class="h">7. Replay and fix check</text>
+  <text x="411" y="423" class="body">Pin identities; rerun the finding</text><text x="411" y="445" class="body">and related controls</text>
+
+  <rect x="738" y="338" width="300" height="142" class="box core"/>
+  <text x="756" y="366" class="tag">CORE + INVARIANT PILOT</text><text x="756" y="396" class="h">6. Judge independently</text>
+  <text x="756" y="423" class="body">Approved rules and invariants;</text><text x="756" y="445" class="body">new, pre-existing or unknown</text>
+
+  <path d="M1278 258 V300 H888 V331" class="line"/>
+  <path d="M738 409 H700" class="line"/><path d="M393 409 H355" class="line"/>
+
+  <rect x="1084" y="338" width="308" height="142" class="box core"/>
+  <text x="1102" y="366" class="tag">REVIEW INTERFACES</text><text x="1102" y="396" class="h">CLI • HTML • local MCP</text>
+  <text x="1102" y="423" class="body">Read the same evidence;</text><text x="1102" y="445" class="body">no execution tool in MCP</text>
+  <path d="M348 480 V518 H1238 V487" class="line"/>
+  <text x="48" y="557" class="sub">Boundary: model output is a draft; recorded observations are untrusted until provenance is reviewed; unknown code is never executed by this flow.</text>
+</svg>

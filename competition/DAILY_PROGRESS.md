@@ -2,6 +2,16 @@
 
 Use dated entries with task IDs, actual work, validation, blockers, next step, and sanitized evidence links. Do not backfill invented hours or results.
 
+## 2026-12-05 (Asia/Calcutta)
+
+- `RES-003`: fetched all remote branches, fast-forwarded `docs/project-foundation` from `febd95a` to `168645f`, and confirmed both local branches matched their remote refs before new work. Continued on this Windows laptop.
+- Built [bounded synthetic probes](../experiments/README.md) for Git scope, paired recorded observations, a sequential invariant, fix evidence, and four read-only MCP stdio tools. The developer located all four requested items in the local synthetic reviewer report without confusion.
+- Local model comparison on 12 clauses: Qwen2.5 0.5B and 1.5B matched 2/12 and 3/12 classifications; Qwen3 4B matched 10/12 and 12/12 line references but missed two ambiguities. [Measures, source links and limits](../docs/research/OPTION_B_FEASIBILITY.md#2026-12-05-windows-pilot-update). Raw model output and weights remain in ignored `.private/`.
+- Validation: seven product and nine research tests passed; MCP SDK 2.3.0 stdio smoke passed four tools and three rejection checks; `git diff --check` clean; local Markdown link scan found zero broken links; targeted credential and personal-path scan found no matches. The working tree is deliberately uncommitted.
+- The developer estimated 8–12 focused hours/week, reviewed [ADR-0002](../docs/architecture/ADR-0002-option-b-integration-proposal.md), and requested further product work on this laptop. The phased architecture is accepted. `GOV-005` cutoff/rulebook information remains open. No P0 feature has been cut, and no product release or submission is claimed.
+- `DEV-003/004`: built Git-scoped paired recorded assessments, explicit expected-change approvals and unknowns, original/fixed evidence, escaped static Passport, and a five-tool bounded MCP adapter. [Flow image](../docs/architecture/veridicta-flow.svg) and [market gap review](../docs/research/MARKET_GAP_REVIEW_2026-12-05.md) distinguish existing product from pilots and next work. The synthetic two-domain product suite passed 13 tests; zipapp assessment and official SDK MCP smoke passed. Producer declarations remain unauthenticated; real-policy and product-report reviews remain open. These changes are uncommitted.
+- Final local checks for this slice: 13 product and nine research tests passed; fresh synthetic demo produced five classified cases and a recorded fix-control pass; CLI `assess` exited 1 for the seeded risks and `assess-fix` exited 0 for corrected recorded controls. The fix checker now downgrades suspect fixed-revision provenance or scope to `needs_review`. Official SDK five-tool smoke passed; 53 Markdown files yielded zero broken local file links; `git diff --check` and targeted credential/path scan were clean. These checks do not establish real-world detection quality.
+
 ## 2026-12-02 (Asia/Calcutta)
 
 - Task `GOV-001`: inspected repository. At inspection it contained only `README.md` and Apache 2.0 `LICENSE`; working tree clean on `docs/project-foundation` at `6d96d3c`; remote `origin` present; branch had no upstream.

@@ -12,6 +12,24 @@ This is an independent open-source project being prepared for the OpenAI and Gee
 
 Phase 0 established the repository foundation. Phase 1 selected a local, domain-independent contract-to-evidence workflow, using synthetic discount, refund, and HR examples for research. See the [Phase 1 gate](docs/research/PHASE1_GATE.md), [project state](PROJECT_STATE.md), [roadmap](docs/ROADMAP.md), and [task tracker](docs/TASKS.md). The [judge-facing evidence pack](competition/evidence-pack/README.md) links only observable work.
 
+![Proposed Veridicta change assurance flow](docs/architecture/veridicta-flow.svg)
+
+The diagram marks existing code, bounded pilots, and planned integration. The paired change assessment, static Passport, and bounded MCP adapter now have initial product implementations. Model suggestions require human approval; recorded evidence does not execute target code.
+
+## Assess a recorded software change
+
+Create a local synthetic repository, paired observations, and reviewer artifacts:
+
+```sh
+python -B -m examples.change_assessment_demo --output dist/my-change-demo
+python -B -m veridicta assess dist/my-change-demo/data/original-manifest.json --repo dist/my-change-demo/repo --html dist/my-change-demo/review.html
+python -B -m veridicta assess-fix dist/my-change-demo/data/original-manifest.json dist/my-change-demo/data/fixed-manifest.json --repo dist/my-change-demo/repo
+```
+
+The first command refuses to replace an existing output directory, so choose another output directory for a later run. The original assessment intentionally exits `1` for a new regression and missing observation; `assess-fix` keeps both reports and checks the related controls. Open the generated HTML locally to review the Software Change Passport. Recorded outputs and reviewer names are declarations, not authenticated execution or approvals. Changed paths without reviewer-attested requirement mappings and untested requirements remain visible as unknowns. The example is synthetic and is not an approved business policy.
+
+An optional local stdio MCP adapter exposes validation, scenario generation, recorded verification, change assessment, and evidence retrieval from a selected data root. It needs the separately installed MCP Python SDK; the core CLI and zipapp do not. See [adapter source](veridicta/mcp_server.py) and [SDK smoke](experiments/option_b_product_mcp_smoke.py). It exposes no target-code execution tool.
+
 ## Run the recorded-observation example
 
 From the repository root with Python 3.11 or later:

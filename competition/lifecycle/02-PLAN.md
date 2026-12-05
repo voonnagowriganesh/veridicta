@@ -31,3 +31,7 @@ Objective: choose a feasible first release while preserving domain-independent i
 ## GOV-004 — deadline and delivery planning
 
 Objective: translate confirmed workshop and internal milestone dates into a delivery sequence without selecting the MVP prematurely. Capabilities: planning, documentation, terminal execution. Inputs: developer-confirmed dates and original form text. Outputs: [roadmap](../../docs/ROADMAP.md), [risk register](../../docs/engineering/RISK_REGISTER.md), [task tracker](../../docs/TASKS.md). Validation: one calendar month from 2026-11-28 gives estimated date 2026-12-28; 22 calendar dates remain from 2026-12-03 through 2026-12-24 inclusive. Limitation: cutoff time/zone unknown; internal December 27 date offers only one calendar-date buffer. Commit/PR: none. Human approval: planning dates supplied; commit/push pending.
+
+## RES-003 — Option B architecture proposal
+
+On 2026-12-05, the [bounded gate evidence](../../docs/research/OPTION_B_FEASIBILITY.md#2026-12-05-windows-pilot-update), developer's 8–12-hour/week capacity, and [ADR-0002](../../docs/architecture/ADR-0002-option-b-integration-proposal.md) defined a reviewable integration order. Option A remains the release floor. The developer reviewed the ADR and requested phased product work on this laptop. No P0 cut or publication is authorized by this planning record. Commit/PR: none.

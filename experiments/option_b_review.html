@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<title>Veridicta RES-003 synthetic review</title>
+<style>body{font:16px system-ui;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#17212b}
+header,section{border:1px solid #ccd5dc;border-radius:8px;padding:1rem;margin:1rem 0}
+header{background:#e8f2f6}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccd5dc;padding:.55rem;text-align:left;vertical-align:top}
+th{background:#e8f2f6}code{overflow-wrap:anywhere}button{padding:.5rem;margin:.2rem;cursor:pointer}
+button:focus{outline:3px solid #245ac2}.note{color:#4d5965}</style>
+<header><h1>Veridicta synthetic change review</h1>
+<p>Gate 7 fixture. Recorded observations only. No target code was executed. This report uses invented leave rules and outcomes.</p>
+<p><strong>Baseline:</strong> contract v1 &nbsp; <strong>Candidate:</strong> contract v2 &nbsp; <strong>Case count:</strong> 5</p></header>
+<section><h2>Review tasks</h2><ol><li>Find the changed approved rule and its source.</li>
+<li>Identify the new regression and the missing observation.</li>
+<li>Check whether the proposed fix clears the regression and whether another violation remains.</li>
+<li>Tell us which evidence or label you could not understand without help.</li></ol></section>
+<section><h2>Coverage and status</h2><p>approved_change: 1, clean: 1, new_regression: 1, preexisting_violation_persists: 1, unknown_missing_observation: 1</p><p class="note">Five baseline IDs, four candidate IDs. One missing candidate observation is unknown, not a pass.</p>
+<button onclick="filterRows('all')">All</button><button onclick="filterRows('new_regression')">New regression</button>
+<button onclick="filterRows('unknown_missing_observation')">Unknown</button>
+<table><thead><tr><th>Case</th><th>Status</th><th>Candidate clause</th><th>Expected</th><th>Observed</th><th>Source</th></tr></thead>
+<tbody><tr data-status='approved_change'><td>approved-change</td><td>approved_change</td><td>L-OVER-BALANCE</td><td>deny</td><td>deny</td><td>Synthetic leave example §3: Deny requests at or above balance.</td></tr><tr data-status='clean'><td>clean</td><td>clean</td><td>L-DEFAULT</td><td>approve</td><td>approve</td><td>Synthetic leave example §4: Approve all remaining requests.</td></tr><tr data-status='unknown_missing_observation'><td>missing</td><td>unknown_missing_observation</td><td>L-DEFAULT</td><td>unknown</td><td>missing</td><td>Synthetic leave example §4: Approve all remaining requests.</td></tr><tr data-status='new_regression'><td>new-regression</td><td>new_regression</td><td>L-DEFAULT</td><td>approve</td><td>deny</td><td>Synthetic leave example §4: Approve all remaining requests.</td></tr><tr data-status='preexisting_violation_persists'><td>preexisting</td><td>preexisting_violation_persists</td><td>L-OVER-BALANCE</td><td>deny</td><td>approve</td><td>Synthetic leave example §3: Deny requests at or above balance.</td></tr></tbody></table></section>
+<section><h2>Replay and fix check</h2><p>The original candidate row <code>new-regression</code> observed <code>deny</code> for 2 requested days with 5 available; expected <code>approve</code>.</p>
+<p>In a separate synthetic fixed recording of the same case IDs, this row observed <code>approve</code> and became clean. The <code>preexisting</code> violation remained. This fixture does not claim a code fix or fresh-checkout replay.</p></section>
+<section><h2>Software Change Passport preview</h2><ul><li>Mode: paired recorded observations</li>
+<li>Approved change: candidate v2 denies requests equal to balance</li>
+<li>Original baseline contract SHA-256: <code>115f1cf2ad8e13765854c52809c6c2b82804ca418837ae3dd3f73d1de75151e5</code></li>
+<li>Candidate contract SHA-256: <code>c7ef9c0c5abedb5251a4b7cfd7687ccfd84bad321102ecc793dd545a2ad9119f</code></li>
+<li>Baseline workload SHA-256: <code>463f6ca48caf3489d961fe3c28c3c0a24c21458ccaaa118018ede5c4eb65a324</code></li>
+<li>Candidate workload SHA-256: <code>96a63723ee7a4f142e7026f3471d0dd8151212c1e7df862d6289105edb166594</code></li>
+<li>Risk: new regression, persistent preexisting violation, and missing candidate observation</li>
+<li>Limit: synthetic reviewer fixture; no Git revision, model result, live service, or concurrency claim</li></ul></section>
+<script>function filterRows(status){document.querySelectorAll('tbody tr').forEach(r=>r.hidden=status!=='all'&&r.dataset.status!==status)}</script></html>

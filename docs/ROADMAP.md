@@ -2,6 +2,8 @@
 
 **Conditional Option B is approved as the target, with A as the release floor.** The [updated feasibility roadmap](research/OPTION_B_FEASIBILITY.md#benchmark-and-conditional-roadmap) governs the next checkpoint. The historical sequence below reflects the previous baseline.
 
+As of 2026-12-05, [Windows gate pilots](research/OPTION_B_FEASIBILITY.md#2026-12-05-windows-pilot-update) informed accepted [ADR-0002](architecture/ADR-0002-option-b-integration-proposal.md). The developer estimated 8–12 focused hours per week, roughly 22–33 hours before the December 24 product target. A first Git-scoped paired assessment, Passport and MCP adapter now run locally; a controlled approved-policy corpus, sequential invariant, reviewer acceptance and release work remain. Keep the December 16–19 reliable Option A checkpoint and protect December 25–26 for release review. No P0 scope cut has been approved.
+
 Status: `IN_PROGRESS`. Dates below are developer-confirmed planning dates, except the **estimated official submission date**, which follows the form's “within one month of your workshop date” wording. The official cutoff time and time zone are `UNKNOWN`; do not infer them. The hard internal submission deadline is **2026-12-27**.
 
 | Milestone | Date / window | Gate and outcome | Current status |

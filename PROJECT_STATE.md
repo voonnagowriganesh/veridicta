@@ -1,6 +1,6 @@
 # Project state
 
-Updated: 2026-12-03 (Asia/Calcutta). Source of truth for resuming after a context reset.
+Updated: 2026-12-05 (Asia/Calcutta). Source of truth for resuming after a context reset.
 
 ## Identity and constraints
 
@@ -8,7 +8,9 @@ Veridicta aims to provide local-first, evidence-driven business intent assurance
 
 ## Current status
 
-- **Conditional Option B approved (2026-12-03).** Option A is the release floor. See the [feasibility and cross-laptop handoff](docs/research/OPTION_B_FEASIBILITY.md) for approved priorities, attempted setup and seven open gates. Experiments and architecture preparation are authorized. Large-scale implementation and final architecture approval are pending.
+- This Windows laptop fetched all remote branches and fast-forwarded `docs/project-foundation` to `168645f` on 2026-12-05; `master` matched `origin/master`. Subsequent work is local and uncommitted. See [Gate results](docs/research/OPTION_B_FEASIBILITY.md#2026-12-05-windows-pilot-update) and accepted [ADR-0002](docs/architecture/ADR-0002-option-b-integration-proposal.md). The deterministic Git, paired-recording, invariant, evidence/fix and MCP stdio pilots passed. Qwen3 4B produced 10/12 correct classifications and 12/12 line references on one synthetic local model run, missing two ambiguities. The developer reviewed one synthetic HTML report successfully, reviewed the architecture document, authorized further product work, and estimated 8–12 focused hours/week through the product target.
+- **Conditional Option B approved (2026-12-03).** Option A is the release floor. See the [feasibility record](docs/research/OPTION_B_FEASIBILITY.md) and [ADR-0002](docs/architecture/ADR-0002-option-b-integration-proposal.md) for the phased architecture. The developer requested continued development on this Windows laptop. No business rule or P0 scope cut was approved.
+- **DEV-003/004 initial integration (2026-12-05):** the [change-assessment engine](veridicta/change.py) pairs baseline and candidate recorded outcomes against separately approved contract versions, requires explicit expected-change attestations, checks Git scope and provenance declarations, preserves unknowns and hashes, and emits a static [Passport](veridicta/passport.py). A fix check retains original and fixed reports. The [synthetic demo](examples/change_assessment_demo.py), two-domain tests and optional [MCP adapter](veridicta/mcp_server.py) run locally. These records do not authenticate the observation producer or execute unknown code. Real approved-policy review, sequential invariant integration, external MCP client check and release readiness remain open.
 - Phase 0: repository foundation and official-form reconciliation under `GOV-001` through `GOV-004` completed; the developer approved commit and push on 2026-12-03. Verify publication state from Git.
 - Product implementation: `IN_PROGRESS`. DEV-001 now validates versioned contracts and verifies recorded observations through the local CLI. Phase 1 research and scope selection: `COMPLETED` on 2026-12-03 under `RES-001`, `POC-001`, and `POC-002`. [MVP baseline](docs/requirements/MVP_SCOPE.md) and [ADR-0001](docs/architecture/ADR-0001-first-release-boundary.md) select a local Python 3.11+ contract-to-evidence workflow. DEV-002 adds deterministic scenarios, sampled clause coverage, trusted Python execution, and replay. Windows verification and a local zipapp smoke test passed. Windows is the first release target. The Windows release-candidate checks are recorded; stakeholder review and versioned publication remain pending. macOS validation is deferred.
 - The developer supplied original [project-submission form instructions](competition/COMPETITION_RULES.md), which establish 18 mandatory requirements and four encouraged additions in the [compliance matrix](competition/COMPLIANCE_MATRIX.md). The form was not independently checked online. Separate original announcement, full rulebook (if any), and judging criteria remain pending; the 30/25/20/15/10 weights remain provisional.
@@ -33,7 +35,7 @@ Veridicta aims to provide local-first, evidence-driven business intent assurance
 1. Read [AGENTS.md](AGENTS.md), inspect `git status`, and review the assigned task.
 2. Review [tasks](docs/TASKS.md), [roadmap](docs/ROADMAP.md), [compliance matrix](competition/COMPLIANCE_MATRIX.md), [evidence pack](competition/evidence-pack/README.md), and [risk register](docs/engineering/RISK_REGISTER.md).
 3. Read the [Phase 1 gate](docs/research/PHASE1_GATE.md), [MVP scope](docs/requirements/MVP_SCOPE.md), [ADR-0001](docs/architecture/ADR-0001-first-release-boundary.md), [feasibility record](docs/research/PHASE1_FEASIBILITY.md), and [daily log](competition/DAILY_PROGRESS.md). The experimental probe is research code, not the product.
-4. On the next laptop, run the [RES-003 feasibility gates](docs/research/OPTION_B_FEASIBILITY.md) and review the evidence with the developer before finalizing architecture or materially narrowing a P0 capability. GOV-005 remains open.
+4. Continue `DEV-003` on this laptop: review the generated Passport with the developer, integrate and test a bounded sequential invariant, and measure a controlled two-domain corpus against a manual workflow. Keep `DEV-004` optional and bounded; do not promote model drafts after the two ambiguity misses without a held-out review. `GOV-005` remains open.
 
 ## Clone and continue from another laptop
 
