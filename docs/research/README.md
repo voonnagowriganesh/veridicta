@@ -6,6 +6,8 @@ Phase 2 now includes a separate [real-world project comparison and policy map](R
 
 The [December 6 sequential execution record](SEQUENTIAL_EXECUTION_2026-12-06.md) corrects the manually recorded synthetic trace with actual pinned-source execution and adds upstream refund sequences. The [approved PROMO-002 product validation](PROMO002_PRODUCT_VALIDATION_2026-12-06.md) records the v2 contract authority, restricted upstream baseline/seed/fix runs, per-operation product verdicts, six targeted Docker replays, Option B feature status and the release critical path. The [competition requirements audit](../../competition/REQUIREMENTS_AUDIT_2026-12-06.md) tracks separate organizer obligations.
 
+The [PROMO-002 reviewer approval response](PROMO002_REVIEWER_APPROVAL_2026-12-06.md) documents the seven bounded corrections, fresh Docker and release checks, one seeded defect across two scenarios, and remaining provenance limits. The [conditional Option B status matrix](OPTION_B_STATUS_2026-12-06.md) maps current code to acceptance and remaining effort. The [Windows release record](RELEASE_READINESS_2026-12-06.md) still labels the artifact local and unpublished.
+
 ## Workstreams
 
 | Workstream | Questions to resolve |

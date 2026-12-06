@@ -16,6 +16,16 @@ Phase 0 established the repository foundation. Phase 1 selected a local, domain-
 
 The diagram marks existing code, bounded pilots, and planned integration. The paired change assessment, static Passport, and bounded MCP adapter now have initial product implementations. Model suggestions require human approval; recorded evidence does not execute target code.
 
+## Intake a public requirement source
+
+`intake-requirements` reads a local UTF-8 text or Markdown file, preserves its SHA-256 and line ranges, and flags a few ambiguous words for review. It produces an **unapproved, nonexecutable draft**. It does not infer a business contract, approve a rule, invoke a model, fetch a URL or run source code.
+
+```powershell
+python -B -m veridicta intake-requirements path/to/public-policy.md --locator https://example.org/policy --json dist/policy-draft.json
+```
+
+The locator is a reviewer-supplied reference; the command reads only the local file. The output path must be new. A genuine pinned public README intake was exercised in the [Option B status review](docs/research/OPTION_B_STATUS_2026-12-06.md), with the limits of paragraph extraction recorded there. Human clause selection and executable-contract approval remain separate steps.
+
 ## Assess a recorded software change
 
 Create a local synthetic repository, paired observations, and reviewer artifacts:
@@ -121,9 +131,10 @@ python -B -m unittest discover -s tests -v
 python -B -m unittest discover -s experiments -v
 python -B scripts/build_release.py dist/veridicta.pyz
 python -B dist/veridicta.pyz verify examples/leave-contract.json examples/leave-observations.json
+python -B scripts/build_release_bundle.py dist/veridicta-0.1.0rc1-windows.zip
 ```
 
-The zipapp requires Python 3.11+. The example command intentionally exits 1. Windows is the first release target. The Windows candidate has passed the local checks; the versioned release is pending review. See the [delivery order](docs/ROADMAP.md#delivery-order) for MCP, API, and dashboard plans.
+The zipapp requires Python 3.11+. The leave example intentionally exits 1. The Windows bundle includes a [quickstart](docs/RELEASE_QUICKSTART.md), approved PROMO-002 recorded example, license and per-file hashes. Its [release-readiness record](docs/research/RELEASE_READINESS_2026-12-06.md) documents reproducible builds and a clean-directory review smoke. The bundle remains a local candidate until a public release is approved and a fresh download is tested. See the [delivery order](docs/ROADMAP.md#delivery-order) for MCP, API, and dashboard plans.
 
 ## Repository layout
 

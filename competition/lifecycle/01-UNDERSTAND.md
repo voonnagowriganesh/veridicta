@@ -37,3 +37,7 @@ Objective: extract organizer requirements without promoting project goals or pro
 ## RES-004 — independent public-policy intake
 
 Primary-source research and static source/test inspection mapped [Beancount balance assertions and a promotion refund cap](../../docs/research/REAL_WORLD_EXECUTION_2026-12-05.md) to pinned upstream implementations. The developer approved only BC-001 and PROMO-001; Oscar and HRMS remain research candidates. No private requirements or customer data were used. Historical Beancount issue #48 was found but not reproduced. Commit/PR: none; publication approval absent.
+
+## DEV-007 reviewer interpretation checkpoint
+
+The developer's December 6 review accepted the controlled PROMO-002 report for its narrow scope and identified seven corrections. The [response record](../../docs/research/PROMO002_REVIEWER_APPROVAL_2026-12-06.md) separates two scenario detections from one seeded source defect, restoration from an independently engineered fix, and recorded replay from implementation execution. This user evidence informs the [remaining Option B review](../../docs/research/OPTION_B_STATUS_2026-12-06.md); it does not establish general market demand or an upstream historical defect. The developer subsequently authorized this source/evidence Git push; a runnable release remains unapproved.

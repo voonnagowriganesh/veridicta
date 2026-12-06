@@ -62,7 +62,10 @@ def verify_refund_sequence(contract, cases):
         paid = _money(case["total_paid_cents"], "total paid")
         prior = _money(case["initial_refunded_cents"], "initial refunded")
         row = {"id": case["id"], "total_paid_cents": paid, "initial_refunded_cents": prior,
-               "operations": [], "status": "unknown_result", "first_violation": None}
+               "operations": [], "status": "unknown_result", "first_violation": None,
+               "last_compliant_total_cents": None,
+               "expected_total_at_first_violation_cents": None,
+               "final_expected_total_cents": None}
         if paid < 0 or prior < 0 or prior > paid:
             row["status"] = "invalid_initial_state"
             results.append(row)
@@ -73,6 +76,7 @@ def verify_refund_sequence(contract, cases):
             continue
         seen_items, seen_operations = set(), set()
         state = prior
+        last_compliant_state = prior
         status = "compliant"
         for position, operation in enumerate(case["operations"], 1):
             if not isinstance(operation, dict) or set(operation) != {"id", "item_id", "quantity", "selected_net_cents", "observation"}:
@@ -124,6 +128,9 @@ def verify_refund_sequence(contract, cases):
                                           "refund_difference_cents": refund - expected_refund,
                                           "total_difference_cents": new_total - expected_total}
                 status = "violation"
+                row["expected_total_at_first_violation_cents"] = expected_total
+            if row["first_violation"] is None:
+                last_compliant_state = expected_total
             # Propagation after a divergent actual state is not an independent oracle.
             if new_total != expected_total:
                 if position < len(case["operations"]):
@@ -131,7 +138,9 @@ def verify_refund_sequence(contract, cases):
                 break
             state = expected_total
         row["status"] = status
-        row["final_expected_total_cents"] = state
+        row["last_compliant_total_cents"] = last_compliant_state
+        if status == "compliant":
+            row["final_expected_total_cents"] = state
         results.append(row)
     counts = {status: sum(row["status"] == status for row in results)
               for status in ("compliant", "violation", "violation_with_unchecked_suffix",

@@ -4,10 +4,10 @@ These are working indexes and templates, not claims of completed research or app
 
 | Area | Purpose | Current state |
 | --- | --- | --- |
-| [Research](research/README.md) | Discovery, sources, feasibility, differentiation | Phase 1 complete; two-domain real-world execution and PROMO-002 product validation recorded |
+| [Research](research/README.md) | Discovery, sources, feasibility, differentiation | Phase 1 complete; [PROMO-002 reviewer approval](research/PROMO002_REVIEWER_APPROVAL_2026-12-06.md) and [Option B status](research/OPTION_B_STATUS_2026-12-06.md) recorded |
 | [Requirements](requirements/README.md) | Vision, users, requirements, acceptance, MVP | MVP baseline and approved BC-001, PROMO-001, PROMO-002 contracts; guided workflow remains |
 | [Architecture](architecture/README.md) | Design options and ADRs | ADR-0001 and accepted phased ADR-0002; explicit execution trust boundary |
-| [Engineering](engineering/README.md) | Standards, security, tests, benchmarks, deployment, risks | Windows product tests and local release candidate; final release review open |
+| [Engineering](engineering/README.md) | Standards, security, tests, benchmarks, deployment, risks | Windows tests and [local release candidate](research/RELEASE_READINESS_2026-12-06.md) passed; publication and fresh download open |
 | [Tasks](TASKS.md) | Solo-developer work queue and acceptance | Phase 2 integration active; GOV-007 audit checkpoint published |
 | [Roadmap](ROADMAP.md) | Deadline and delivery gates | December 24 product target, December 27 internal submission; release gate open |
 | [Competition](../competition/EVIDENCE_INDEX.md) | Lifecycle and judging evidence | [December 6 requirements audit](../competition/REQUIREMENTS_AUDIT_2026-12-06.md); all eight stages have work evidence, runnable release open |

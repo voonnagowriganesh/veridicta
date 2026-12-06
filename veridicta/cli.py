@@ -45,6 +45,10 @@ def main(argv=None):
     )
     parser.add_argument("--version", action="version", version=f"veridicta {__version__}")
     commands = parser.add_subparsers(dest="command", required=True)
+    intake = commands.add_parser("intake-requirements", help="extract source spans into an unapproved local draft")
+    intake.add_argument("source", type=Path, help="UTF-8 text or Markdown source")
+    intake.add_argument("--locator", required=True, help="human-readable source reference")
+    intake.add_argument("--json", type=Path, help="write the unapproved draft JSON")
     validate = commands.add_parser("validate", help="check a versioned contract and its attestation")
     validate.add_argument("contract", type=Path)
     recorded = commands.add_parser("verify", help="compare recorded JSON observations locally")
@@ -110,6 +114,7 @@ def main(argv=None):
     refund_seq.add_argument("observations", type=Path)
     refund_seq.add_argument("--case", help="select one sequence for replay")
     refund_seq.add_argument("--json", type=Path, help="write the Software Change Passport")
+    refund_seq.add_argument("--html", type=Path, help="write an escaped offline reviewer view")
     refund_fix = commands.add_parser("assess-refund-sequence-fix", help="compare three recorded executions against PROMO-002")
     refund_fix.add_argument("contract", type=Path)
     refund_fix.add_argument("baseline", type=Path)
@@ -118,9 +123,23 @@ def main(argv=None):
     refund_fix.add_argument("--baseline-run", type=Path, help="local upstream run metadata")
     refund_fix.add_argument("--candidate-run", type=Path, help="local seeded run metadata")
     refund_fix.add_argument("--fixed-run", type=Path, help="local corrected run metadata")
+    refund_fix.add_argument("--baseline-raw", type=Path, help="raw upstream output")
+    refund_fix.add_argument("--candidate-raw", type=Path, help="raw seeded output")
+    refund_fix.add_argument("--fixed-raw", type=Path, help="raw corrected output")
+    refund_fix.add_argument("--input-fixtures", type=Path, help="shared executed case fixture")
     refund_fix.add_argument("--json", type=Path)
+    refund_fix.add_argument("--html", type=Path, help="write an escaped offline reviewer view")
     args = parser.parse_args(argv)
     try:
+        if args.command == "intake-requirements":
+            from .intake import intake_requirements
+            report = intake_requirements(args.source.read_bytes(), args.locator)
+            if args.json:
+                if args.json.resolve() == args.source.resolve() or args.json.exists():
+                    raise ValueError("draft output must be a new file distinct from the source")
+                args.json.write_text(json.dumps(report, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+            print(json.dumps(report, sort_keys=True))
+            return 0
         if args.command == "assess-refund-sequence-fix":
             from .refund_sequence import assess_refund_fix
             contract, contract_hash = read_json(args.contract)
@@ -143,14 +162,38 @@ def main(argv=None):
                 report["execution_provenance"] = {name: meta for name, meta in
                                                   zip(("baseline", "candidate", "fixed"), run_meta)}
                 report["provenance_limit"] = "Run metadata and hashes are local attestations, not cryptographic producer authentication."
+            raw_paths = (args.baseline_raw, args.candidate_raw, args.fixed_raw)
+            if any(raw_paths):
+                if not all(raw_paths) or not all(run_paths) or args.input_fixtures is None:
+                    raise ValueError("all three raw outputs, run metadata, and input fixtures are required")
+                from .refund_evidence import attach_refund_execution
+
+                raw_files = [read_json(path) for path in raw_paths]
+                fixture_hash = read_json(args.input_fixtures)[1]
+                attach_refund_execution(
+                    report,
+                    {side: rows for side, (rows, _) in zip(("baseline", "candidate", "fixed"), files)},
+                    {side: meta for side, meta in zip(("baseline", "candidate", "fixed"), run_meta)},
+                    {side: raw for side, (raw, _) in zip(("baseline", "candidate", "fixed"), raw_files)},
+                    {side: digest for side, (_, digest) in zip(("baseline", "candidate", "fixed"), raw_files)},
+                    fixture_hash,
+                )
             report["replay_args"] = ["assess-refund-sequence-fix", str(args.contract),
                                      str(args.baseline), str(args.candidate), str(args.fixed)]
             if any(run_paths):
                 report["replay_args"].extend(["--baseline-run", str(args.baseline_run),
                                                "--candidate-run", str(args.candidate_run),
                                                "--fixed-run", str(args.fixed_run)])
+            if any(raw_paths):
+                report["replay_args"].extend(["--baseline-raw", str(args.baseline_raw),
+                                               "--candidate-raw", str(args.candidate_raw),
+                                               "--fixed-raw", str(args.fixed_raw),
+                                               "--input-fixtures", str(args.input_fixtures)])
             if args.json:
                 args.json.write_text(json.dumps(report, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+            if args.html:
+                from .passport import render_refund_html
+                args.html.write_text(render_refund_html(report), encoding="utf-8")
             print(json.dumps(report, sort_keys=True))
             return int(report["fix_check"] != "passed_recorded_controls")
         if args.command == "verify-refund-sequence":
@@ -170,6 +213,9 @@ def main(argv=None):
                 report["replay_args"].extend(["--case", args.case])
             if args.json:
                 args.json.write_text(json.dumps(report, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+            if args.html:
+                from .passport import render_refund_html
+                args.html.write_text(render_refund_html(report), encoding="utf-8")
             print(json.dumps(report, sort_keys=True))
             return int(any(row["status"] != "compliant" for row in report["cases"]))
         if args.command == "assess-trace-live":

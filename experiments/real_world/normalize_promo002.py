@@ -3,7 +3,7 @@
 import hashlib
 import json
 from pathlib import Path
-import sys
+import re
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -19,15 +19,20 @@ def cents(value):
     return int(amount)
 
 
-def main(label):
+def main(label, suffix=None, tag=None):
     if label not in ("baseline", "seeded", "fixed"):
         raise ValueError("unknown run label")
-    target = OUT / f"promo002-{label}-observations.json"
+    if suffix not in (None, "review"):
+        raise ValueError("unsupported evidence suffix")
+    if tag is not None and not re.fullmatch(r"[a-z0-9-]{1,40}", tag):
+        raise ValueError("invalid run tag")
+    stem = f"promo002-{label}" + (f"-{suffix}" if suffix else "") + (f"-{tag}" if tag else "")
+    target = OUT / f"{stem}-observations.json"
     if target.exists():
         raise ValueError("existing normalized evidence will not be replaced")
     fixtures = json.loads(CASES.read_text(encoding="utf-8"))
-    meta = json.loads((OUT / f"promo002-{label}-run.json").read_text(encoding="utf-8"))
-    raw_bytes = (OUT / f"promo002-{label}-raw.json").read_bytes()
+    meta = json.loads((OUT / f"{stem}-run.json").read_text(encoding="utf-8"))
+    raw_bytes = (OUT / f"{stem}-raw.json").read_bytes()
     if hashlib.sha256(raw_bytes).hexdigest() != meta["raw_sha256"] or \
             hashlib.sha256(CASES.read_bytes()).hexdigest() != meta["cases_sha256"]:
         raise ValueError("execution evidence hash mismatch")
@@ -71,6 +76,10 @@ def main(label):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        raise SystemExit("usage: python -B experiments/real_world/normalize_promo002.py baseline|seeded|fixed")
-    main(sys.argv[1])
+    from argparse import ArgumentParser
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("label", choices=("baseline", "seeded", "fixed"))
+    parser.add_argument("suffix", nargs="?")
+    parser.add_argument("--tag")
+    args = parser.parse_args()
+    main(args.label, args.suffix, args.tag)

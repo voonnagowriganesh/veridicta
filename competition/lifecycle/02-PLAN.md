@@ -39,3 +39,7 @@ On 2026-12-05, the [bounded gate evidence](../../docs/research/OPTION_B_FEASIBIL
 ## RES-004 — two-domain controlled validation plan
 
 The [research matrix](../../docs/research/REAL_WORLD_VALIDATION_2026-12-05.md) selected a lightweight accounting policy first and a separate commerce refund cap after reviewer approval. The [run plan](../../experiments/real_world/BEANCOUNT_OFFLINE_RUN_PLAN.md) specified pinned dependencies, offline container controls, independent cases, raw/normalized observation separation, seeded defect labeling and replay. Actual runs and measured limits are in the [execution record](../../docs/research/REAL_WORLD_EXECUTION_2026-12-05.md). As of December 5, 19 days remain until the December 24 product target and 22 until the December 27 hard internal submission; organizer cutoff time/zone remain unknown. Commit/PR: none.
+
+## Conditional Option B remaining-work review
+
+The [current implementation matrix](../../docs/research/OPTION_B_STATUS_2026-12-06.md) maps 15 capabilities to code, dependencies, acceptance criteria and estimated remaining hours. On December 6, 18 days remain after today to the December 24 product target and 21 to the December 27 internal deadline; at 8–12 focused hours per week, about 21–31 hours remain before the product target. The combined Option B work exceeds that capacity, so the critical path protects the runnable Option A floor. No P0 cut, release or organizer cutoff assumption is approved. Commit/PR: local, uncommitted.

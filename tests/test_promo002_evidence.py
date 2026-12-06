@@ -7,13 +7,20 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from experiments.real_world import normalize_promo002
+from experiments.real_world import check_promo002_replays, normalize_promo002, run_promo002
 
 
 ROOT = Path(__file__).resolve().parent.parent
 
 
 class Promo002EvidenceTest(unittest.TestCase):
+    def test_run_tags_reject_path_escape(self):
+        for action in (lambda: run_promo002.main("baseline", tag="../escape"),
+                       lambda: normalize_promo002.main("baseline", tag="../escape"),
+                       lambda: check_promo002_replays.main("../escape")):
+            with self.assertRaisesRegex(ValueError, "tag"):
+                action()
+
     def test_raw_output_modification_detected(self):
         with tempfile.TemporaryDirectory() as folder:
             target = Path(folder)
