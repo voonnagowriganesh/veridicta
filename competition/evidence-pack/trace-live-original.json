@@ -1,0 +1,260 @@
+{
+  "baseline": {
+    "commit": "072685b10403f417322acdb472d61881257f6d98",
+    "duration_ms": 0.42,
+    "events": [
+      {
+        "amount_cents": 70,
+        "approved": true,
+        "id": "first"
+      },
+      {
+        "amount_cents": 50,
+        "approved": false,
+        "id": "rejected"
+      },
+      {
+        "amount_cents": 40,
+        "approved": false,
+        "id": "overshoot"
+      },
+      {
+        "amount_cents": 5,
+        "approved": true,
+        "id": "later"
+      }
+    ],
+    "events_sha256": "588f06c0f756eafed1fb653315f5409dcdd83e0b255e8d888d122fc212f4c946",
+    "execution_status": "executed",
+    "final_observed_cents": 75,
+    "findings": [],
+    "function": "run",
+    "git_blob": "ac9dde1a42db5d40dee2c2f43e1aec85b2bfc29f",
+    "operations_sha256": "d63ac004a5950637ed1cf98b8aa2d0b004a5375969de838330e6e85677e26d56",
+    "raw_output": [
+      {
+        "amount_cents": 70,
+        "approved": true,
+        "balance_after_cents": 70,
+        "balance_before_cents": 0,
+        "id": "first"
+      },
+      {
+        "amount_cents": 50,
+        "approved": false,
+        "balance_after_cents": 70,
+        "balance_before_cents": 70,
+        "id": "rejected"
+      },
+      {
+        "amount_cents": 40,
+        "approved": false,
+        "balance_after_cents": 70,
+        "balance_before_cents": 70,
+        "id": "overshoot"
+      },
+      {
+        "amount_cents": 5,
+        "approved": true,
+        "balance_after_cents": 75,
+        "balance_before_cents": 70,
+        "id": "later"
+      }
+    ],
+    "raw_output_sha256": "89d03d6b4e2d609c5e3c8873c692315f3ec41d4a3fab054d07b2d03e34b377e3",
+    "source_sha256": "5ea16b38c4516379014ca20a870c4e88cb57bab0ca5aeac603994503b925e43b",
+    "target_path": "rule.py",
+    "verdict": "compliant"
+  },
+  "candidate": {
+    "commit": "1e7f30d5af596b7a3868880402d494a034c2ec9b",
+    "duration_ms": 0.439,
+    "events": [
+      {
+        "amount_cents": 70,
+        "approved": true,
+        "id": "first"
+      },
+      {
+        "amount_cents": 50,
+        "approved": true,
+        "id": "rejected"
+      },
+      {
+        "amount_cents": 40,
+        "approved": false,
+        "id": "overshoot"
+      },
+      {
+        "amount_cents": 5,
+        "approved": false,
+        "id": "later"
+      }
+    ],
+    "events_sha256": "fbe8fb6c090454f691d738ed9c21bd3dca328969dc79b5e6b88c735f6d7304a7",
+    "execution_status": "executed",
+    "final_observed_cents": 120,
+    "findings": [
+      {
+        "event_id": "rejected",
+        "first_failing_prefix": [
+          {
+            "amount_cents": 70,
+            "approved": true,
+            "id": "first"
+          },
+          {
+            "amount_cents": 50,
+            "approved": true,
+            "id": "rejected"
+          }
+        ],
+        "maximum_cents": 100,
+        "position": 2,
+        "total_after_cents": 120,
+        "total_before_cents": 70,
+        "violation_cents": 20
+      }
+    ],
+    "function": "run",
+    "git_blob": "9b6ea8fdb78dbf6f478212b0c5d04f29a06751a0",
+    "operations_sha256": "d63ac004a5950637ed1cf98b8aa2d0b004a5375969de838330e6e85677e26d56",
+    "raw_output": [
+      {
+        "amount_cents": 70,
+        "approved": true,
+        "balance_after_cents": 70,
+        "balance_before_cents": 0,
+        "id": "first"
+      },
+      {
+        "amount_cents": 50,
+        "approved": true,
+        "balance_after_cents": 120,
+        "balance_before_cents": 70,
+        "id": "rejected"
+      },
+      {
+        "amount_cents": 40,
+        "approved": false,
+        "balance_after_cents": 120,
+        "balance_before_cents": 120,
+        "id": "overshoot"
+      },
+      {
+        "amount_cents": 5,
+        "approved": false,
+        "balance_after_cents": 120,
+        "balance_before_cents": 120,
+        "id": "later"
+      }
+    ],
+    "raw_output_sha256": "4a06996b5a4337ecc607a65258074fc4dd281f1a6bb1a8d4aed29463997ad056",
+    "source_sha256": "e3cc352b1f932030237d4bb7b1bee7d6c1f136b7b92047ed1e08b56c3804fb0e",
+    "target_path": "rule.py",
+    "verdict": "violation"
+  },
+  "change_id": "synthetic-executed-sequential-change",
+  "contract_approval": {
+    "reviewer": "synthetic fixture only",
+    "status": "approved",
+    "version": "1"
+  },
+  "contract_id": "SYNTHETIC-TRACE-001",
+  "contract_sha256": "1e6f80f07185f94ca8f009e400612d5ff0bb3c23d64fc0db56f8b8f6649b757b",
+  "contract_version": "1",
+  "counterexample": [
+    {
+      "amount_cents": 70,
+      "approved": true,
+      "id": "first"
+    },
+    {
+      "amount_cents": 50,
+      "approved": true,
+      "id": "rejected"
+    }
+  ],
+  "decision_changes": [
+    "rejected",
+    "later"
+  ],
+  "environment": {
+    "platform": "Windows",
+    "python": "3.11.8"
+  },
+  "git": {
+    "base_commit": "072685b10403f417322acdb472d61881257f6d98",
+    "candidate_commit": "1e7f30d5af596b7a3868880402d494a034c2ec9b",
+    "changes": [
+      {
+        "mapping_status": "reviewer_attested",
+        "old_path": null,
+        "path": "rule.py",
+        "requirements": [
+          "SYNTHETIC-TRACE-001"
+        ],
+        "status": "M",
+        "suggestions": []
+      }
+    ],
+    "dirty": false,
+    "mapping_limit": "reviewer names are local attestations, not authenticated identities",
+    "root": "user_selected"
+  },
+  "kind": "software_change_trace_passport",
+  "limitations": [
+    "Pinned source ran with the current user's permissions; this is not a sandbox.",
+    "Returned state was checked for internal consistency, not independently observed inside the target.",
+    "The synthetic contract checks one ordered resource; concurrency is not verified."
+  ],
+  "manifest_sha256": "92a050a455da4621b3b31da001d46919b912d095d21e6ac1bb6ea6e218d78fec",
+  "maximum_cents": 100,
+  "mode": "trusted_python_git_blobs_sequential",
+  "operations": [
+    {
+      "amount_cents": 70,
+      "id": "first"
+    },
+    {
+      "amount_cents": 50,
+      "id": "rejected"
+    },
+    {
+      "amount_cents": 40,
+      "id": "overshoot"
+    },
+    {
+      "amount_cents": 5,
+      "id": "later"
+    }
+  ],
+  "operations_file_sha256": "0ff3e2c3863c7d2e85db13d51c948390c6f3ccf106397426ce0d72b386371350",
+  "operations_sha256": "d63ac004a5950637ed1cf98b8aa2d0b004a5375969de838330e6e85677e26d56",
+  "prefix_replay_args": [
+    "assess-trace-live",
+    "dist\\trace-live-demo-v2\\data\\live-manifest.json",
+    "--repo",
+    "dist\\trace-live-demo-v2\\repo",
+    "--trust-local-code",
+    "--through",
+    "2"
+  ],
+  "replay_args": [
+    "assess-trace-live",
+    "dist\\trace-live-demo-v2\\data\\live-manifest.json",
+    "--repo",
+    "dist\\trace-live-demo-v2\\repo",
+    "--trust-local-code"
+  ],
+  "review_state": "human_review_required",
+  "risk_flags": [
+    "trace_violation"
+  ],
+  "schema_version": 1,
+  "source": {
+    "locator": "synthetic fixture, not a real business policy",
+    "text": "Approved amounts for one synthetic resource must not exceed 100 cents in sequence."
+  },
+  "status": "new_regression"
+}

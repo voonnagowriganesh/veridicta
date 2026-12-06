@@ -82,7 +82,7 @@ These commands replay the preserved recordings in ignored `dist/real-world/`; th
 
 ## Check a sequential trace
 
-`verify-trace` checks whether cumulative approved amounts in a recorded, ordered trace exceed one contract limit. It reports the first failing position and the shortest prefix from the start that still fails. The included contract is a **synthetic fixture**, with no approval for a real refund or accounting rule.
+`verify-trace` checks whether cumulative approved amounts in a recorded, ordered trace exceed one contract limit. It reports the first failing position and prefix from the start. No global counterexample minimization is claimed. The included contract is a **synthetic fixture**, with no approval for a real refund or accounting rule.
 
 ```powershell
 python -B -m veridicta verify-trace examples/synthetic-trace-contract.json examples/synthetic-trace-defect.json
@@ -90,6 +90,29 @@ python -B -m veridicta verify-trace examples/synthetic-trace-contract.json examp
 ```
 
 The first command exits 1 with a three-event counterexample; the second exits 0. This records a single resource's sequential order and does not establish concurrent transaction safety or authenticate the event producer.
+
+## Execute a pinned sequential change
+
+The live trace path executes exact Python Git blobs for a baseline and candidate on the same operations. It requires an explicit trust flag because the selected source runs with your user permissions. The included fixture and contract are synthetic. The generated candidate defect first fails at operation 2; the corrected candidate passes the same sequence.
+
+```powershell
+python -B -m examples.trace_change_demo dist/trace-live-run
+python -B -m veridicta assess-trace-live dist/trace-live-run/data/live-manifest.json --repo dist/trace-live-run/repo --trust-local-code --html dist/trace-live-run/live-passport.html --json dist/trace-live-run/live-passport.json
+python -B -m veridicta assess-trace-live-fix dist/trace-live-run/data/live-manifest.json dist/trace-live-run/data/fixed-live-manifest.json --repo dist/trace-live-run/repo --trust-local-code --json dist/trace-live-run/live-fix-check.json
+```
+
+The first assessment intentionally exits 1 and the fix check exits 0. See the [execution record](docs/research/SEQUENTIAL_EXECUTION_2026-12-06.md) for upstream refund sequences checked separately against the approved PROMO-001 rule.
+
+## Verify an approved real refund sequence
+
+[PROMO-002 v2](experiments/real_world/promotion_refund_sequence_contract_v2.json) is developer-approved for exact-cent, distinct, single-quantity sequential refunds. Veridicta verifies recorded per-operation refunds and cumulative totals without executing their producer. The public [baseline, seeded candidate and correction observations](competition/evidence-pack/real-world/) can be compared directly:
+
+```powershell
+python -B -m veridicta assess-refund-sequence-fix experiments/real_world/promotion_refund_sequence_contract_v2.json competition/evidence-pack/real-world/promo002-baseline-observations.json competition/evidence-pack/real-world/promo002-seeded-observations.json competition/evidence-pack/real-world/promo002-fixed-observations.json
+python -B -m veridicta verify-refund-sequence experiments/real_world/promotion_refund_sequence_contract_v2.json competition/evidence-pack/real-world/promo002-seeded-observations.json --case one_cent_cap
+```
+
+The three-way check exits 0 after finding two seeded regressions resolved by the correction; the single-case replay intentionally exits 1. [Actual restricted Docker execution, source hashes, replay and limits](docs/research/PROMO002_PRODUCT_VALIDATION_2026-12-06.md) are documented separately. The seeded change is a local derivative of public upstream code, not an upstream historical defect. The product CLI reads observations only; Docker execution requires a separate reviewed local command.
 
 ## Build and check a release candidate
 

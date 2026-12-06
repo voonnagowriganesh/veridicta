@@ -8,13 +8,13 @@ Submission form: [Build with Codex Challenge – Project Submission](https://doc
 | --- | --- | --- | --- |
 | Confirm workshop attendance date and one-month deadline | OFF-FORM / mandatory | IN_PROGRESS | Developer confirmed 2026-11-28; estimated date 2026-12-28; cutoff time and zone unresolved |
 | Confirm solo and new-project provenance | OFF-FORM / mandatory | IN_PROGRESS | [compliance](COMPLIANCE_MATRIX.md) CMP-001–003 |
-| Publish public GitHub repository with source, meaningful history, AGENTS.md, tests | OFF-FORM / mandatory | IN_PROGRESS | CMP-005–009; source and tests pending |
-| Make all eight lifecycle stages evidential | OFF-FORM / mandatory | IN_PROGRESS | [stage index](EVIDENCE_INDEX.md); four stages not started |
+| Publish public GitHub repository with source, meaningful history, AGENTS.md, tests | OFF-FORM / mandatory | IN_PROGRESS | CMP-005–009; source, AGENTS.md and 42 product/9 research tests exist; push current work and verify remote/public links |
+| Make all eight lifecycle stages evidential | OFF-FORM / mandatory | IN_PROGRESS | [stage index](EVIDENCE_INDEX.md); all eight have actual evidence; finish Ship with a published release and strengthen the reviewer walkthrough |
 | Publish Codex evidence pack covering stages, capabilities, models | OFF-FORM / mandatory | IN_PROGRESS | [judge entry](evidence-pack/README.md); review completeness and public access |
-| Provide live URL or runnable release with clear setup | OFF-FORM / mandatory | NOT_STARTED | Prefer reproducible runnable release; CMP-014–015 |
+| Provide live URL or runnable release with clear setup | OFF-FORM / mandatory | IN_PROGRESS | Local Windows zipapp passed; publish a versioned artifact and verify fresh-download setup; CMP-014–015 |
 | Review employer code, customer data, and credentials | OFF-FORM / mandatory | IN_PROGRESS | CMP-016–018; repeat audit before publication |
 | Complete form fields: Email, Name, Codex Account Email, Workshop Attendance Date, Project Title, GitHub Repository Link, Codex Evidence Pack Link, Live Project URL / Runnable Release Link | OFF-FORM / mandatory | NOT_STARTED | Private values entered in form only; check Codex account email match |
 | Confirm cutoff time/zone and any separate rulebook or judging details | Unresolved official detail | BLOCKED | Seek organizer clarification; do not infer |
-| Reproduce installation, smoke test, and demo on supported hardware | Internal quality goal | NOT_STARTED | Document actual environment and results |
-| Audit dependency/model licenses, claims, and known limitations | Internal quality goal | NOT_STARTED | Record actual review findings |
+| Reproduce installation, smoke test, and demo on supported hardware | Internal quality goal | IN_PROGRESS | Windows clean-directory zipapp and PROMO-002 smoke passed; fresh-download release test remains |
+| Audit dependency/model licenses, claims, and known limitations | Internal quality goal | IN_PROGRESS | Public-source/license and PROMO-002 limits recorded; final publication review remains |
 | Obtain final human approval before submission | Internal governance goal | NOT_STARTED | Approval required before form submission |

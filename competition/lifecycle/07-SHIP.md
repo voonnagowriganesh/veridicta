@@ -21,3 +21,7 @@ As of the December 5 execution, the [real-world Passports](../evidence-pack/real
 Rebuilt ignored `dist/veridicta.pyz` (24,708 bytes; SHA-256 `f445c56321d6be1ce99a1f7693a080d98a0db57392090735b31769a5377e5f86`). The zipapp's external Beancount pristine import exited 0; synthetic trace defect exited 1 with first failing prefix at position 3; clean trace exited 0. This is an unversioned local candidate, not a published release. The developer authorized Git publication of this checkpoint on December 6. Human review, versioning and final setup validation for the runnable release remain.
 
 The source and evidence checkpoint was pushed as `1d01650` to `docs/project-foundation` after publication review. The ignored zipapp itself was not uploaded as a release artifact. `CMP-014` remains open until a versioned runnable release or live URL is available.
+
+## 2026-12-06 PROMO-002 local release candidate
+
+Two ignored `0.1.0rc1` zipapp builds matched SHA-256 `55cdbf4cf81a287b5ff35c7be521302269404e283b87ded3363c1e4a8932f006`; the approved PROMO-002 three-way comparison ran from a clean directory. This verifies a local candidate only. A versioned public release, final setup review and publication approval remain; no commit or push was made for this continuation.

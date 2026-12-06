@@ -45,4 +45,6 @@ The developer confirmed workshop attendance on **2026-11-28** and project initia
 
 The organizer-owned public announcement supports only the collaboration and prize information recorded above. The supplied form text supports the [22-row compliance matrix](COMPLIANCE_MATRIX.md). An attempt to open the live Google Form through the web tool on 2026-12-03 returned an access error, so independent form verification has not been performed. Requirements found only in the participant brief remain provisional.
 
+A second live-form attempt on 2026-12-06 also failed through the available web tool. The [current requirements audit](REQUIREMENTS_AUDIT_2026-12-06.md) therefore relies on the unchanged developer-supplied text and leaves organizer cutoff and any further criteria unresolved.
+
 When further sources arrive, extract their requirements without blending in project preferences. Reconcile provisional weights in [judging criteria](JUDGING_CRITERIA.md) and update the [submission checklist](SUBMISSION_CHECKLIST.md). Preserve source versions and conflicts. Official instructions govern competition compliance; internal engineering goals remain separate. Do not copy private conversations or confidential documents into public evidence.

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "kind": "sequential_refund",
+  "id": "PROMO-002-refund-sequence-state",
+  "version": "promo-002-v2",
+  "approval": {"status": "approved", "reviewer": "developer conditional approval 2026-12-06 with exact-cent and valid-state corrections", "version": "promo-002-v2"},
+  "scope": "distinct_single_quantity_exact_cents",
+  "sources": [
+    {"authority": "public_documentation", "locator": "https://github.com/faqtong39/mypromotion-engine-core/blob/e7f3c077371a9b9ecea53ca171a607765b322215/README.en.md#L68-L77", "text": "The README describes proportional refund allocation; it does not independently specify every sequential state invariant."},
+    {"authority": "implementation_docstring", "locator": "https://github.com/faqtong39/mypromotion-engine-core/blob/e7f3c077371a9b9ecea53ca171a607765b322215/promotion_engine/refund.py", "text": "calculate_refund accepts a prior refunded total and returns the current refund and updated refunded total."},
+    {"authority": "upstream_test", "locator": "https://github.com/faqtong39/mypromotion-engine-core/blob/e7f3c077371a9b9ecea53ca171a607765b322215/tests/test_refund.py#L87-L107", "text": "The upstream test exercises a refund capped by the remaining paid balance."},
+    {"authority": "developer_approved_interpretation", "locator": "developer PROMO-002 conditional approval 2026-12-06", "text": "Valid initial state, exact-cent arithmetic, current refund formula, cumulative state update and six bounded invariants are approved for this contract version."}
+  ],
+  "clauses": [
+    {"id": "PROMO2-REFUND-FORMULA", "text": "Refund equals min(selected item net, max(0, total paid minus prior cumulative refunded)).", "authority": "developer_approved_interpretation"},
+    {"id": "PROMO2-NONNEGATIVE", "text": "Refund is nonnegative.", "authority": "developer_approved_interpretation"},
+    {"id": "PROMO2-ITEM-LIMIT", "text": "Refund does not exceed selected item net.", "authority": "developer_approved_interpretation"},
+    {"id": "PROMO2-REMAINING-LIMIT", "text": "Refund does not exceed remaining refundable balance.", "authority": "developer_approved_interpretation"},
+    {"id": "PROMO2-STATE-UPDATE", "text": "Updated cumulative amount equals prior cumulative amount plus current refund.", "authority": "developer_approved_interpretation"},
+    {"id": "PROMO2-PAID-LIMIT", "text": "Updated cumulative amount does not exceed total paid.", "authority": "developer_approved_interpretation"}
+  ],
+  "unresolved": []
+}

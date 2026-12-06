@@ -25,8 +25,9 @@ class TraceTest(unittest.TestCase):
         finding = report["findings"][0]
         self.assertEqual((finding["position"], finding["total_before_cents"],
                           finding["total_after_cents"]), (3, 70, 110))
-        self.assertEqual(finding["minimal_prefix"], self.defect[:3])
-        self.assertEqual(verify_trace(self.contract, finding["minimal_prefix"])["verdict"], "violation")
+        self.assertEqual(finding["first_failing_prefix"], self.defect[:3])
+        self.assertEqual(finding["violation_cents"], 10)
+        self.assertEqual(verify_trace(self.contract, finding["first_failing_prefix"])["verdict"], "violation")
         self.assertEqual(verify_trace(self.contract, self.clean)["verdict"], "compliant")
 
     def test_cli_exit_and_identity_hashes(self):
@@ -57,6 +58,27 @@ class TraceTest(unittest.TestCase):
         events[-1]["approved"] = "yes"
         with self.assertRaisesRegex(ValueError, "Boolean"):
             verify_trace(self.contract, events)
+
+    def test_sequential_boundary_and_unsupported_inputs(self):
+        exact = [{"id": "exact", "amount_cents": 100, "approved": True}]
+        self.assertEqual(verify_trace(self.contract, exact)["verdict"], "compliant")
+        one_over = [{"id": "over", "amount_cents": 101, "approved": True}]
+        self.assertEqual(verify_trace(self.contract, one_over)["findings"][0]["violation_cents"], 1)
+        rejected = [{"id": "rejected", "amount_cents": 101, "approved": False}]
+        self.assertEqual(verify_trace(self.contract, rejected)["verdict"], "compliant")
+        for events, message in (([], "at least one"),
+                                ([{"id": "x", "amount_cents": 1}], "approved"),
+                                ([{"id": "x", "amount_cents": 0, "approved": True}], "positive"),
+                                ([{"id": "x", "amount_cents": 1, "approved": True,
+                                   "resource_id": "other"}], "exactly"),
+                                ([{"id": "x", "amount_cents": 1, "approved": True,
+                                   "timestamp": "later"}], "exactly")):
+            with self.assertRaisesRegex(ValueError, message):
+                verify_trace(self.contract, events)
+        changed = copy.deepcopy(self.contract)
+        changed["version"] = "2"
+        with self.assertRaisesRegex(ValueError, "approval"):
+            verify_trace(changed, exact)
 
 
 if __name__ == "__main__":

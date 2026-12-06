@@ -1,0 +1,151 @@
+[
+  {
+    "id": "exact_remaining",
+    "total_paid_cents": 18000,
+    "initial_refunded_cents": 0,
+    "operations": [
+      {
+        "id": "A",
+        "item_id": "A",
+        "quantity": 1,
+        "selected_net_cents": 9000,
+        "observation": {
+          "refund_cents": 9000,
+          "new_refunded_total_cents": 9000
+        }
+      },
+      {
+        "id": "B",
+        "item_id": "B",
+        "quantity": 1,
+        "selected_net_cents": 9000,
+        "observation": {
+          "refund_cents": 9000,
+          "new_refunded_total_cents": 18000
+        }
+      }
+    ]
+  },
+  {
+    "id": "partial_then_cap",
+    "total_paid_cents": 18000,
+    "initial_refunded_cents": 5000,
+    "operations": [
+      {
+        "id": "A",
+        "item_id": "A",
+        "quantity": 1,
+        "selected_net_cents": 9000,
+        "observation": {
+          "refund_cents": 9000,
+          "new_refunded_total_cents": 14000
+        }
+      },
+      {
+        "id": "B",
+        "item_id": "B",
+        "quantity": 1,
+        "selected_net_cents": 9000,
+        "observation": {
+          "refund_cents": 9000,
+          "new_refunded_total_cents": 23000
+        }
+      }
+    ]
+  },
+  {
+    "id": "zero_remaining",
+    "total_paid_cents": 100,
+    "initial_refunded_cents": 100,
+    "operations": [
+      {
+        "id": "A",
+        "item_id": "A",
+        "quantity": 1,
+        "selected_net_cents": 100,
+        "observation": {
+          "refund_cents": 0,
+          "new_refunded_total_cents": 100
+        }
+      }
+    ]
+  },
+  {
+    "id": "zero_item",
+    "total_paid_cents": 100,
+    "initial_refunded_cents": 0,
+    "operations": [
+      {
+        "id": "A",
+        "item_id": "A",
+        "quantity": 1,
+        "selected_net_cents": 0,
+        "observation": {
+          "refund_cents": 0,
+          "new_refunded_total_cents": 0
+        }
+      },
+      {
+        "id": "B",
+        "item_id": "B",
+        "quantity": 1,
+        "selected_net_cents": 100,
+        "observation": {
+          "refund_cents": 100,
+          "new_refunded_total_cents": 100
+        }
+      }
+    ]
+  },
+  {
+    "id": "one_cent_cap",
+    "total_paid_cents": 100,
+    "initial_refunded_cents": 99,
+    "operations": [
+      {
+        "id": "A",
+        "item_id": "A",
+        "quantity": 1,
+        "selected_net_cents": 100,
+        "observation": {
+          "refund_cents": 100,
+          "new_refunded_total_cents": 199
+        }
+      }
+    ]
+  },
+  {
+    "id": "large_exact",
+    "total_paid_cents": 100000000,
+    "initial_refunded_cents": 50000000,
+    "operations": [
+      {
+        "id": "B",
+        "item_id": "B",
+        "quantity": 1,
+        "selected_net_cents": 50000000,
+        "observation": {
+          "refund_cents": 50000000,
+          "new_refunded_total_cents": 100000000
+        }
+      }
+    ]
+  },
+  {
+    "id": "invalid_initial",
+    "total_paid_cents": 100,
+    "initial_refunded_cents": 101,
+    "operations": [
+      {
+        "id": "A",
+        "item_id": "A",
+        "quantity": 1,
+        "selected_net_cents": 100,
+        "observation": {
+          "refund_cents": 0,
+          "new_refunded_total_cents": 101
+        }
+      }
+    ]
+  }
+]

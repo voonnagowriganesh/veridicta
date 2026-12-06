@@ -37,3 +37,7 @@ Objective: publish sourced research, decision and reproducible resumption steps.
 ## RES-004 — reproducible external-run record
 
 The [research map](../../docs/research/REAL_WORLD_VALIDATION_2026-12-05.md), [actual execution report](../../docs/research/REAL_WORLD_EXECUTION_2026-12-05.md), [offline run instructions](../../experiments/real_world/BEANCOUNT_OFFLINE_RUN_PLAN.md) and [two Passports](../evidence-pack/real-world/) record policy clauses, exact artifacts, commands, inputs, actual outputs, normalized observations, metrics and limits. Historical defect reproduction is explicitly unavailable. Documentation remains local and uncommitted. Commit/PR: none.
+
+## DEV-007 approved sequential product record
+
+The [PROMO-002 execution and feature-status report](../../docs/research/PROMO002_PRODUCT_VALIDATION_2026-12-06.md), [CLI instructions](../../README.md#verify-an-approved-real-refund-sequence), [approved contract](../../experiments/real_world/promotion_refund_sequence_contract_v2.json) and [evidence pack](../evidence-pack/real-world/promo002-change-passport.json) connect authority, observed behavior, per-clause product verdicts, replay, security limits, remaining P0/P1 work and deadline. Commit/PR: none.

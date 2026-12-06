@@ -1,0 +1,81 @@
+{
+  "project": "mypromotion-engine-core",
+  "contract": "PROMO-001-cumulative-refund-cap",
+  "contract_version": "promo-001-v1",
+  "provenance": "actual restricted upstream execution",
+  "raw_sha256": "47d0bf204aeef6aed11e29162699750432bc18cf94936ced96be0051378206cf",
+  "fixture_sha256": "e25d1c5188792acee4046823b8370333564513140cf9628e35124ea4c0f1854f",
+  "source_sha256": "d561b2fa088b00cdce2ae78a4b1c55bb12a1f9c545655590b1e539c276a19b92",
+  "checks": [
+    {
+      "id": "seq_exact:exact_A",
+      "expected_prior_cents": 0,
+      "actual_prior_cents": 0,
+      "gross_cents": 9000,
+      "remaining_cents": 18000,
+      "expected_refund_cents": 9000,
+      "actual_refund_cents": 9000,
+      "expected_total_cents": 9000,
+      "actual_total_cents": 9000,
+      "cap_verdict": "match",
+      "amounts_match": true
+    },
+    {
+      "id": "seq_exact:exact_B",
+      "expected_prior_cents": 9000,
+      "actual_prior_cents": 9000,
+      "gross_cents": 9000,
+      "remaining_cents": 9000,
+      "expected_refund_cents": 9000,
+      "actual_refund_cents": 9000,
+      "expected_total_cents": 18000,
+      "actual_total_cents": 18000,
+      "cap_verdict": "match",
+      "amounts_match": true
+    },
+    {
+      "id": "seq_cap:cap_A",
+      "expected_prior_cents": 5000,
+      "actual_prior_cents": 5000,
+      "gross_cents": 9000,
+      "remaining_cents": 13000,
+      "expected_refund_cents": 9000,
+      "actual_refund_cents": 9000,
+      "expected_total_cents": 14000,
+      "actual_total_cents": 14000,
+      "cap_verdict": "match",
+      "amounts_match": true
+    },
+    {
+      "id": "seq_cap:cap_B",
+      "expected_prior_cents": 14000,
+      "actual_prior_cents": 14000,
+      "gross_cents": 9000,
+      "remaining_cents": 4000,
+      "expected_refund_cents": 4000,
+      "actual_refund_cents": 4000,
+      "expected_total_cents": 18000,
+      "actual_total_cents": 18000,
+      "cap_verdict": "match",
+      "amounts_match": true
+    },
+    {
+      "id": "seq_full:full_A",
+      "expected_prior_cents": 18000,
+      "actual_prior_cents": 18000,
+      "gross_cents": 9000,
+      "remaining_cents": 0,
+      "expected_refund_cents": 0,
+      "actual_refund_cents": 0,
+      "expected_total_cents": 18000,
+      "actual_total_cents": 18000,
+      "cap_verdict": "unsupported_cap_indicator",
+      "amounts_match": true
+    }
+  ],
+  "limits": [
+    "Per-call PROMO-001 approval only; sequential state totals are exploratory independent checks.",
+    "Fully refunded zero-return has no explicit upstream cap flag, so no Boolean cap observation is submitted.",
+    "No concurrency, duplicate item, or repeated quantity coverage."
+  ]
+}

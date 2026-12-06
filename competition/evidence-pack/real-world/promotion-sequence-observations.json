@@ -1,0 +1,34 @@
+[
+  {
+    "id": "seq_exact:exact_A",
+    "input": {
+      "gross_refund_cents": 9000,
+      "remaining_refundable_cents": 18000
+    },
+    "observed": false
+  },
+  {
+    "id": "seq_exact:exact_B",
+    "input": {
+      "gross_refund_cents": 9000,
+      "remaining_refundable_cents": 9000
+    },
+    "observed": false
+  },
+  {
+    "id": "seq_cap:cap_A",
+    "input": {
+      "gross_refund_cents": 9000,
+      "remaining_refundable_cents": 13000
+    },
+    "observed": false
+  },
+  {
+    "id": "seq_cap:cap_B",
+    "input": {
+      "gross_refund_cents": 9000,
+      "remaining_refundable_cents": 4000
+    },
+    "observed": true
+  }
+]

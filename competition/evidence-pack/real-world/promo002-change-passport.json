@@ -1,0 +1,1199 @@
+{
+  "baseline": {
+    "cases": [
+      {
+        "final_expected_total_cents": 18000,
+        "first_violation": null,
+        "id": "exact_remaining",
+        "initial_refunded_cents": 0,
+        "operations": [
+          {
+            "checks": {
+              "PROMO2-ITEM-LIMIT": true,
+              "PROMO2-NONNEGATIVE": true,
+              "PROMO2-PAID-LIMIT": true,
+              "PROMO2-REFUND-FORMULA": true,
+              "PROMO2-REMAINING-LIMIT": true,
+              "PROMO2-STATE-UPDATE": true
+            },
+            "expected_refund_cents": 9000,
+            "expected_total_cents": 9000,
+            "id": "A",
+            "item_id": "A",
+            "observed_refund_cents": 9000,
+            "observed_total_cents": 9000,
+            "position": 1,
+            "prior_cents": 0,
+            "remaining_cents": 18000,
+            "selected_net_cents": 9000,
+            "status": "compliant"
+          },
+          {
+            "checks": {
+              "PROMO2-ITEM-LIMIT": true,
+              "PROMO2-NONNEGATIVE": true,
+              "PROMO2-PAID-LIMIT": true,
+              "PROMO2-REFUND-FORMULA": true,
+              "PROMO2-REMAINING-LIMIT": true,
+              "PROMO2-STATE-UPDATE": true
+            },
+            "expected_refund_cents": 9000,
+            "expected_total_cents": 18000,
+            "id": "B",
+            "item_id": "B",
+            "observed_refund_cents": 9000,
+            "observed_total_cents": 18000,
+            "position": 2,
+            "prior_cents": 9000,
+            "remaining_cents": 9000,
+            "selected_net_cents": 9000,
+            "status": "compliant"
+          }
+        ],
+        "status": "compliant",
+        "total_paid_cents": 18000
+      },
+      {
+        "final_expected_total_cents": 18000,
+        "first_violation": null,
+        "id": "partial_then_cap",
+        "initial_refunded_cents": 5000,
+        "operations": [
+          {
+            "checks": {
+              "PROMO2-ITEM-LIMIT": true,
+              "PROMO2-NONNEGATIVE": true,
+              "PROMO2-PAID-LIMIT": true,
+              "PROMO2-REFUND-FORMULA": true,
+              "PROMO2-REMAINING-LIMIT": true,
+              "PROMO2-STATE-UPDATE": true
+            },
+            "expected_refund_cents": 9000,
+            "expected_total_cents": 14000,
+            "id": "A",
+            "item_id": "A",
+            "observed_refund_cents": 9000,
+            "observed_total_cents": 14000,
+            "position": 1,
+            "prior_cents": 5000,
+            "remaining_cents": 13000,
+            "selected_net_cents": 9000,
+            "status": "compliant"
+          },
+          {
+            "checks": {
+              "PROMO2-ITEM-LIMIT": true,
+              "PROMO2-NONNEGATIVE": true,
+              "PROMO2-PAID-LIMIT": true,
+              "PROMO2-REFUND-FORMULA": true,
+              "PROMO2-REMAINING-LIMIT": true,
+              "PROMO2-STATE-UPDATE": true
+            },
+            "expected_refund_cents": 4000,
+            "expected_total_cents": 18000,
+            "id": "B",
+            "item_id": "B",
+            "observed_refund_cents": 4000,
+            "observed_total_cents": 18000,
+            "position": 2,
+            "prior_cents": 14000,
+            "remaining_cents": 4000,
+            "selected_net_cents": 9000,
+            "status": "compliant"
+          }
+        ],
+        "status": "compliant",
+        "total_paid_cents": 18000
+      },
+      {
+        "final_expected_total_cents": 100,
+        "first_violation": null,
+        "id": "zero_remaining",
+        "initial_refunded_cents": 100,
+        "operations": [
+          {
+            "checks": {
+              "PROMO2-ITEM-LIMIT": true,
+              "PROMO2-NONNEGATIVE": true,
+              "PROMO2-PAID-LIMIT": true,
+              "PROMO2-REFUND-FORMULA": true,
+              "PROMO2-REMAINING-LIMIT": true,
+              "PROMO2-STATE-UPDATE": true
+            },
+            "expected_refund_cents": 0,
+            "expected_total_cents": 100,
+            "id": "A",
+            "item_id": "A",
+            "observed_refund_cents": 0,
+            "observed_total_cents": 100,
+            "position": 1,
+            "prior_cents": 100,
+            "remaining_cents": 0,
+            "selected_net_cents": 100,
+            "status": "compliant"
+          }
+        ],
+        "status": "compliant",
+        "total_paid_cents": 100
+      },
+      {
+        "final_expected_total_cents": 100,
+        "first_violation": null,
+        "id": "zero_item",
+        "initial_refunded_cents": 0,
+        "operations": [
+          {
+            "checks": {
+              "PROMO2-ITEM-LIMIT": true,
+              "PROMO2-NONNEGATIVE": true,
+              "PROMO2-PAID-LIMIT": true,
+              "PROMO2-REFUND-FORMULA": true,
+              "PROMO2-REMAINING-LIMIT": true,
+              "PROMO2-STATE-UPDATE": true
+            },
+            "expected_refund_cents": 0,
+            "expected_total_cents": 0,
+            "id": "A",
+            "item_id": "A",
+            "observed_refund_cents": 0,
+            "observed_total_cents": 0,
+            "position": 1,
+            "prior_cents": 0,
+            "remaining_cents": 100,
+            "selected_net_cents": 0,
+            "status": "compliant"
+          },
+          {
+            "checks": {
+              "PROMO2-ITEM-LIMIT": true,
+              "PROMO2-NONNEGATIVE": true,
+              "PROMO2-PAID-LIMIT": true,
+              "PROMO2-REFUND-FORMULA": true,
+              "PROMO2-REMAINING-LIMIT": true,
+              "PROMO2-STATE-UPDATE": true
+            },
+            "expected_refund_cents": 100,
+            "expected_total_cents": 100,
+            "id": "B",
+            "item_id": "B",
+            "observed_refund_cents": 100,
+            "observed_total_cents": 100,
+            "position": 2,
+            "prior_cents": 0,
+            "remaining_cents": 100,
+            "selected_net_cents": 100,
+            "status": "compliant"
+          }
+        ],
+        "status": "compliant",
+        "total_paid_cents": 100
+      },
+      {
+        "final_expected_total_cents": 100,
+        "first_violation": null,
+        "id": "one_cent_cap",
+        "initial_refunded_cents": 99,
+        "operations": [
+          {
+            "checks": {
+              "PROMO2-ITEM-LIMIT": true,
+              "PROMO2-NONNEGATIVE": true,
+              "PROMO2-PAID-LIMIT": true,
+              "PROMO2-REFUND-FORMULA": true,
+              "PROMO2-REMAINING-LIMIT": true,
+              "PROMO2-STATE-UPDATE": true
+            },
+            "expected_refund_cents": 1,
+            "expected_total_cents": 100,
+            "id": "A",
+            "item_id": "A",
+            "observed_refund_cents": 1,
+            "observed_total_cents": 100,
+            "position": 1,
+            "prior_cents": 99,
+            "remaining_cents": 1,
+            "selected_net_cents": 100,
+            "status": "compliant"
+          }
+        ],
+        "status": "compliant",
+        "total_paid_cents": 100
+      },
+      {
+        "final_expected_total_cents": 100000000,
+        "first_violation": null,
+        "id": "large_exact",
+        "initial_refunded_cents": 50000000,
+        "operations": [
+          {
+            "checks": {
+              "PROMO2-ITEM-LIMIT": true,
+              "PROMO2-NONNEGATIVE": true,
+              "PROMO2-PAID-LIMIT": true,
+              "PROMO2-REFUND-FORMULA": true,
+              "PROMO2-REMAINING-LIMIT": true,
+              "PROMO2-STATE-UPDATE": true
+            },
+            "expected_refund_cents": 50000000,
+            "expected_total_cents": 100000000,
+            "id": "B",
+            "item_id": "B",
+            "observed_refund_cents": 50000000,
+            "observed_total_cents": 100000000,
+            "position": 1,
+            "prior_cents": 50000000,
+            "remaining_cents": 50000000,
+            "selected_net_cents": 50000000,
+            "status": "compliant"
+          }
+        ],
+        "status": "compliant",
+        "total_paid_cents": 100000000
+      },
+      {
+        "first_violation": null,
+        "id": "invalid_initial",
+        "initial_refunded_cents": 101,
+        "operations": [],
+        "status": "invalid_initial_state",
+        "total_paid_cents": 100
+      }
+    ],
+    "clauses": [
+      {
+        "authority": "developer_approved_interpretation",
+        "id": "PROMO2-REFUND-FORMULA",
+        "text": "Refund equals min(selected item net, max(0, total paid minus prior cumulative refunded))."
+      },
+      {
+        "authority": "developer_approved_interpretation",
+        "id": "PROMO2-NONNEGATIVE",
+        "text": "Refund is nonnegative."
+      },
+      {
+        "authority": "developer_approved_interpretation",
+        "id": "PROMO2-ITEM-LIMIT",
+        "text": "Refund does not exceed selected item net."
+      },
+      {
+        "authority": "developer_approved_interpretation",
+        "id": "PROMO2-REMAINING-LIMIT",
+        "text": "Refund does not exceed remaining refundable balance."
+      },
+      {
+        "authority": "developer_approved_interpretation",
+        "id": "PROMO2-STATE-UPDATE",
+        "text": "Updated cumulative amount equals prior cumulative amount plus current refund."
+      },
+      {
+        "authority": "developer_approved_interpretation",
+        "id": "PROMO2-PAID-LIMIT",
+        "text": "Updated cumulative amount does not exceed total paid."
+      }
+    ],
+    "contract_approval": {
+      "reviewer": "developer conditional approval 2026-12-06 with exact-cent and valid-state corrections",
+      "status": "approved",
+      "version": "promo-002-v2"
+    },
+    "contract_id": "PROMO-002-refund-sequence-state",
+    "contract_version": "promo-002-v2",
+    "counts": {
+      "compliant": 6,
+      "invalid_initial_state": 1,
+      "invalid_input": 0,
+      "unknown_result": 0,
+      "unsupported_scenario": 0,
+      "violation": 0,
+      "violation_with_unchecked_suffix": 0,
+      "violation_with_unknown_suffix": 0,
+      "violation_with_unsupported_suffix": 0
+    },
+    "coverage": {
+      "PROMO2-ITEM-LIMIT": 9,
+      "PROMO2-NONNEGATIVE": 9,
+      "PROMO2-PAID-LIMIT": 9,
+      "PROMO2-REFUND-FORMULA": 9,
+      "PROMO2-REMAINING-LIMIT": 9,
+      "PROMO2-STATE-UPDATE": 9
+    },
+    "kind": "refund_sequence_passport",
+    "limitations": [
+      "Observation producer is not authenticated by this verifier.",
+      "Distinct single-quantity sequential scope only; concurrency and persistence excluded.",
+      "Missing capped indicator at zero remaining is not a categorical verdict."
+    ],
+    "mode": "recorded_observation_verification",
+    "schema_version": 1
+  },
+  "candidate": {
+    "cases": [
+      {
+        "final_expected_total_cents": 18000,
+        "first_violation": null,
+        "id": "exact_remaining",
+        "initial_refunded_cents": 0,
+        "operations": [
+          {
+            "checks": {
+              "PROMO2-ITEM-LIMIT": true,
+              "PROMO2-NONNEGATIVE": true,
+              "PROMO2-PAID-LIMIT": true,
+              "PROMO2-REFUND-FORMULA": true,
+              "PROMO2-REMAINING-LIMIT": true,
+              "PROMO2-STATE-UPDATE": true
+            },
+            "expected_refund_cents": 9000,
+            "expected_total_cents": 9000,
+            "id": "A",
+            "item_id": "A",
+            "observed_refund_cents": 9000,
+            "observed_total_cents": 9000,
+            "position": 1,
+            "prior_cents": 0,
+            "remaining_cents": 18000,
+            "selected_net_cents": 9000,
+            "status": "compliant"
+          },
+          {
+            "checks": {
+              "PROMO2-ITEM-LIMIT": true,
+              "PROMO2-NONNEGATIVE": true,
+              "PROMO2-PAID-LIMIT": true,
+              "PROMO2-REFUND-FORMULA": true,
+              "PROMO2-REMAINING-LIMIT": true,
+              "PROMO2-STATE-UPDATE": true
+            },
+            "expected_refund_cents": 9000,
+            "expected_total_cents": 18000,
+            "id": "B",
+            "item_id": "B",
+            "observed_refund_cents": 9000,
+            "observed_total_cents": 18000,
+            "position": 2,
+            "prior_cents": 9000,
+            "remaining_cents": 9000,
+            "selected_net_cents": 9000,
+            "status": "compliant"
+          }
+        ],
+        "status": "compliant",
+        "total_paid_cents": 18000
+      },
+      {
+        "final_expected_total_cents": 14000,
+        "first_violation": {
+          "operation_id": "B",
+          "position": 2,
+          "prefix": [
+            {
+              "id": "A",
+              "item_id": "A",
+              "observation": {
+                "new_refunded_total_cents": 14000,
+                "refund_cents": 9000
+              },
+              "quantity": 1,
+              "selected_net_cents": 9000
+            },
+            {
+              "id": "B",
+              "item_id": "B",
+              "observation": {
+                "new_refunded_total_cents": 23000,
+                "refund_cents": 9000
+              },
+              "quantity": 1,
+              "selected_net_cents": 9000
+            }
+          ],
+          "refund_difference_cents": 5000,
+          "total_difference_cents": 5000
+        },
+        "id": "partial_then_cap",
+        "initial_refunded_cents": 5000,
+        "operations": [
+          {
+            "checks": {
+              "PROMO2-ITEM-LIMIT": true,
+              "PROMO2-NONNEGATIVE": true,
+              "PROMO2-PAID-LIMIT": true,
+              "PROMO2-REFUND-FORMULA": true,
+              "PROMO2-REMAINING-LIMIT": true,
+              "PROMO2-STATE-UPDATE": true
+            },
+            "expected_refund_cents": 9000,
+            "expected_total_cents": 14000,
+            "id": "A",
+            "item_id": "A",
+            "observed_refund_cents": 9000,
+            "observed_total_cents": 14000,
+            "position": 1,
+            "prior_cents": 5000,
+            "remaining_cents": 13000,
+            "selected_net_cents": 9000,
+            "status": "compliant"
+          },
+          {
+            "checks": {
+              "PROMO2-ITEM-LIMIT": true,
+              "PROMO2-NONNEGATIVE": true,
+              "PROMO2-PAID-LIMIT": false,
+              "PROMO2-REFUND-FORMULA": false,
+              "PROMO2-REMAINING-LIMIT": false,
+              "PROMO2-STATE-UPDATE": true
+            },
+            "expected_refund_cents": 4000,
+            "expected_total_cents": 18000,
+            "id": "B",
+            "item_id": "B",
+            "observed_refund_cents": 9000,
+            "observed_total_cents": 23000,
+            "position": 2,
+            "prior_cents": 14000,
+            "remaining_cents": 4000,
+            "selected_net_cents": 9000,
+            "status": "violation"
+          }
+        ],
+        "status": "violation",
+        "total_paid_cents": 18000
+      },
+      {
+        "final_expected_total_cents": 100,
+        "first_violation": null,
+        "id": "zero_remaining",
+        "initial_refunded_cents": 100,
+        "operations": [
+          {
+            "checks": {
+              "PROMO2-ITEM-LIMIT": true,
+              "PROMO2-NONNEGATIVE": true,
+              "PROMO2-PAID-LIMIT": true,
+              "PROMO2-REFUND-FORMULA": true,
+              "PROMO2-REMAINING-LIMIT": true,
+              "PROMO2-STATE-UPDATE": true
+            },
+            "expected_refund_cents": 0,
+            "expected_total_cents": 100,
+            "id": "A",
+            "item_id": "A",
+            "observed_refund_cents": 0,
+            "observed_total_cents": 100,
+            "position": 1,
+            "prior_cents": 100,
+            "remaining_cents": 0,
+            "selected_net_cents": 100,
+            "status": "compliant"
+          }
+        ],
+        "status": "compliant",
+        "total_paid_cents": 100
+      },
+      {
+        "final_expected_total_cents": 100,
+        "first_violation": null,
+        "id": "zero_item",
+        "initial_refunded_cents": 0,
+        "operations": [
+          {
+            "checks": {
+              "PROMO2-ITEM-LIMIT": true,
+              "PROMO2-NONNEGATIVE": true,
+              "PROMO2-PAID-LIMIT": true,
+              "PROMO2-REFUND-FORMULA": true,
+              "PROMO2-REMAINING-LIMIT": true,
+              "PROMO2-STATE-UPDATE": true
+            },
+            "expected_refund_cents": 0,
+            "expected_total_cents": 0,
+            "id": "A",
+            "item_id": "A",
+            "observed_refund_cents": 0,
+            "observed_total_cents": 0,
+            "position": 1,
+            "prior_cents": 0,
+            "remaining_cents": 100,
+            "selected_net_cents": 0,
+            "status": "compliant"
+          },
+          {
+            "checks": {
+              "PROMO2-ITEM-LIMIT": true,
+              "PROMO2-NONNEGATIVE": true,
+              "PROMO2-PAID-LIMIT": true,
+              "PROMO2-REFUND-FORMULA": true,
+              "PROMO2-REMAINING-LIMIT": true,
+              "PROMO2-STATE-UPDATE": true
+            },
+            "expected_refund_cents": 100,
+            "expected_total_cents": 100,
+            "id": "B",
+            "item_id": "B",
+            "observed_refund_cents": 100,
+            "observed_total_cents": 100,
+            "position": 2,
+            "prior_cents": 0,
+            "remaining_cents": 100,
+            "selected_net_cents": 100,
+            "status": "compliant"
+          }
+        ],
+        "status": "compliant",
+        "total_paid_cents": 100
+      },
+      {
+        "final_expected_total_cents": 99,
+        "first_violation": {
+          "operation_id": "A",
+          "position": 1,
+          "prefix": [
+            {
+              "id": "A",
+              "item_id": "A",
+              "observation": {
+                "new_refunded_total_cents": 199,
+                "refund_cents": 100
+              },
+              "quantity": 1,
+              "selected_net_cents": 100
+            }
+          ],
+          "refund_difference_cents": 99,
+          "total_difference_cents": 99
+        },
+        "id": "one_cent_cap",
+        "initial_refunded_cents": 99,
+        "operations": [
+          {
+            "checks": {
+              "PROMO2-ITEM-LIMIT": true,
+              "PROMO2-NONNEGATIVE": true,
+              "PROMO2-PAID-LIMIT": false,
+              "PROMO2-REFUND-FORMULA": false,
+              "PROMO2-REMAINING-LIMIT": false,
+              "PROMO2-STATE-UPDATE": true
+            },
+            "expected_refund_cents": 1,
+            "expected_total_cents": 100,
+            "id": "A",
+            "item_id": "A",
+            "observed_refund_cents": 100,
+            "observed_total_cents": 199,
+            "position": 1,
+            "prior_cents": 99,
+            "remaining_cents": 1,
+            "selected_net_cents": 100,
+            "status": "violation"
+          }
+        ],
+        "status": "violation",
+        "total_paid_cents": 100
+      },
+      {
+        "final_expected_total_cents": 100000000,
+        "first_violation": null,
+        "id": "large_exact",
+        "initial_refunded_cents": 50000000,
+        "operations": [
+          {
+            "checks": {
+              "PROMO2-ITEM-LIMIT": true,
+              "PROMO2-NONNEGATIVE": true,
+              "PROMO2-PAID-LIMIT": true,
+              "PROMO2-REFUND-FORMULA": true,
+              "PROMO2-REMAINING-LIMIT": true,
+              "PROMO2-STATE-UPDATE": true
+            },
+            "expected_refund_cents": 50000000,
+            "expected_total_cents": 100000000,
+            "id": "B",
+            "item_id": "B",
+            "observed_refund_cents": 50000000,
+            "observed_total_cents": 100000000,
+            "position": 1,
+            "prior_cents": 50000000,
+            "remaining_cents": 50000000,
+            "selected_net_cents": 50000000,
+            "status": "compliant"
+          }
+        ],
+        "status": "compliant",
+        "total_paid_cents": 100000000
+      },
+      {
+        "first_violation": null,
+        "id": "invalid_initial",
+        "initial_refunded_cents": 101,
+        "operations": [],
+        "status": "invalid_initial_state",
+        "total_paid_cents": 100
+      }
+    ],
+    "clauses": [
+      {
+        "authority": "developer_approved_interpretation",
+        "id": "PROMO2-REFUND-FORMULA",
+        "text": "Refund equals min(selected item net, max(0, total paid minus prior cumulative refunded))."
+      },
+      {
+        "authority": "developer_approved_interpretation",
+        "id": "PROMO2-NONNEGATIVE",
+        "text": "Refund is nonnegative."
+      },
+      {
+        "authority": "developer_approved_interpretation",
+        "id": "PROMO2-ITEM-LIMIT",
+        "text": "Refund does not exceed selected item net."
+      },
+      {
+        "authority": "developer_approved_interpretation",
+        "id": "PROMO2-REMAINING-LIMIT",
+        "text": "Refund does not exceed remaining refundable balance."
+      },
+      {
+        "authority": "developer_approved_interpretation",
+        "id": "PROMO2-STATE-UPDATE",
+        "text": "Updated cumulative amount equals prior cumulative amount plus current refund."
+      },
+      {
+        "authority": "developer_approved_interpretation",
+        "id": "PROMO2-PAID-LIMIT",
+        "text": "Updated cumulative amount does not exceed total paid."
+      }
+    ],
+    "contract_approval": {
+      "reviewer": "developer conditional approval 2026-12-06 with exact-cent and valid-state corrections",
+      "status": "approved",
+      "version": "promo-002-v2"
+    },
+    "contract_id": "PROMO-002-refund-sequence-state",
+    "contract_version": "promo-002-v2",
+    "counts": {
+      "compliant": 4,
+      "invalid_initial_state": 1,
+      "invalid_input": 0,
+      "unknown_result": 0,
+      "unsupported_scenario": 0,
+      "violation": 2,
+      "violation_with_unchecked_suffix": 0,
+      "violation_with_unknown_suffix": 0,
+      "violation_with_unsupported_suffix": 0
+    },
+    "coverage": {
+      "PROMO2-ITEM-LIMIT": 9,
+      "PROMO2-NONNEGATIVE": 9,
+      "PROMO2-PAID-LIMIT": 9,
+      "PROMO2-REFUND-FORMULA": 9,
+      "PROMO2-REMAINING-LIMIT": 9,
+      "PROMO2-STATE-UPDATE": 9
+    },
+    "kind": "refund_sequence_passport",
+    "limitations": [
+      "Observation producer is not authenticated by this verifier.",
+      "Distinct single-quantity sequential scope only; concurrency and persistence excluded.",
+      "Missing capped indicator at zero remaining is not a categorical verdict."
+    ],
+    "mode": "recorded_observation_verification",
+    "schema_version": 1
+  },
+  "comparisons": [
+    {
+      "baseline_status": "compliant",
+      "candidate_status": "compliant",
+      "classification": "clean_control",
+      "first_candidate_violation": null,
+      "fixed_status": "compliant",
+      "id": "exact_remaining"
+    },
+    {
+      "baseline_status": "compliant",
+      "candidate_status": "violation",
+      "classification": "seeded_regression_fixed",
+      "first_candidate_violation": {
+        "operation_id": "B",
+        "position": 2,
+        "prefix": [
+          {
+            "id": "A",
+            "item_id": "A",
+            "observation": {
+              "new_refunded_total_cents": 14000,
+              "refund_cents": 9000
+            },
+            "quantity": 1,
+            "selected_net_cents": 9000
+          },
+          {
+            "id": "B",
+            "item_id": "B",
+            "observation": {
+              "new_refunded_total_cents": 23000,
+              "refund_cents": 9000
+            },
+            "quantity": 1,
+            "selected_net_cents": 9000
+          }
+        ],
+        "refund_difference_cents": 5000,
+        "total_difference_cents": 5000
+      },
+      "fixed_status": "compliant",
+      "id": "partial_then_cap"
+    },
+    {
+      "baseline_status": "compliant",
+      "candidate_status": "compliant",
+      "classification": "clean_control",
+      "first_candidate_violation": null,
+      "fixed_status": "compliant",
+      "id": "zero_remaining"
+    },
+    {
+      "baseline_status": "compliant",
+      "candidate_status": "compliant",
+      "classification": "clean_control",
+      "first_candidate_violation": null,
+      "fixed_status": "compliant",
+      "id": "zero_item"
+    },
+    {
+      "baseline_status": "compliant",
+      "candidate_status": "violation",
+      "classification": "seeded_regression_fixed",
+      "first_candidate_violation": {
+        "operation_id": "A",
+        "position": 1,
+        "prefix": [
+          {
+            "id": "A",
+            "item_id": "A",
+            "observation": {
+              "new_refunded_total_cents": 199,
+              "refund_cents": 100
+            },
+            "quantity": 1,
+            "selected_net_cents": 100
+          }
+        ],
+        "refund_difference_cents": 99,
+        "total_difference_cents": 99
+      },
+      "fixed_status": "compliant",
+      "id": "one_cent_cap"
+    },
+    {
+      "baseline_status": "compliant",
+      "candidate_status": "compliant",
+      "classification": "clean_control",
+      "first_candidate_violation": null,
+      "fixed_status": "compliant",
+      "id": "large_exact"
+    },
+    {
+      "baseline_status": "invalid_initial_state",
+      "candidate_status": "invalid_initial_state",
+      "classification": "invalid_initial_control",
+      "first_candidate_violation": null,
+      "fixed_status": "invalid_initial_state",
+      "id": "invalid_initial"
+    }
+  ],
+  "contract_approval": {
+    "reviewer": "developer conditional approval 2026-12-06 with exact-cent and valid-state corrections",
+    "status": "approved",
+    "version": "promo-002-v2"
+  },
+  "contract_id": "PROMO-002-refund-sequence-state",
+  "contract_sha256": "a8ee67f7526d04681674e2c96cd298cd23d94ed38440a9d4df106cd405e14cdd",
+  "contract_version": "promo-002-v2",
+  "execution_provenance": {
+    "baseline": {
+      "cases_sha256": "a43b37977a713cf2aa59a7aeffcf1234c18ac2ea56240217aacbc03e786566b6",
+      "container_wall_ms": 1828.316,
+      "image": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+      "label": "baseline",
+      "pristine_source_sha256": "d561b2fa088b00cdce2ae78a4b1c55bb12a1f9c545655590b1e539c276a19b92",
+      "provenance": "public upstream",
+      "raw_sha256": "068f0aeab1d27534e21e4cb77ed532c46525b1860f6f310f2796341e7fd5ae49",
+      "source_sha256": "d561b2fa088b00cdce2ae78a4b1c55bb12a1f9c545655590b1e539c276a19b92",
+      "upstream_commit": "e7f3c077371a9b9ecea53ca171a607765b322215"
+    },
+    "candidate": {
+      "cases_sha256": "a43b37977a713cf2aa59a7aeffcf1234c18ac2ea56240217aacbc03e786566b6",
+      "container_wall_ms": 2240.603,
+      "image": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+      "label": "seeded",
+      "pristine_source_sha256": "d561b2fa088b00cdce2ae78a4b1c55bb12a1f9c545655590b1e539c276a19b92",
+      "provenance": "deliberately seeded local derivative",
+      "raw_sha256": "f73be474eb726e6711287b9b93dd613c7c53b5f458dd151929240341693eb39e",
+      "source_sha256": "06c05083a83f39eb3597094ff9944d300be10cc763dad09c4d93030d00539b6a",
+      "upstream_commit": "e7f3c077371a9b9ecea53ca171a607765b322215"
+    },
+    "fixed": {
+      "cases_sha256": "a43b37977a713cf2aa59a7aeffcf1234c18ac2ea56240217aacbc03e786566b6",
+      "container_wall_ms": 1713.734,
+      "image": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+      "label": "fixed",
+      "pristine_source_sha256": "d561b2fa088b00cdce2ae78a4b1c55bb12a1f9c545655590b1e539c276a19b92",
+      "provenance": "public upstream",
+      "raw_sha256": "13cb3ba45b2c3ac289881317b80c3eae6a351eac9a0bf9a032d86ed1d51cae36",
+      "source_sha256": "d561b2fa088b00cdce2ae78a4b1c55bb12a1f9c545655590b1e539c276a19b92",
+      "upstream_commit": "e7f3c077371a9b9ecea53ca171a607765b322215"
+    }
+  },
+  "fix_check": "passed_recorded_controls",
+  "fixed": {
+    "cases": [
+      {
+        "final_expected_total_cents": 18000,
+        "first_violation": null,
+        "id": "exact_remaining",
+        "initial_refunded_cents": 0,
+        "operations": [
+          {
+            "checks": {
+              "PROMO2-ITEM-LIMIT": true,
+              "PROMO2-NONNEGATIVE": true,
+              "PROMO2-PAID-LIMIT": true,
+              "PROMO2-REFUND-FORMULA": true,
+              "PROMO2-REMAINING-LIMIT": true,
+              "PROMO2-STATE-UPDATE": true
+            },
+            "expected_refund_cents": 9000,
+            "expected_total_cents": 9000,
+            "id": "A",
+            "item_id": "A",
+            "observed_refund_cents": 9000,
+            "observed_total_cents": 9000,
+            "position": 1,
+            "prior_cents": 0,
+            "remaining_cents": 18000,
+            "selected_net_cents": 9000,
+            "status": "compliant"
+          },
+          {
+            "checks": {
+              "PROMO2-ITEM-LIMIT": true,
+              "PROMO2-NONNEGATIVE": true,
+              "PROMO2-PAID-LIMIT": true,
+              "PROMO2-REFUND-FORMULA": true,
+              "PROMO2-REMAINING-LIMIT": true,
+              "PROMO2-STATE-UPDATE": true
+            },
+            "expected_refund_cents": 9000,
+            "expected_total_cents": 18000,
+            "id": "B",
+            "item_id": "B",
+            "observed_refund_cents": 9000,
+            "observed_total_cents": 18000,
+            "position": 2,
+            "prior_cents": 9000,
+            "remaining_cents": 9000,
+            "selected_net_cents": 9000,
+            "status": "compliant"
+          }
+        ],
+        "status": "compliant",
+        "total_paid_cents": 18000
+      },
+      {
+        "final_expected_total_cents": 18000,
+        "first_violation": null,
+        "id": "partial_then_cap",
+        "initial_refunded_cents": 5000,
+        "operations": [
+          {
+            "checks": {
+              "PROMO2-ITEM-LIMIT": true,
+              "PROMO2-NONNEGATIVE": true,
+              "PROMO2-PAID-LIMIT": true,
+              "PROMO2-REFUND-FORMULA": true,
+              "PROMO2-REMAINING-LIMIT": true,
+              "PROMO2-STATE-UPDATE": true
+            },
+            "expected_refund_cents": 9000,
+            "expected_total_cents": 14000,
+            "id": "A",
+            "item_id": "A",
+            "observed_refund_cents": 9000,
+            "observed_total_cents": 14000,
+            "position": 1,
+            "prior_cents": 5000,
+            "remaining_cents": 13000,
+            "selected_net_cents": 9000,
+            "status": "compliant"
+          },
+          {
+            "checks": {
+              "PROMO2-ITEM-LIMIT": true,
+              "PROMO2-NONNEGATIVE": true,
+              "PROMO2-PAID-LIMIT": true,
+              "PROMO2-REFUND-FORMULA": true,
+              "PROMO2-REMAINING-LIMIT": true,
+              "PROMO2-STATE-UPDATE": true
+            },
+            "expected_refund_cents": 4000,
+            "expected_total_cents": 18000,
+            "id": "B",
+            "item_id": "B",
+            "observed_refund_cents": 4000,
+            "observed_total_cents": 18000,
+            "position": 2,
+            "prior_cents": 14000,
+            "remaining_cents": 4000,
+            "selected_net_cents": 9000,
+            "status": "compliant"
+          }
+        ],
+        "status": "compliant",
+        "total_paid_cents": 18000
+      },
+      {
+        "final_expected_total_cents": 100,
+        "first_violation": null,
+        "id": "zero_remaining",
+        "initial_refunded_cents": 100,
+        "operations": [
+          {
+            "checks": {
+              "PROMO2-ITEM-LIMIT": true,
+              "PROMO2-NONNEGATIVE": true,
+              "PROMO2-PAID-LIMIT": true,
+              "PROMO2-REFUND-FORMULA": true,
+              "PROMO2-REMAINING-LIMIT": true,
+              "PROMO2-STATE-UPDATE": true
+            },
+            "expected_refund_cents": 0,
+            "expected_total_cents": 100,
+            "id": "A",
+            "item_id": "A",
+            "observed_refund_cents": 0,
+            "observed_total_cents": 100,
+            "position": 1,
+            "prior_cents": 100,
+            "remaining_cents": 0,
+            "selected_net_cents": 100,
+            "status": "compliant"
+          }
+        ],
+        "status": "compliant",
+        "total_paid_cents": 100
+      },
+      {
+        "final_expected_total_cents": 100,
+        "first_violation": null,
+        "id": "zero_item",
+        "initial_refunded_cents": 0,
+        "operations": [
+          {
+            "checks": {
+              "PROMO2-ITEM-LIMIT": true,
+              "PROMO2-NONNEGATIVE": true,
+              "PROMO2-PAID-LIMIT": true,
+              "PROMO2-REFUND-FORMULA": true,
+              "PROMO2-REMAINING-LIMIT": true,
+              "PROMO2-STATE-UPDATE": true
+            },
+            "expected_refund_cents": 0,
+            "expected_total_cents": 0,
+            "id": "A",
+            "item_id": "A",
+            "observed_refund_cents": 0,
+            "observed_total_cents": 0,
+            "position": 1,
+            "prior_cents": 0,
+            "remaining_cents": 100,
+            "selected_net_cents": 0,
+            "status": "compliant"
+          },
+          {
+            "checks": {
+              "PROMO2-ITEM-LIMIT": true,
+              "PROMO2-NONNEGATIVE": true,
+              "PROMO2-PAID-LIMIT": true,
+              "PROMO2-REFUND-FORMULA": true,
+              "PROMO2-REMAINING-LIMIT": true,
+              "PROMO2-STATE-UPDATE": true
+            },
+            "expected_refund_cents": 100,
+            "expected_total_cents": 100,
+            "id": "B",
+            "item_id": "B",
+            "observed_refund_cents": 100,
+            "observed_total_cents": 100,
+            "position": 2,
+            "prior_cents": 0,
+            "remaining_cents": 100,
+            "selected_net_cents": 100,
+            "status": "compliant"
+          }
+        ],
+        "status": "compliant",
+        "total_paid_cents": 100
+      },
+      {
+        "final_expected_total_cents": 100,
+        "first_violation": null,
+        "id": "one_cent_cap",
+        "initial_refunded_cents": 99,
+        "operations": [
+          {
+            "checks": {
+              "PROMO2-ITEM-LIMIT": true,
+              "PROMO2-NONNEGATIVE": true,
+              "PROMO2-PAID-LIMIT": true,
+              "PROMO2-REFUND-FORMULA": true,
+              "PROMO2-REMAINING-LIMIT": true,
+              "PROMO2-STATE-UPDATE": true
+            },
+            "expected_refund_cents": 1,
+            "expected_total_cents": 100,
+            "id": "A",
+            "item_id": "A",
+            "observed_refund_cents": 1,
+            "observed_total_cents": 100,
+            "position": 1,
+            "prior_cents": 99,
+            "remaining_cents": 1,
+            "selected_net_cents": 100,
+            "status": "compliant"
+          }
+        ],
+        "status": "compliant",
+        "total_paid_cents": 100
+      },
+      {
+        "final_expected_total_cents": 100000000,
+        "first_violation": null,
+        "id": "large_exact",
+        "initial_refunded_cents": 50000000,
+        "operations": [
+          {
+            "checks": {
+              "PROMO2-ITEM-LIMIT": true,
+              "PROMO2-NONNEGATIVE": true,
+              "PROMO2-PAID-LIMIT": true,
+              "PROMO2-REFUND-FORMULA": true,
+              "PROMO2-REMAINING-LIMIT": true,
+              "PROMO2-STATE-UPDATE": true
+            },
+            "expected_refund_cents": 50000000,
+            "expected_total_cents": 100000000,
+            "id": "B",
+            "item_id": "B",
+            "observed_refund_cents": 50000000,
+            "observed_total_cents": 100000000,
+            "position": 1,
+            "prior_cents": 50000000,
+            "remaining_cents": 50000000,
+            "selected_net_cents": 50000000,
+            "status": "compliant"
+          }
+        ],
+        "status": "compliant",
+        "total_paid_cents": 100000000
+      },
+      {
+        "first_violation": null,
+        "id": "invalid_initial",
+        "initial_refunded_cents": 101,
+        "operations": [],
+        "status": "invalid_initial_state",
+        "total_paid_cents": 100
+      }
+    ],
+    "clauses": [
+      {
+        "authority": "developer_approved_interpretation",
+        "id": "PROMO2-REFUND-FORMULA",
+        "text": "Refund equals min(selected item net, max(0, total paid minus prior cumulative refunded))."
+      },
+      {
+        "authority": "developer_approved_interpretation",
+        "id": "PROMO2-NONNEGATIVE",
+        "text": "Refund is nonnegative."
+      },
+      {
+        "authority": "developer_approved_interpretation",
+        "id": "PROMO2-ITEM-LIMIT",
+        "text": "Refund does not exceed selected item net."
+      },
+      {
+        "authority": "developer_approved_interpretation",
+        "id": "PROMO2-REMAINING-LIMIT",
+        "text": "Refund does not exceed remaining refundable balance."
+      },
+      {
+        "authority": "developer_approved_interpretation",
+        "id": "PROMO2-STATE-UPDATE",
+        "text": "Updated cumulative amount equals prior cumulative amount plus current refund."
+      },
+      {
+        "authority": "developer_approved_interpretation",
+        "id": "PROMO2-PAID-LIMIT",
+        "text": "Updated cumulative amount does not exceed total paid."
+      }
+    ],
+    "contract_approval": {
+      "reviewer": "developer conditional approval 2026-12-06 with exact-cent and valid-state corrections",
+      "status": "approved",
+      "version": "promo-002-v2"
+    },
+    "contract_id": "PROMO-002-refund-sequence-state",
+    "contract_version": "promo-002-v2",
+    "counts": {
+      "compliant": 6,
+      "invalid_initial_state": 1,
+      "invalid_input": 0,
+      "unknown_result": 0,
+      "unsupported_scenario": 0,
+      "violation": 0,
+      "violation_with_unchecked_suffix": 0,
+      "violation_with_unknown_suffix": 0,
+      "violation_with_unsupported_suffix": 0
+    },
+    "coverage": {
+      "PROMO2-ITEM-LIMIT": 9,
+      "PROMO2-NONNEGATIVE": 9,
+      "PROMO2-PAID-LIMIT": 9,
+      "PROMO2-REFUND-FORMULA": 9,
+      "PROMO2-REMAINING-LIMIT": 9,
+      "PROMO2-STATE-UPDATE": 9
+    },
+    "kind": "refund_sequence_passport",
+    "limitations": [
+      "Observation producer is not authenticated by this verifier.",
+      "Distinct single-quantity sequential scope only; concurrency and persistence excluded.",
+      "Missing capped indicator at zero remaining is not a categorical verdict."
+    ],
+    "mode": "recorded_observation_verification",
+    "schema_version": 1
+  },
+  "kind": "refund_sequence_change_passport",
+  "limitations": [
+    "Producer provenance is declared by external run metadata, not authenticated by this comparison.",
+    "An invalid initial state has no compliance verdict."
+  ],
+  "mode": "recorded_three_way_comparison",
+  "observation_hashes": {
+    "baseline": "2cd6130979df5368756feece551af5d63d4f3930b7b8b9a75b9faef15cd7223b",
+    "candidate": "39676e9f11a451dcd65dcbcf7b06ba37808071eb04bd718b1221a7efe9f37fe3",
+    "fixed": "2cd6130979df5368756feece551af5d63d4f3930b7b8b9a75b9faef15cd7223b"
+  },
+  "provenance_limit": "Host commands and paths are retained in ignored local run metadata; public fields are local attestations.",
+  "replay_args": [
+    "assess-refund-sequence-fix",
+    "experiments\\real_world\\promotion_refund_sequence_contract_v2.json",
+    "dist\\real-world\\promo002-baseline-observations.json",
+    "dist\\real-world\\promo002-seeded-observations.json",
+    "dist\\real-world\\promo002-fixed-observations.json",
+    "--baseline-run",
+    "dist\\real-world\\promo002-baseline-run.json",
+    "--candidate-run",
+    "dist\\real-world\\promo002-seeded-run.json",
+    "--fixed-run",
+    "dist\\real-world\\promo002-fixed-run.json"
+  ],
+  "schema_version": 1
+}

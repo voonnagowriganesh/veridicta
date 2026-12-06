@@ -1,10 +1,19 @@
-"""Build a standalone Veridicta zipapp using the standard library."""
+"""Build a byte-reproducible standalone Veridicta zipapp."""
 
 from argparse import ArgumentParser
 from pathlib import Path
-import shutil
-from tempfile import TemporaryDirectory
-import zipapp
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+
+ROOT = Path(__file__).resolve().parents[1]
+STAMP = (1980, 1, 1, 0, 0, 0)
+
+
+def entry(archive, name, data):
+    info = ZipInfo(name, STAMP)
+    info.compress_type = ZIP_DEFLATED
+    info.external_attr = 0o100644 << 16
+    archive.writestr(info, data)
 
 
 def main():
@@ -15,20 +24,15 @@ def main():
     if output.suffix != ".pyz" or output.exists():
         parser.error("choose a new output file ending in .pyz")
 
-    package = Path(__file__).resolve().parents[1] / "veridicta"
+    package = ROOT / "veridicta"
     output.parent.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory() as temporary:
-        staging = Path(temporary)
-        shutil.copytree(package, staging / package.name,
-                        ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
-        shutil.copyfile(package.parent / "LICENSE", staging / "LICENSE")
-        shutil.copyfile(package / "__main__.py", staging / "__main__.py")
-        entry = staging / "__main__.py"
-        entry.write_text(
-            entry.read_text(encoding="utf-8").replace("from .cli", "from veridicta.cli"),
-            encoding="utf-8",
-        )
-        zipapp.create_archive(staging, output, compressed=True)
+    entrypoint = (package / "__main__.py").read_text(encoding="utf-8")
+    entrypoint = entrypoint.replace("from .cli", "from veridicta.cli")
+    with ZipFile(output, "w") as archive:
+        entry(archive, "__main__.py", entrypoint.encode("utf-8"))
+        entry(archive, "LICENSE", (ROOT / "LICENSE").read_bytes())
+        for path in sorted(package.rglob("*.py")):
+            entry(archive, path.relative_to(ROOT).as_posix(), path.read_bytes())
 
 
 if __name__ == "__main__":

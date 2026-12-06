@@ -47,3 +47,7 @@ On 2026-12-06, added [versioned external import](../../veridicta/external.py) an
 ## DEV-006 synthetic sequential trace
 
 Added a distinct [versioned trace contract and checker](../../veridicta/trace.py) plus CLI `verify-trace`. It validates the full recorded event sequence, computes the approved cumulative amount, and returns the first failing prefix with contract and trace hashes. The [example policy](../../examples/synthetic-trace-contract.json) is synthetic and has no authority over the real-world contracts. It does not execute targets or claim concurrent safety. Paired revision integration and real-policy approval remain open.
+
+## DEV-007 approved PROMO-002 integration
+
+The [approved v2 contract](../../experiments/real_world/promotion_refund_sequence_contract_v2.json) and [product verifier](../../veridicta/refund_sequence.py) add exact-cent sequential refund checks with six clause results per operation, separate invalid/unsupported/unknown states, and a three-way baseline/candidate/fix Passport through the CLI. The [execution record](../../docs/research/PROMO002_PRODUCT_VALIDATION_2026-12-06.md) links reviewed Docker runs and public-safe evidence. The original PROMO-002 draft and PROMO-001 evidence remain intact. Commit/PR: none; local changes only.

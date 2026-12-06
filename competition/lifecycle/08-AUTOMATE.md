@@ -9,3 +9,7 @@ Future entry template: task ID; objective; Codex capabilities actually used; inp
 ## RES-004 — repeatable local normalization and Passport checks
 
 The [Beancount normalizer](../../experiments/real_world/normalize_beancount.py) and [Passport builder](../../experiments/real_world/summarize_beancount.py) checked case identity, independent sums, hashes, upstream/Veridicta agreement, replay and fix results; the [promotion normalizer](../../experiments/real_world/normalize_promotion_refund.py) and [builder](../../experiments/real_world/summarize_promotion.py) checked six approved cases. Both builders ran locally and emitted [two Passports](../evidence-pack/real-world/). This is repeatable local automation, not scheduled execution or CI. Commit/PR: none; no publication approval.
+
+## DEV-007 repeatable local sequence workflow
+
+The [restricted runner](../../experiments/real_world/run_promo002.py), [normalizer](../../experiments/real_world/normalize_promo002.py), [public-safe evidence builder](../../experiments/real_world/build_promo002_evidence.py) and [replay checker](../../experiments/real_world/check_promo002_replays.py) ran locally. They pin source/fixture hashes and preserve raw runs; six targeted replays matched. This is local automation, not GitHub Actions or scheduled unattended execution. Commit/PR: none.

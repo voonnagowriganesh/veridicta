@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "PROMO-002-refund-sequence-state",
+  "version": "promo-002-draft-1",
+  "approval": {"status": "proposed", "reviewer": "pending", "version": "promo-002-draft-1"},
+  "repository": "https://github.com/faqtong39/mypromotion-engine-core",
+  "commit": "e7f3c077371a9b9ecea53ca171a607765b322215",
+  "license": "Apache-2.0",
+  "source": {
+    "documentation": "https://github.com/faqtong39/mypromotion-engine-core/blob/e7f3c077371a9b9ecea53ca171a607765b322215/README.en.md#L68-L77",
+    "implementation": "https://github.com/faqtong39/mypromotion-engine-core/blob/e7f3c077371a9b9ecea53ca171a607765b322215/promotion_engine/refund.py",
+    "test": "https://github.com/faqtong39/mypromotion-engine-core/blob/e7f3c077371a9b9ecea53ca171a607765b322215/tests/test_refund.py#L87-L107"
+  },
+  "proposed_rule": "For a nonnegative paid order and distinct single-quantity items under proportional discount allocation, each sequential refund is min(selected-item net amount, max(0, total paid minus prior refunded total)); the new cumulative refunded total equals prior total plus this refund and does not exceed total paid.",
+  "input_scope": ["One order", "Nonnegative exact-cent prices, discount, paid amount and prior refunded total", "Distinct SKU selections", "Quantity one per item", "Sequential calls with the previous returned total passed to the next call"],
+  "excluded": ["Concurrent refunds", "Duplicate refund requests", "Repeated item or quantity", "Invalid input", "Tax or fees", "External persistence", "Multiple orders", "Other allocation strategies"],
+  "open_questions": ["Does the public README independently establish every state update, or does the source docstring/test need explicit human acceptance as authority?", "Is a refund at zero remaining expected to carry an explicit cap category? Current upstream output omits it."],
+  "execution_status": "exploratory actual upstream execution; not an approved Veridicta contract",
+  "evidence": "docs/research/SEQUENTIAL_EXECUTION_2026-12-06.md"
+}

@@ -1,0 +1,25 @@
+[
+  {
+    "id": "seq_exact",
+    "order_items": [{"sku": "A", "price": "100.00", "quantity": 1}, {"sku": "B", "price": "100.00", "quantity": 1}],
+    "total_discount": "20.00", "total_paid": "180.00", "initial_refunded_total": "0.00",
+    "expected_item_net_cents": {"A": 9000, "B": 9000},
+    "operations": [{"id": "exact_A", "refund_items": [{"sku": "A", "quantity": 1}]},
+                   {"id": "exact_B", "refund_items": [{"sku": "B", "quantity": 1}]}]
+  },
+  {
+    "id": "seq_cap",
+    "order_items": [{"sku": "A", "price": "100.00", "quantity": 1}, {"sku": "B", "price": "100.00", "quantity": 1}],
+    "total_discount": "20.00", "total_paid": "180.00", "initial_refunded_total": "50.00",
+    "expected_item_net_cents": {"A": 9000, "B": 9000},
+    "operations": [{"id": "cap_A", "refund_items": [{"sku": "A", "quantity": 1}]},
+                   {"id": "cap_B", "refund_items": [{"sku": "B", "quantity": 1}]}]
+  },
+  {
+    "id": "seq_full",
+    "order_items": [{"sku": "A", "price": "100.00", "quantity": 1}, {"sku": "B", "price": "100.00", "quantity": 1}],
+    "total_discount": "20.00", "total_paid": "180.00", "initial_refunded_total": "180.00",
+    "expected_item_net_cents": {"A": 9000, "B": 9000},
+    "operations": [{"id": "full_A", "refund_items": [{"sku": "A", "quantity": 1}]}]
+  }
+]

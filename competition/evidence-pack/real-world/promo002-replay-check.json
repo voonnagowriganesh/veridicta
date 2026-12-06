@@ -1,0 +1,58 @@
+{
+  "kind": "promo002_actual_upstream_replay_check",
+  "project": "mypromotion-engine-core",
+  "upstream_commit": "e7f3c077371a9b9ecea53ca171a607765b322215",
+  "seeded_defect": "local derivative bypasses remaining-balance cap; not a historical upstream bug",
+  "results": [
+    {
+      "case_id": "partial_then_cap",
+      "run": "baseline",
+      "reproduced": true,
+      "source_sha256": "d561b2fa088b00cdce2ae78a4b1c55bb12a1f9c545655590b1e539c276a19b92",
+      "raw_sha256": "ad29ef64042a1d5f40113a2613f1b20c195743aedc9ddd0002aab7d56bf7eb03",
+      "container_wall_ms": 3277.656
+    },
+    {
+      "case_id": "partial_then_cap",
+      "run": "seeded",
+      "reproduced": true,
+      "source_sha256": "06c05083a83f39eb3597094ff9944d300be10cc763dad09c4d93030d00539b6a",
+      "raw_sha256": "fc1a47c73660fa5d30961e2525790b4f81e90172391d13eb6525286d46e319ec",
+      "container_wall_ms": 2634.351
+    },
+    {
+      "case_id": "partial_then_cap",
+      "run": "fixed",
+      "reproduced": true,
+      "source_sha256": "d561b2fa088b00cdce2ae78a4b1c55bb12a1f9c545655590b1e539c276a19b92",
+      "raw_sha256": "97a6e8370e773363b2778e5ea4a7f12b12a0d38cf760cd06d39cb63451174932",
+      "container_wall_ms": 3564.234
+    },
+    {
+      "case_id": "one_cent_cap",
+      "run": "baseline",
+      "reproduced": true,
+      "source_sha256": "d561b2fa088b00cdce2ae78a4b1c55bb12a1f9c545655590b1e539c276a19b92",
+      "raw_sha256": "efa9a717b25c4ec535c180720c1796e50f1d04f7c062ea6ae87bedd5753c6318",
+      "container_wall_ms": 2627.083
+    },
+    {
+      "case_id": "one_cent_cap",
+      "run": "seeded",
+      "reproduced": true,
+      "source_sha256": "06c05083a83f39eb3597094ff9944d300be10cc763dad09c4d93030d00539b6a",
+      "raw_sha256": "ccc0258ba6285a8b588f856cd0587553f9903bd28576c152b01231bc3059f260",
+      "container_wall_ms": 2430.766
+    },
+    {
+      "case_id": "one_cent_cap",
+      "run": "fixed",
+      "reproduced": true,
+      "source_sha256": "d561b2fa088b00cdce2ae78a4b1c55bb12a1f9c545655590b1e539c276a19b92",
+      "raw_sha256": "beabb5dd4a17dcf8eaaef4e985feebc383b2f2e220de457158e03cb2f4b9dc6b",
+      "container_wall_ms": 2316.332
+    }
+  ],
+  "matched": 6,
+  "attempted": 6
+}

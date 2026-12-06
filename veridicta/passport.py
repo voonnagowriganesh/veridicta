@@ -96,3 +96,46 @@ def render_external_html(report):
             f"<section><h2>Local artifact hashes</h2><ul>{hashes}</ul></section>"
             f"<section><h2>Limits and review</h2><p>{safe(report['provenance_status'])}; "
             f"{safe(report['review_state'])}</p><ul>{limits}</ul></section></html>")
+
+
+def render_trace_html(report):
+    """Escaped reviewer view for a Git-scoped sequential trace comparison."""
+    changes = "".join(
+        "<tr><td>{}</td><td>{}</td><td>{}</td></tr>".format(
+            safe(row["status"]), safe(row["path"]), safe(row["mapping_status"]))
+        for row in report["git"]["changes"])
+    evidence = "".join("<li>{}: <code>{}</code></li>".format(safe(label), safe(value))
+                       for label, value in (
+                           ("Contract SHA-256", report["contract_sha256"]),
+                           ("Baseline events SHA-256", report["baseline"].get("events_sha256", "unavailable")),
+                           ("Candidate events SHA-256", report["candidate"].get("events_sha256", "unavailable")),
+                           ("Base commit", report["git"]["base_commit"]),
+                           ("Candidate commit", report["git"]["candidate_commit"]),
+                           ("Baseline execution", report["baseline"].get("provenance", report["baseline"])),
+                           ("Candidate execution", report["candidate"].get("provenance", report["candidate"]))))
+    limits = "".join(f"<li>{safe(value)}</li>" for value in report["limitations"])
+    return ("<!doctype html><html lang='en'><meta charset='utf-8'>"
+            "<title>Veridicta Sequential Trace Passport</title>"
+            "<style>body{font:16px system-ui;max-width:1000px;margin:2rem auto;padding:0 1rem;color:#192d3d}"
+            "section{border:1px solid #bccbd5;border-radius:8px;padding:1rem;margin:1rem 0}"
+            "table{border-collapse:collapse;width:100%}th,td{border:1px solid #bccbd5;padding:.5rem;text-align:left}"
+            "th{background:#e8f1f7}code{overflow-wrap:anywhere}</style>"
+            f"<h1>Sequential Trace Passport</h1><p>Change: {safe(report['change_id'])} · "
+            f"Status: <strong>{safe(report['status'])}</strong> · Mode: {safe(report['mode'])} · "
+            "Human review required</p>"
+            f"<section><h2>Contract</h2><p>Source: {safe(report['source'])}</p>"
+            f"<p>Approval: {safe(report['contract_approval'])}; limit: "
+            f"{safe(report['maximum_cents'])} cents</p></section>"
+            f"<section><h2>Findings</h2><p>Baseline: {safe(report['baseline']['verdict'])}; "
+            f"candidate: {safe(report['candidate']['verdict'])}</p>"
+            f"<p>First failing prefix: <code>{safe(report['counterexample'])}</code></p>"
+            f"<p>Changed decisions: <code>{safe(report['decision_changes'])}</code></p>"
+            f"<p>Baseline events: <code>{safe(report['baseline'].get('events', 'unavailable'))}</code></p>"
+            f"<p>Candidate events: <code>{safe(report['candidate'].get('events', 'unavailable'))}</code></p>"
+            f"<p>Candidate findings: <code>{safe(report['candidate']['findings'])}</code></p>"
+            f"<p>Replay: <code>{safe(report.get('replay_args', 'see manifest and selected repository'))}</code></p>"
+            f"<p>Risk flags: {safe(report['risk_flags'])}</p></section>"
+            "<section><h2>Changed paths</h2><table><tr><th>Status</th><th>Path</th><th>Mapping</th>"
+            f"</tr>{changes}</table></section>"
+            f"<section><h2>Evidence identity</h2><ul>{evidence}</ul></section>"
+            f"<section><h2>Limits</h2><ul>{limits}</ul></section></html>")

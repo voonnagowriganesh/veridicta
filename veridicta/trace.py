@@ -51,7 +51,8 @@ def verify_trace(contract, events):
             findings.append({"position": position, "event_id": case_id,
                              "total_before_cents": before, "total_after_cents": total,
                              "maximum_cents": contract["maximum_cents"],
-                             "minimal_prefix": events[:position]})
+                             "first_failing_prefix": events[:position],
+                             "violation_cents": total - contract["maximum_cents"]})
     return {"contract_id": contract["id"], "contract_version": contract["version"],
             "source": contract["source"], "mode": "recorded_sequential_trace",
             "event_count": len(events), "checked_prefix_count": len(events) if not findings else findings[0]["position"],

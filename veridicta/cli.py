@@ -11,6 +11,7 @@ from .contracts import validate_contract
 from .scenarios import generate
 from .trusted import collect
 from .verification import verify
+from . import __version__
 
 
 def unique_object(pairs):
@@ -42,6 +43,7 @@ def main(argv=None):
         description="Verify recorded local data or explicitly trusted Python code.",
         epilog="Approval is a local reviewer attestation. Reports include input and source text.",
     )
+    parser.add_argument("--version", action="version", version=f"veridicta {__version__}")
     commands = parser.add_subparsers(dest="command", required=True)
     validate = commands.add_parser("validate", help="check a versioned contract and its attestation")
     validate.add_argument("contract", type=Path)
@@ -82,8 +84,124 @@ def main(argv=None):
     trace = commands.add_parser("verify-trace", help="check an approved sequential sum cap on recorded events")
     trace.add_argument("contract", type=Path)
     trace.add_argument("events", type=Path)
+    trace_change = commands.add_parser("assess-trace", help="compare Git-scoped recorded sequential traces")
+    trace_change.add_argument("manifest", type=Path)
+    trace_change.add_argument("--repo", type=Path, required=True)
+    trace_change.add_argument("--html", type=Path)
+    trace_fix = commands.add_parser("assess-trace-fix", help="retest a sequential trace regression at a distinct commit")
+    trace_fix.add_argument("original_manifest", type=Path)
+    trace_fix.add_argument("fixed_manifest", type=Path)
+    trace_fix.add_argument("--repo", type=Path, required=True)
+    trace_live = commands.add_parser("assess-trace-live", help="execute explicitly trusted pinned trace targets")
+    trace_live.add_argument("manifest", type=Path)
+    trace_live.add_argument("--repo", type=Path, required=True)
+    trace_live.add_argument("--trust-local-code", action="store_true", required=True)
+    trace_live.add_argument("--html", type=Path)
+    trace_live.add_argument("--json", type=Path, help="write the full local Passport")
+    trace_live.add_argument("--through", type=int, help="replay only the first N input operations")
+    trace_live_fix = commands.add_parser("assess-trace-live-fix", help="retest a trusted pinned trace fix")
+    trace_live_fix.add_argument("original_manifest", type=Path)
+    trace_live_fix.add_argument("fixed_manifest", type=Path)
+    trace_live_fix.add_argument("--repo", type=Path, required=True)
+    trace_live_fix.add_argument("--trust-local-code", action="store_true", required=True)
+    trace_live_fix.add_argument("--json", type=Path, help="write the full local fix check")
+    refund_seq = commands.add_parser("verify-refund-sequence", help="verify approved sequential refund observations")
+    refund_seq.add_argument("contract", type=Path)
+    refund_seq.add_argument("observations", type=Path)
+    refund_seq.add_argument("--case", help="select one sequence for replay")
+    refund_seq.add_argument("--json", type=Path, help="write the Software Change Passport")
+    refund_fix = commands.add_parser("assess-refund-sequence-fix", help="compare three recorded executions against PROMO-002")
+    refund_fix.add_argument("contract", type=Path)
+    refund_fix.add_argument("baseline", type=Path)
+    refund_fix.add_argument("candidate", type=Path)
+    refund_fix.add_argument("fixed", type=Path)
+    refund_fix.add_argument("--baseline-run", type=Path, help="local upstream run metadata")
+    refund_fix.add_argument("--candidate-run", type=Path, help="local seeded run metadata")
+    refund_fix.add_argument("--fixed-run", type=Path, help="local corrected run metadata")
+    refund_fix.add_argument("--json", type=Path)
     args = parser.parse_args(argv)
     try:
+        if args.command == "assess-refund-sequence-fix":
+            from .refund_sequence import assess_refund_fix
+            contract, contract_hash = read_json(args.contract)
+            files = [read_json(path) for path in (args.baseline, args.candidate, args.fixed)]
+            report = assess_refund_fix(contract, *[rows for rows, _ in files])
+            report["contract_sha256"] = contract_hash
+            report["observation_hashes"] = {name: digest for name, (_, digest) in
+                                            zip(("baseline", "candidate", "fixed"), files)}
+            run_paths = (args.baseline_run, args.candidate_run, args.fixed_run)
+            if any(run_paths):
+                if not all(run_paths):
+                    raise ValueError("all three run metadata paths are required")
+                run_meta = [read_json(path)[0] for path in run_paths]
+                if [meta.get("label") for meta in run_meta] != ["baseline", "seeded", "fixed"] or \
+                        len({meta.get("cases_sha256") for meta in run_meta}) != 1 or \
+                        len({meta.get("image") for meta in run_meta}) != 1 or \
+                        run_meta[0].get("source_sha256") != run_meta[2].get("source_sha256") or \
+                        run_meta[0].get("source_sha256") == run_meta[1].get("source_sha256"):
+                    raise ValueError("execution provenance identities do not form a baseline/seed/fix comparison")
+                report["execution_provenance"] = {name: meta for name, meta in
+                                                  zip(("baseline", "candidate", "fixed"), run_meta)}
+                report["provenance_limit"] = "Run metadata and hashes are local attestations, not cryptographic producer authentication."
+            report["replay_args"] = ["assess-refund-sequence-fix", str(args.contract),
+                                     str(args.baseline), str(args.candidate), str(args.fixed)]
+            if any(run_paths):
+                report["replay_args"].extend(["--baseline-run", str(args.baseline_run),
+                                               "--candidate-run", str(args.candidate_run),
+                                               "--fixed-run", str(args.fixed_run)])
+            if args.json:
+                args.json.write_text(json.dumps(report, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+            print(json.dumps(report, sort_keys=True))
+            return int(report["fix_check"] != "passed_recorded_controls")
+        if args.command == "verify-refund-sequence":
+            from .refund_sequence import verify_refund_sequence
+            contract, contract_hash = read_json(args.contract)
+            observations, observations_hash = read_json(args.observations)
+            if args.case:
+                observations = [row for row in observations if row.get("id") == args.case]
+                if not observations:
+                    raise ValueError(f"unknown sequence {args.case!r}")
+            report = verify_refund_sequence(contract, observations)
+            report["contract_sha256"] = contract_hash
+            report["observations_sha256"] = observations_hash
+            report["replay_args"] = ["verify-refund-sequence", str(args.contract),
+                                     str(args.observations)]
+            if args.case:
+                report["replay_args"].extend(["--case", args.case])
+            if args.json:
+                args.json.write_text(json.dumps(report, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+            print(json.dumps(report, sort_keys=True))
+            return int(any(row["status"] != "compliant" for row in report["cases"]))
+        if args.command == "assess-trace-live":
+            from .trace_live import assess_trace_live
+            report = assess_trace_live(args.manifest, args.repo, args.through)
+            if args.html:
+                from .passport import render_trace_html
+                args.html.write_text(render_trace_html(report), encoding="utf-8")
+            if args.json:
+                args.json.write_text(json.dumps(report, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+            print(json.dumps(report, sort_keys=True))
+            return int(bool(report["risk_flags"]))
+        if args.command == "assess-trace-live-fix":
+            from .trace_live import assess_trace_live_fix
+            report = assess_trace_live_fix(args.original_manifest, args.fixed_manifest, args.repo)
+            if args.json:
+                args.json.write_text(json.dumps(report, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+            print(json.dumps(report, sort_keys=True))
+            return int(report["fix_check"] != "passed_executed_controls")
+        if args.command == "assess-trace":
+            from .trace_change import assess_trace
+            report = assess_trace(args.manifest, args.repo)
+            if args.html:
+                from .passport import render_trace_html
+                args.html.write_text(render_trace_html(report), encoding="utf-8")
+            print(json.dumps(report, sort_keys=True))
+            return int(bool(report["risk_flags"]))
+        if args.command == "assess-trace-fix":
+            from .trace_change import assess_trace_fix
+            report = assess_trace_fix(args.original_manifest, args.fixed_manifest, args.repo)
+            print(json.dumps(report, sort_keys=True))
+            return int(report["fix_check"] != "passed_recorded_controls")
         if args.command == "verify-trace":
             from .trace import verify_trace
             contract, contract_hash = read_json(args.contract)

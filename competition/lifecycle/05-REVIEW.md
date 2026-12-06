@@ -41,3 +41,7 @@ The developer conditionally approved BC-001 after its date, tolerance, account/c
 ## 2026-12-06 specialist audit and disposition
 
 Three Codex review tasks independently examined product provenance, validation controls, and evidence accuracy. They identified the lack of a first-class external import, stale active `NOT_RUN` wording, and a seeded-metric formula that depended on the expected Boolean rather than an independent behavior-change label. The [importer](../../veridicta/external.py) and [product Passports](../evidence-pack/real-world/) now cover the first gap; the active wording and metric formula were corrected. The audit also confirmed PROMO-001's Veridicta verdict checks the cap category, while six exact refund amounts are a separate experiment check. These were agent reviews, not independent human signoff or authenticated upstream provenance. Commit/PR: none.
+
+## DEV-007 contract and result review
+
+The developer approved PROMO-002 with explicit valid-state and exact-cent corrections. The [v2 contract](../../experiments/real_world/promotion_refund_sequence_contract_v2.json) retains the original draft and distinguishes README context, source docstrings, upstream tests and developer interpretation. [Actual-run review](../../docs/research/PROMO002_PRODUCT_VALIDATION_2026-12-06.md) classified the invalid initial case separately, labeled the local cap bypass as seeded, and kept historical upstream detection unavailable. A reviewer-facing integrated walkthrough and publication review remain open.
