@@ -25,3 +25,5 @@ The source and evidence checkpoint was pushed as `1d01650` to `docs/project-foun
 ## 2026-12-06 PROMO-002 local release candidate
 
 Two ignored `0.1.0rc1` zipapp builds matched SHA-256 `55cdbf4cf81a287b5ff35c7be521302269404e283b87ded3363c1e4a8932f006`; the approved PROMO-002 three-way comparison ran from a clean directory. This verifies a local candidate only. A versioned public release, final setup review and publication approval remain; no commit or push was made for this continuation.
+
+The developer later authorized source/evidence publication. Commit `69e1035` was pushed to `origin/docs/project-foundation` and refs matched. The zipapp remains an ignored local candidate; a versioned public runnable release and fresh-download setup check are still open under `CMP-014–015`.
