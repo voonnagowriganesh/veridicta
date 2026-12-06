@@ -4,6 +4,8 @@ Status: `COMPLETED` for Phase 1 discovery and bounded scope selection on 2026-12
 
 Phase 2 now includes a separate [real-world project comparison and policy map](REAL_WORLD_VALIDATION_2026-12-05.md) and [actual two-domain execution record](REAL_WORLD_EXECUTION_2026-12-05.md). Synthetic controls, externally executed public software and historical issue research are labeled separately.
 
+The [December 6 sequential execution record](SEQUENTIAL_EXECUTION_2026-12-06.md) corrects the manually recorded synthetic trace with actual pinned-source execution and adds upstream refund sequences. The [approved PROMO-002 product validation](PROMO002_PRODUCT_VALIDATION_2026-12-06.md) records the v2 contract authority, restricted upstream baseline/seed/fix runs, per-operation product verdicts, six targeted Docker replays, Option B feature status and the release critical path. The [competition requirements audit](../../competition/REQUIREMENTS_AUDIT_2026-12-06.md) tracks separate organizer obligations.
+
 ## Workstreams
 
 | Workstream | Questions to resolve |

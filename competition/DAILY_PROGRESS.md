@@ -1,5 +1,11 @@
 # Daily progress
 
+## 2026-12-06 — approved sequential validation and competition checkpoint
+
+- Integrated developer-approved PROMO-002 v2 into the product CLI with per-operation exact-cent formula and six invariant checks. Three restricted Docker runs against pinned public upstream source, a labeled local seed and pristine correction covered seven cases/ten calls each; two seeded regressions were detected and six targeted Docker replays matched. The [full report](../docs/research/PROMO002_PRODUCT_VALIDATION_2026-12-06.md) keeps the invalid initial case and historical-defect limit explicit.
+- Reviewed the developer-supplied form across [18 mandatory and four encouraged criteria](REQUIREMENTS_AUDIT_2026-12-06.md). The form remained inaccessible through the web tool, so cutoff and judging weights stay unknown. A particular Codex model or reasoning effort is not required by the supplied text; actual capability/model records remain in the [usage](CODEX_USAGE_LOG.md) and [model](MODEL_REASONING_LOG.md) logs.
+- Final checks before source publication: 42 product tests and nine research tests passed, 53 Markdown files had zero missing local links, staged whitespace and targeted public-safety scans passed. Commits `69e1035` and `1eb6b48` were pushed to `origin/docs/project-foundation`; local and remote-tracking refs matched with a clean worktree. A local reproducible zipapp candidate passed the PROMO-002 smoke, but the mandatory public runnable release and fresh-download setup remain open.
+
 Use dated entries with task IDs, actual work, validation, blockers, next step, and sanitized evidence links. Do not backfill invented hours or results.
 
 ## 2026-12-06 (Asia/Calcutta)
