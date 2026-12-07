@@ -8,6 +8,8 @@ After the dashboard addition, two final local bundle builds matched SHA-256 `622
 
 After the final generic source-link integration, the current local candidate is `dist/release-candidate/integrated-c-a/veridicta-0.1.0rc1-windows.zip`, SHA-256 `7357234466c282729720f118491e11371bdc5854a3a07aa752d680b76214c48b`; a second build matched. The archive and extracted HTML passed targeted integrity/privacy checks. Public publication and fresh-download testing are still pending approval.
 
+Developer-approved commit `fff7b13` was pushed to `origin/docs/project-foundation`; the branch and remote-tracking ref matched afterward. A hosted Windows workflow passed. The ignored ZIP was not uploaded as a release asset and `CMP-014`/`CMP-015` remain open.
+
 The Phase 0 governance commit `07b46d3` was pushed to a documentation branch. That publication does not satisfy the product Ship stage or `CMP-014`.
 
 Organizer mapping: `CMP-004`, `CMP-005`, `CMP-010`, `CMP-014`, `CMP-015`. The form accepts a live URL **or** runnable release; prioritize a reproducible runnable release. The hard internal submission date is 2026-12-27; official cutoff time/zone remain unknown.

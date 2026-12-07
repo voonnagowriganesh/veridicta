@@ -44,4 +44,6 @@ Record only capabilities actually exercised. Link output and observable validati
 
 2026-12-07 `DEV-003/DEV-008/TST-001`: Joined an exact source-link report to the generic Git-scoped recorded Passport and tested a synthetic leave-policy path. It preserved existing verdict counts and rejected altered contract identity. Latest full suite: 58/58 product and 9/9 research; latest two bundles matched. [Evidence](../docs/research/SOURCE_LINK_INTEGRATION_2026-12-07.md). No genuine source mapping approval or new upstream run; commit/PR none.
 
+2026-12-07 `AUT-001/OPS-001`: Used Git staging, diff/privacy review, commit/push and read-only GitHub Actions API inspection after developer approval. Commit `fff7b13` pushed with refs 0/0; [hosted run 47747429146](https://github.com/voonnagowriganesh/veridicta/actions/runs/47747429146) completed successfully with all intended steps. This is hosted CI evidence, not a public release or fresh-download check. [Record](../docs/research/WINDOWS_CI_2026-12-07.md). PR none.
+
 No capability is claimed unavailable without an actual attempt or tool inventory. All candidate capabilities above other than those logged remain unexercised; assess only when relevant to a task.

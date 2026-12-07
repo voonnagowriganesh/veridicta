@@ -14,4 +14,4 @@ Example from the repository root:
 python -B -m veridicta dashboard competition/evidence-pack/real-world/promo002-change-passport.json dist/validation-change-demo-20261205-b/data/passport.json --html dist/release-candidate/two-domain-dashboard.html
 ```
 
-The second path in this example is an ignored local synthetic demo and is not available in a fresh clone. Generate a new synthetic paired Passport with `examples.change_assessment_demo` or supply another product Passport to reproduce a two-report view. The dashboard is local and uncommitted; cross-report reviewer acceptance and a hosted release run remain open.
+The second path in this example is an ignored local synthetic demo and is not available in a fresh clone. Generate a new synthetic paired Passport with `examples.change_assessment_demo` or supply another product Passport to reproduce a two-report view. The dashboard source was published in `fff7b13`; cross-report reviewer acceptance and a public runnable release remain open.
