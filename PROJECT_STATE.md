@@ -1,12 +1,16 @@
 # Project state
 
-Updated: 2026-12-06 (Asia/Calcutta). Source of truth for resuming after a context reset.
+Updated: 2026-12-07 (Asia/Calcutta). Source of truth for resuming after a context reset.
 
 ## Identity and constraints
 
 Veridicta aims to provide local-first, evidence-driven business intent assurance and adversarial software verification. The target is a practical 28-day solo-developer, free and open-source MVP that can run on ordinary hardware, starting with the available Windows laptop. Avoid mandatory paid inference, proprietary inputs, exposed secrets, and unsupported claims. The existing license is Apache 2.0.
 
 ## Current status
+
+- **2026-12-07 continuation:** The source/evidence checkpoint `a8cef7c` is on `origin/docs/project-foundation`; a documentation-only publication addendum is being synchronized. After today, 17 calendar days remain to the December 24 product target and 20 to the December 27 hard internal submission deadline. The official cutoff time/zone remain `UNKNOWN`. The project `.venv` ran 13 targeted intake/refund tests successfully; this does not replace the prior 50-product/9-research full-suite result. Public runnable release and fresh-download validation remain open.
+
+- **2026-12-06 verified publication:** Developer-authorized source, tests, reviewer evidence, lifecycle documentation and bounded intake were committed as `a8cef7cb0b203ea919160058fc59fbe9ed19d17a` and pushed to `origin/docs/project-foundation`. Push returned success; local HEAD and remote-tracking ref matched with `HEAD...origin/docs/project-foundation = 0/0`, and the worktree was clean. The ignored ZIP is still a local candidate; no versioned public runnable release, fresh-download check or challenge submission is claimed. The publication-record addendum may create a subsequent documentation-only commit; inspect Git for the latest ref.
 
 - **2026-12-06 Git publication authorization:** The developer explicitly requested updating all documentation and pushing this reviewed local continuation to Git. The remote branch was fetched; before commit, `HEAD...origin/docs/project-foundation` was `0/0`. The current release ZIP remains an ignored **local candidate** and is not a public GitHub release or challenge submission. Inspect Git and the latest publication addendum for the commit/push result.
 

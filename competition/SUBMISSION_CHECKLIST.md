@@ -8,7 +8,7 @@ Submission form: [Build with Codex Challenge – Project Submission](https://doc
 | --- | --- | --- | --- |
 | Confirm workshop attendance date and one-month deadline | OFF-FORM / mandatory | IN_PROGRESS | Developer confirmed 2026-11-28; estimated date 2026-12-28; cutoff time and zone unresolved |
 | Confirm solo and new-project provenance | OFF-FORM / mandatory | IN_PROGRESS | [compliance](COMPLIANCE_MATRIX.md) CMP-001–003 |
-| Publish public GitHub repository with source, meaningful history, AGENTS.md, tests | OFF-FORM / mandatory | IN_PROGRESS | CMP-005–009; source, AGENTS.md and 50 product/9 research tests exist; prior checkpoint `db5341e` pushed; verify the new publication and final public links |
+| Publish public GitHub repository with source, meaningful history, AGENTS.md, tests | OFF-FORM / mandatory | IN_PROGRESS | CMP-005–009; source, AGENTS.md and 50 product/9 research tests exist; `a8cef7c` pushed to `origin/docs/project-foundation`; verify final public links and submission branch |
 | Make all eight lifecycle stages evidential | OFF-FORM / mandatory | IN_PROGRESS | [stage index](EVIDENCE_INDEX.md); all eight have actual evidence; finish Ship with a published release and strengthen the reviewer walkthrough |
 | Publish Codex evidence pack covering stages, capabilities, models | OFF-FORM / mandatory | IN_PROGRESS | [judge entry](evidence-pack/README.md); review completeness and public access |
 | Provide live URL or runnable release with clear setup | OFF-FORM / mandatory | IN_PROGRESS | [Local Windows candidate](../docs/research/RELEASE_READINESS_2026-12-06.md) passed no-pip clean extraction; publish a versioned artifact and verify fresh-download setup; CMP-014–015 |

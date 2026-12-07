@@ -1,7 +1,12 @@
 # Daily progress
 
+## 2026-12-07 — publication handoff
+
+- Resumed on the same Windows laptop after the developer supplied the project `.venv` activation command. Used `.venv/Scripts/python.exe` directly; 13 targeted intake/refund tests passed. The prior `a8cef7c` source/evidence push was verified against `origin/docs/project-foundation`; the publication record is being committed separately. As of today, 17 days remain after today to the December 24 product target and 20 to the December 27 hard internal submission deadline. The ignored Windows ZIP remains unpublished; no fresh-download test or challenge submission is claimed.
+
 ## 2026-12-06 — reviewer-approved continuation and bounded intake
 
+- Developer-authorized Git publication: commit `a8cef7c` pushed the reviewed 40-file source/evidence checkpoint to `origin/docs/project-foundation`. The push succeeded, local HEAD matched its remote-tracking ref (`0/0` divergence), and the worktree was clean immediately afterward. This publishes repository material only; the local Windows ZIP was not uploaded as a GitHub release.
 - `DEV-007 / RES-004`: developer approved the controlled PROMO-002 report for its narrow scope with seven corrections. The [response record](../docs/research/PROMO002_REVIEWER_APPROVAL_2026-12-06.md) distinguishes recorded replay from actual Docker re-execution, identifies one seeded defect across two scenarios, and records restoration of original upstream source. Three fresh full Docker runs and six targeted re-executions succeeded; 6/6 replay decisions matched. Producer metadata remains locally attested.
 - `DEV-008`: added [offline source intake](../veridicta/intake.py) as an unapproved, nonexecutable draft path. The pinned public promotion README produced 51 text blocks with one heuristic ambiguity flag; no semantic clause extraction or AI model run was claimed. [Option B status](../docs/research/OPTION_B_STATUS_2026-12-06.md) maps remaining dependencies and acceptance.
 - `OPS-001 / TST-001`: 50 product and nine research tests passed; two current Windows bundles matched SHA-256 `30a54df939dfce9eb5ff379c59628dcb0b74187c5752b2a36ddbbccbde76463b`. A clean no-pip environment ran the extracted `.pyz` review, seeded replay and intake. Fifty-seven Markdown files had zero missing local links; diff and targeted privacy scans passed. The developer has now authorized a source/evidence Git push. Public runnable release and fresh-download check remain separate open gates.
