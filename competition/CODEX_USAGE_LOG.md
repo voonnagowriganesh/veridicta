@@ -36,4 +36,12 @@ Record only capabilities actually exercised. Link output and observable validati
 
 ## Unavailable or unexercised capabilities
 
+2026-12-07 `DEV-008/TST-001/OPS-001`: Used repository inspection, code editing, terminal execution, automated tests, packaging and documentation to add source-to-contract links with explicit local attestation. The product suite passed 54/54 and research suite 9/9; a fresh no-pip Windows bundle passed recorded review and expected failing replay. No model inference, hosted CI, public release or new human contract approval was used. [Evidence](../docs/research/SOURCE_LINK_INTEGRATION_2026-12-07.md). Commit/PR: none for this local continuation.
+
+2026-12-07 `AUT-001`: Used targeted official GitHub action release research, code editing and local validation to prepare [Windows CI](../.github/workflows/windows-checks.yml). Product/research/link/build/standalone checks passed locally; no hosted workflow run is claimed. [Preparation record](../docs/research/WINDOWS_CI_2026-12-07.md). Model identifier and effective effort are unavailable; commit/PR none.
+
+2026-12-07 `DEV-009/TST-001/OPS-001`: Used code editing, local CLI execution, automated tests, HTML parsing and deterministic packaging to add the offline multi-Passport dashboard. The final product suite passed 57/57, research suite 9/9; two bundles matched and the extracted dashboard exited 0. [Dashboard evidence](../docs/research/OFFLINE_DASHBOARD_2026-12-07.md). No model inference, hosted CI, public release or new contract approval was used. Commit/PR none.
+
+2026-12-07 `DEV-003/DEV-008/TST-001`: Joined an exact source-link report to the generic Git-scoped recorded Passport and tested a synthetic leave-policy path. It preserved existing verdict counts and rejected altered contract identity. Latest full suite: 58/58 product and 9/9 research; latest two bundles matched. [Evidence](../docs/research/SOURCE_LINK_INTEGRATION_2026-12-07.md). No genuine source mapping approval or new upstream run; commit/PR none.
+
 No capability is claimed unavailable without an actual attempt or tool inventory. All candidate capabilities above other than those logged remain unexercised; assess only when relevant to a task.

@@ -124,6 +124,7 @@ def assess(manifest_path, repo_root):
         if not isinstance(observations, list):
             raise ValueError("observations must be a list")
         loaded[side] = {"contract": contract, "contract_sha256": contract_hash,
+                        "contract_id": contract["id"], "contract_version": contract["version"],
                         "observations_sha256": observations_hash,
                         "provenance": manifest[side]["provenance"],
                         "results": {row["id"]: row for row in verify(contract, observations)}
@@ -184,8 +185,8 @@ def assess(manifest_path, repo_root):
     return {"schema_version": 1, "kind": "software_change_passport",
             "change_id": manifest["id"], "manifest_sha256": manifest_hash,
             "mode": "paired_recorded_observations", "git": git,
-            "baseline": {key: loaded["baseline"][key] for key in ("contract_sha256", "observations_sha256", "provenance")},
-            "candidate": {key: loaded["candidate"][key] for key in ("contract_sha256", "observations_sha256", "provenance")},
+            "baseline": {key: loaded["baseline"][key] for key in ("contract_id", "contract_version", "contract_sha256", "observations_sha256", "provenance")},
+            "candidate": {key: loaded["candidate"][key] for key in ("contract_id", "contract_version", "contract_sha256", "observations_sha256", "provenance")},
             "cases": cases, "counts": counts, "unused_change_approvals": unused,
             "coverage": {"recorded_case_count": len(cases),
                          "untested_changed_requirements": "UNKNOWN"},

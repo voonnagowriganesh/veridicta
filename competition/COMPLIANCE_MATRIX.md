@@ -25,7 +25,7 @@ Status: `IN_PROGRESS`. Source `OFF-FORM` is the original submission-form text su
 | CMP-019 | PRs with @codex review | OFF-FORM: “welcome additions” | Encouraged | SOURCE_MATCHED; web NOT_CHECKED | Review | PR review record if used | — | DEFERRED | Evaluate availability and value when code exists |
 | CMP-020 | Scheduled tasks | OFF-FORM: “welcome additions” | Encouraged | SOURCE_MATCHED; web NOT_CHECKED | Automate | Useful scheduled workflow if used | — | DEFERRED | Evaluate only for recurring need |
 | CMP-021 | Skills | OFF-FORM: “welcome additions” | Encouraged | SOURCE_MATCHED; web NOT_CHECKED | Automate | Relevant custom skill and use evidence if adopted | — | DEFERRED | Evaluate after MVP workflow stabilizes |
-| CMP-022 | GitHub Actions | OFF-FORM: “welcome additions” | Encouraged | SOURCE_MATCHED; web NOT_CHECKED | Automate | Workflow and actual runs if adopted | — | DEFERRED | Add focused CI when product tests exist |
+| CMP-022 | GitHub Actions | OFF-FORM: “welcome additions” | Encouraged | SOURCE_MATCHED; web NOT_CHECKED | Automate | Workflow and actual runs if adopted | [Windows workflow](../.github/workflows/windows-checks.yml), [local gate record](../docs/research/WINDOWS_CI_2026-12-07.md) | IN_PROGRESS | Publish after approval, observe a hosted run, record URL and result |
 
 Use the shared status vocabulary for completion. A linked draft, template, or policy is partial evidence, never proof of satisfaction. Confirm public accessibility and actual runs before final completion. The eight [lifecycle records](EVIDENCE_INDEX.md) track work; no stage is completed by a template alone. Internal Veridicta goals remain outside this organizer matrix.
 

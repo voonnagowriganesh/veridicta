@@ -49,6 +49,15 @@ def main(argv=None):
     intake.add_argument("source", type=Path, help="UTF-8 text or Markdown source")
     intake.add_argument("--locator", required=True, help="human-readable source reference")
     intake.add_argument("--json", type=Path, help="write the unapproved draft JSON")
+    linked = commands.add_parser("link-requirements", help="attest exact source spans to approved contract clauses")
+    linked.add_argument("source", type=Path)
+    linked.add_argument("draft", type=Path)
+    linked.add_argument("contract", type=Path)
+    linked.add_argument("mappings", type=Path, help="reviewer-authored clause/span mapping JSON")
+    linked.add_argument("--json", type=Path, help="write a new link report")
+    dashboard = commands.add_parser("dashboard", help="index existing Passports in an offline HTML view")
+    dashboard.add_argument("reports", type=Path, nargs="+", help="local Passport JSON files")
+    dashboard.add_argument("--html", type=Path, required=True, help="new self-contained HTML output")
     validate = commands.add_parser("validate", help="check a versioned contract and its attestation")
     validate.add_argument("contract", type=Path)
     recorded = commands.add_parser("verify", help="compare recorded JSON observations locally")
@@ -67,6 +76,7 @@ def main(argv=None):
     change.add_argument("manifest", type=Path)
     change.add_argument("--repo", type=Path, required=True, help="explicitly selected Git repository root")
     change.add_argument("--html", type=Path, help="write a local, escaped reviewer report")
+    change.add_argument("--source-link", type=Path, help="candidate contract source-link report")
     fixed = commands.add_parser("assess-fix", help="reassess an original finding at a distinct fix revision")
     fixed.add_argument("original_manifest", type=Path)
     fixed.add_argument("fixed_manifest", type=Path)
@@ -115,6 +125,7 @@ def main(argv=None):
     refund_seq.add_argument("--case", help="select one sequence for replay")
     refund_seq.add_argument("--json", type=Path, help="write the Software Change Passport")
     refund_seq.add_argument("--html", type=Path, help="write an escaped offline reviewer view")
+    refund_seq.add_argument("--source-link", type=Path, help="optional locally attested requirement link report")
     refund_fix = commands.add_parser("assess-refund-sequence-fix", help="compare three recorded executions against PROMO-002")
     refund_fix.add_argument("contract", type=Path)
     refund_fix.add_argument("baseline", type=Path)
@@ -129,8 +140,39 @@ def main(argv=None):
     refund_fix.add_argument("--input-fixtures", type=Path, help="shared executed case fixture")
     refund_fix.add_argument("--json", type=Path)
     refund_fix.add_argument("--html", type=Path, help="write an escaped offline reviewer view")
+    refund_fix.add_argument("--source-link", type=Path, help="optional locally attested requirement link report")
     args = parser.parse_args(argv)
     try:
+        if args.command == "dashboard":
+            from .dashboard import MAX_REPORT_BYTES, MAX_REPORTS, render_dashboard, summarize
+            if len(args.reports) > MAX_REPORTS or args.html.exists() or \
+                    args.html.resolve() in {path.resolve() for path in args.reports}:
+                raise ValueError("choose 1–24 reports and a new HTML output path")
+            summaries = []
+            for path in args.reports:
+                if path.stat().st_size > MAX_REPORT_BYTES:
+                    raise ValueError("Passport exceeds the 1 MB dashboard limit")
+                report, _ = read_json(path)
+                summaries.append(summarize(path.name, report))
+            args.html.write_text(render_dashboard(summaries), encoding="utf-8")
+            print(json.dumps({"passports": len(summaries), "cases": sum(len(x["cases"]) for x in summaries),
+                              "finding_or_review_cases": sum(x["findings"] for x in summaries)}, sort_keys=True))
+            return 0
+        if args.command == "link-requirements":
+            from .source_link import link_requirements
+            draft, _ = read_json(args.draft)
+            contract, contract_hash = read_json(args.contract)
+            mappings, mappings_hash = read_json(args.mappings)
+            report = link_requirements(args.source.read_bytes(), draft, contract, mappings)
+            report["contract_sha256"] = contract_hash
+            report["mappings_sha256"] = mappings_hash
+            if args.json:
+                if args.json.exists() or args.json.resolve() in {path.resolve() for path in
+                        (args.source, args.draft, args.contract, args.mappings)}:
+                    raise ValueError("link output must be a new file distinct from inputs")
+                args.json.write_text(json.dumps(report, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+            print(json.dumps(report, sort_keys=True))
+            return 0
         if args.command == "intake-requirements":
             from .intake import intake_requirements
             report = intake_requirements(args.source.read_bytes(), args.locator)
@@ -146,6 +188,9 @@ def main(argv=None):
             files = [read_json(path) for path in (args.baseline, args.candidate, args.fixed)]
             report = assess_refund_fix(contract, *[rows for rows, _ in files])
             report["contract_sha256"] = contract_hash
+            if args.source_link:
+                source_link, source_link_hash = read_json(args.source_link)
+                attach_source_link(report, source_link, source_link_hash, contract_hash)
             report["observation_hashes"] = {name: digest for name, (_, digest) in
                                             zip(("baseline", "candidate", "fixed"), files)}
             run_paths = (args.baseline_run, args.candidate_run, args.fixed_run)
@@ -189,6 +234,8 @@ def main(argv=None):
                                                "--candidate-raw", str(args.candidate_raw),
                                                "--fixed-raw", str(args.fixed_raw),
                                                "--input-fixtures", str(args.input_fixtures)])
+            if args.source_link:
+                report["replay_args"].extend(["--source-link", str(args.source_link)])
             if args.json:
                 args.json.write_text(json.dumps(report, sort_keys=True, indent=2) + "\n", encoding="utf-8")
             if args.html:
@@ -206,11 +253,16 @@ def main(argv=None):
                     raise ValueError(f"unknown sequence {args.case!r}")
             report = verify_refund_sequence(contract, observations)
             report["contract_sha256"] = contract_hash
+            if args.source_link:
+                source_link, source_link_hash = read_json(args.source_link)
+                attach_source_link(report, source_link, source_link_hash, contract_hash)
             report["observations_sha256"] = observations_hash
             report["replay_args"] = ["verify-refund-sequence", str(args.contract),
                                      str(args.observations)]
             if args.case:
                 report["replay_args"].extend(["--case", args.case])
+            if args.source_link:
+                report["replay_args"].extend(["--source-link", str(args.source_link)])
             if args.json:
                 args.json.write_text(json.dumps(report, sort_keys=True, indent=2) + "\n", encoding="utf-8")
             if args.html:
@@ -271,6 +323,12 @@ def main(argv=None):
         if args.command == "assess":
             from .change import assess
             report = assess(args.manifest, args.repo)
+            if args.source_link:
+                source_link, source_link_hash = read_json(args.source_link)
+                candidate = report["candidate"]
+                attach_source_link(report, source_link, source_link_hash,
+                                   candidate["contract_sha256"],
+                                   candidate["contract_id"], candidate["contract_version"])
             if args.html:
                 from .passport import render_html
                 args.html.write_text(render_html(report), encoding="utf-8")
@@ -326,6 +384,27 @@ def main(argv=None):
     except (OSError, ValueError) as exc:
         print(f"veridicta: {exc}", file=sys.stderr)
         return 2
+
+
+def attach_source_link(report, link, link_hash, contract_hash, contract_id=None, contract_version=None):
+    contract_id = report.get("contract_id") if contract_id is None else contract_id
+    contract_version = report.get("contract_version") if contract_version is None else contract_version
+    if not isinstance(link, dict) or link.get("kind") != "requirement_to_contract_link" or \
+            link.get("contract_sha256") != contract_hash or \
+            link.get("contract_id") != contract_id or \
+            link.get("contract_version") != contract_version or \
+            link.get("status") not in {"locally_reviewer_attested", "unmapped"} or \
+            not isinstance(link.get("links"), list) or \
+            not all(isinstance(row, dict) for row in link["links"]) or \
+            not isinstance(link.get("unmapped_clause_ids"), list):
+        raise ValueError("source link does not match the approved contract artifact")
+    report["source_link"] = {"status": link.get("status"),
+                             "source_locator": link.get("source_locator"),
+                             "source_sha256": link.get("source_sha256"),
+                             "links": link.get("links"),
+                             "unmapped_clause_ids": link.get("unmapped_clause_ids"),
+                             "limitations": link.get("limitations"),
+                             "report_sha256": link_hash}
 
 
 def select_case(rows, case):

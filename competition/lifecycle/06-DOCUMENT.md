@@ -2,6 +2,8 @@
 
 Stage status: `IN_PROGRESS`. Phase 0 is published; Phase 1 research and scope records are prepared. Product setup documentation remains for Phase 2.
 
+The [2026-12-07 source-link record](../../docs/research/SOURCE_LINK_INTEGRATION_2026-12-07.md) documents the command, test results, clean Windows bundle smoke and its local attestation limits. It keeps source/contract handoff separate from automatic semantic approval and public release.
+
 Organizer mapping: `CMP-008`, `CMP-010`–`CMP-013`, `CMP-015`. The [evidence pack](../evidence-pack/README.md) links these source-of-truth records; setup instructions must be validated against the future product.
 
 | Field | GOV-001 record |

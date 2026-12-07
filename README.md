@@ -26,7 +26,19 @@ python -B -m veridicta intake-requirements path/to/public-policy.md --locator ht
 
 The locator is a reviewer-supplied reference; the command reads only the local file. The output path must be new. A genuine pinned public README intake was exercised in the [Option B status review](docs/research/OPTION_B_STATUS_2026-12-06.md), with the limits of paragraph extraction recorded there. Human clause selection and executable-contract approval remain separate steps.
 
+To link selected spans to an **already approved** contract, a reviewer writes a JSON list such as `[{"clause_id":"PROMO2-ITEM-LIMIT","span_id":"span-141","reviewer":"name","reason":"supplementary context only"}]`. Use the actual span and clause IDs from your files. Then run:
+
+```powershell
+python -B -m veridicta link-requirements path/to/public-policy.md dist/policy-draft.json path/to/approved-contract.json path/to/reviewer-mappings.json --json dist/source-link.json
+```
+
+The command checks exact source bytes, draft, approval and IDs; it reports unmapped clauses. Reviewer identity and policy interpretation are locally attested. For PROMO-002, pass `--source-link dist/source-link.json` to `verify-refund-sequence` or `assess-refund-sequence-fix` to display the mapping in the Passport. [Validation and limits](docs/research/SOURCE_LINK_INTEGRATION_2026-12-07.md).
+
 ## Assess a recorded software change
+
+To compare existing Passports in a self-contained local index, run `python -B -m veridicta dashboard first-passport.json second-passport.json --html dashboard.html`. The dashboard shows recorded classifications and risk flags with search and filters; it does not execute code or re-verify business rules. See [scope and local validation](docs/research/OFFLINE_DASHBOARD_2026-12-07.md).
+
+The recorded Git `assess` command can also take `--source-link source-link.json`. The link must match the candidate contract artifact exactly; the Passport then shows both locally attested source-to-clause links and Git path mappings. A [synthetic integration check](docs/research/SOURCE_LINK_INTEGRATION_2026-12-07.md) exercised this joined view without changing verdicts.
 
 Create a local synthetic repository, paired observations, and reviewer artifacts:
 

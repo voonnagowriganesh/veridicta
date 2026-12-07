@@ -1,5 +1,9 @@
 # Documentation map
 
+The [2026-12-07 source-link integration record](research/SOURCE_LINK_INTEGRATION_2026-12-07.md) documents the bounded requirement-span to approved-contract handoff, local Windows validation and remaining product/release gates.
+
+The [Windows CI preparation](research/WINDOWS_CI_2026-12-07.md) and [offline dashboard result](research/OFFLINE_DASHBOARD_2026-12-07.md) record local automation and cross-Passport presentation without claiming a hosted run or public release.
+
 These are working indexes and templates, not claims of completed research or approved design. Add focused documents only when a task produces evidence. Use task IDs and source links to connect decisions and validation.
 
 | Area | Purpose | Current state |

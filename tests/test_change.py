@@ -1,12 +1,16 @@
 """Integration controls for the recorded Software Change Passport path."""
 
 import copy
+import hashlib
 import json
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+
+from veridicta.intake import intake_requirements
+from veridicta.source_link import link_requirements
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -109,6 +113,30 @@ class ChangeAssessmentTest(unittest.TestCase):
         markup = html.read_text(encoding="utf-8")
         self.assertIn("&lt;script&gt;", markup)
         self.assertNotIn("<script>alert(1)</script>", markup)
+
+    def test_approved_source_link_joins_git_passport_without_changing_verdict(self):
+        contract_path = self.data / "candidate-contract.json"
+        contract = json.loads(contract_path.read_text(encoding="utf-8"))
+        source = contract["rules"][2]["source"]["text"].encode("utf-8")
+        source_path = self.data / "policy.md"
+        source_path.write_bytes(source)
+        draft = intake_requirements(source, "synthetic policy")
+        clause_id = contract["rules"][2]["id"]
+        mapping = [{"clause_id": clause_id, "span_id": "span-1",
+                    "reviewer": "Fixture reviewer", "reason": "Synthetic mapping <check>"}]
+        link = link_requirements(source, draft, contract, mapping)
+        link["contract_sha256"] = hashlib.sha256(contract_path.read_bytes()).hexdigest()
+        self.write("link.json", link)
+        html = self.data / "linked.html"
+        result = self.cli("--source-link", str(self.data / "link.json"), "--html", str(html))
+        self.assertEqual(result.returncode, 1, result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual(report["source_link"]["links"][0]["clause_id"], clause_id)
+        self.assertEqual(report["counts"], json.loads(self.cli().stdout)["counts"])
+        self.assertIn("Synthetic mapping &lt;check&gt;", html.read_text(encoding="utf-8"))
+        link["contract_sha256"] = "0" * 64
+        self.write("link.json", link)
+        self.assertEqual(self.cli("--source-link", str(self.data / "link.json")).returncode, 2)
 
     def test_expected_change_requires_matching_attestation(self):
         self.manifest["approved_changes"] = []

@@ -29,6 +29,23 @@ def render_refund_html(report):
     approval_html = (f"<p><strong>Contract approval:</strong> {safe(approval.get('status', 'unknown'))}; "
                      f"reviewer: {safe(approval.get('reviewer', 'unknown'))}; "
                      f"approved version: {safe(approval.get('version', 'unknown'))}.</p>")
+    source_link = report.get("source_link")
+    if source_link:
+        link_rows = "".join(
+            f"<tr><td>{safe(row.get('clause_id'))}</td><td>{safe(row.get('span_id'))} "
+            f"(lines {safe(row.get('start_line'))}-{safe(row.get('end_line'))})</td>"
+            f"<td>{safe(row.get('reviewer'))}</td><td>{safe(row.get('reason'))}</td></tr>"
+            for row in source_link.get("links", []))
+        source_html = ("<details><summary>Requirement source links and unmapped clauses</summary>"
+                       f"<p>Source: {safe(source_link.get('source_locator'))}; "
+                       f"status: {safe(source_link.get('status'))}. "
+                       "Mappings are locally attested and do not prove policy fidelity.</p>"
+                       "<table><thead><tr><th>Clause</th><th>Source span</th><th>Reviewer</th>"
+                       f"<th>Reason</th></tr></thead><tbody>{link_rows}</tbody></table>"
+                       f"<p>Unmapped clauses: {safe(source_link.get('unmapped_clause_ids'))}.</p>"
+                       "</details>")
+    else:
+        source_html = "<p>No source-to-contract link report attached.</p>"
     evidence_mode = report.get("execution_evidence_mode", "recorded_observations_only")
     verification_explanation = ("The verifier compares supplied observations with the approved contract; "
                                 "it does not run the implementation.")
@@ -45,7 +62,8 @@ def render_refund_html(report):
              f"<p><strong>Verification mode:</strong> {safe(report['mode'])}; "
              f"<strong>execution evidence:</strong> {safe(evidence_mode)}.</p>"
              f"<p>{safe(verification_explanation)} {safe(evidence_explanation)}</p>"
-             f"<p><strong>Human review required:</strong> {safe(review_reason)}</p>{approval_html}</section>")
+             f"<p><strong>Human review required:</strong> {safe(review_reason)}</p>{approval_html}"
+             f"{source_html}</section>")
     replay = report.get("replay_args", [])
     is_bundle = any("examples" in str(arg) for arg in replay)
     launcher = ["python", "-I", "-B", ".\\veridicta-0.1.0rc1.pyz"] if is_bundle else ["python", "-B", "-m", "veridicta"]
@@ -58,6 +76,8 @@ def render_refund_html(report):
                    quote_ps(launcher[3] if is_bundle else "veridicta") +
                    " verify-refund-sequence " + quote_ps(contract_path) + " " +
                    quote_ps(observation_path) + " --case " + quote_ps(case_id))
+        if "--source-link" in replay:
+            command += " --source-link " + quote_ps(replay[replay.index("--source-link") + 1])
         output = (f"<h4>Recorded-observation replay</h4><p><strong>Replay from:</strong> {safe(cwd)}; Python 3.11+; "
                 f"expected exit status: {safe(expected_exit)}.</p><pre class='command'>{safe(command)}</pre>")
         if report.get("execution_evidence_mode") == "restricted_docker_run_raw_mapping_checked" and not is_bundle:
@@ -201,6 +221,19 @@ def render_refund_html(report):
 
 
 def render_html(report):
+    source_link = report.get("source_link")
+    if source_link:
+        link_rows = "".join(
+            f"<tr><td>{safe(row.get('clause_id'))}</td><td>{safe(row.get('span_id'))}</td>"
+            f"<td>{safe(row.get('reviewer'))}</td><td>{safe(row.get('reason'))}</td></tr>"
+            for row in source_link.get("links", []))
+        source_block = ("<section><h2>Candidate contract source links</h2>"
+                        f"<p>{safe(source_link.get('source_locator'))}; "
+                        "locally attested mapping, not proof of policy fidelity.</p>"
+                        f"<table><tr><th>Clause</th><th>Span</th><th>Reviewer</th><th>Reason</th></tr>{link_rows}</table>"
+                        f"<p>Unmapped clauses: {safe(source_link.get('unmapped_clause_ids'))}</p></section>")
+    else:
+        source_block = "<section><h2>Candidate contract source links</h2><p>No source-link report attached.</p></section>"
     changes = "".join(
         "<tr><td>{}</td><td>{}</td><td>{}</td><td>{}</td></tr>".format(
             safe(row["status"]), safe(row["path"]), safe(row["mapping_status"]),
@@ -246,11 +279,12 @@ th{{background:#e8f1f7}}code{{overflow-wrap:anywhere}}.warn{{background:#fff1d6}
 <p>Dirty worktree: {dirty} · Untested changed requirements: UNKNOWN</p>
 <p>See the mode and limits below before interpreting this evidence.</p></section>
 <section><h2>Changed paths and requirement links</h2><table><tr><th>Git status</th><th>Path</th><th>Mapping</th><th>Requirement or suggestion</th></tr>{changes}</table></section>
+{source_block}
 <section><h2>Paired cases</h2><p>{counts}</p><table><tr><th>Case</th><th>Verdict</th><th>Candidate clause</th><th>Source</th><th>Baseline expected/observed</th><th>Candidate expected</th><th>Candidate observed</th></tr>{cases}</table></section>
 <section><h2>Evidence identity</h2><ul>{provenance}</ul></section>
 <section><h2>Limits</h2><ul>{limits}</ul></section></html>""".format(
         change=safe(report["change_id"]), mode=safe(report["mode"]), flags=safe(report["risk_flags"]),
-        dirty=safe(report["git"]["dirty"]), changes=changes, cases=cases,
+        dirty=safe(report["git"]["dirty"]), changes=changes, source_block=source_block, cases=cases,
         counts=safe(report["counts"]), provenance=provenance,
         limits="".join(f"<li>{safe(value)}</li>" for value in report["limitations"]),
     )

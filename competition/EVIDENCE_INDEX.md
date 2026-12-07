@@ -2,6 +2,14 @@
 
 Status: `IN_PROGRESS`; Phase 1 and the reviewer-approved PROMO-002 plus bounded intake source/evidence checkpoint `a8cef7c` are published on `docs/project-foundation`. The [judge-facing evidence-pack entry](evidence-pack/README.md) is the navigation start. Evidence entries point to public-safe artifacts and observed validation. A template is not evidence of task completion. Associate task IDs, [official requirement IDs](COMPLIANCE_MATRIX.md), commits/PRs when they exist, and human approval status.
 
+The 2026-12-07 [source-link integration record](../docs/research/SOURCE_LINK_INTEGRATION_2026-12-07.md) is local and uncommitted: 54 product and 9 research tests passed, and a fresh Windows release candidate passed a clean recorded walkthrough. No reviewer-approved source mapping, hosted run, public release or submission is claimed.
+
+The [Windows CI preparation](../docs/research/WINDOWS_CI_2026-12-07.md) defines pinned, read-only automation. Its local equivalents passed; hosted run evidence remains open for encouraged `CMP-022`.
+
+The [offline dashboard increment](../docs/research/OFFLINE_DASHBOARD_2026-12-07.md) indexes one approved-policy and one synthetic paired Passport locally: 2 reports, 12 cases, 6 finding/review classifications. It presents recorded verdicts without running or recomputing them; broader reviewer acceptance remains open.
+
+The later [generic Git source-link integration](../docs/research/SOURCE_LINK_INTEGRATION_2026-12-07.md) passed 58 product and 9 research tests. Latest local ZIP hash: `7357234466c282729720f118491e11371bdc5854a3a07aa752d680b76214c48b`; no public release or hosted CI is claimed.
+
 | Task / stage | Objective | Artifact and evidence | Validation result | Commit / PR | Approval |
 | --- | --- | --- | --- | --- | --- |
 | GOV-001 / Understand | Inspect initial repository | [daily progress](DAILY_PROGRESS.md), [project state](../PROJECT_STATE.md) | Two tracked files, clean working tree, branch and remote inspected | None | Phase 0 task authorized |

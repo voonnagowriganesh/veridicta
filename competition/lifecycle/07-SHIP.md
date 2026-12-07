@@ -2,6 +2,12 @@
 
 Stage status: `IN_PROGRESS`. No product release, deployment, or submission exists.
 
+On 2026-12-07, a fresh local Windows `0.1.0rc1` ZIP was built after the source-link increment. Its SHA-256 and clean no-pip recorded workflow result are in the [validation record](../../docs/research/SOURCE_LINK_INTEGRATION_2026-12-07.md). It is still an ignored local candidate; no versioned public release, fresh download or submission is claimed.
+
+After the dashboard addition, two final local bundle builds matched SHA-256 `62208f73ebf5af84ead33baf4bd742f3f1e022737cb7f977f0f2116c3244dc12`. The clean extracted standalone ran the dashboard as well as the approved recorded walkthrough. [Local candidate record](../../docs/research/OFFLINE_DASHBOARD_2026-12-07.md). This remains a local candidate.
+
+After the final generic source-link integration, the current local candidate is `dist/release-candidate/integrated-c-a/veridicta-0.1.0rc1-windows.zip`, SHA-256 `7357234466c282729720f118491e11371bdc5854a3a07aa752d680b76214c48b`; a second build matched. The archive and extracted HTML passed targeted integrity/privacy checks. Public publication and fresh-download testing are still pending approval.
+
 The Phase 0 governance commit `07b46d3` was pushed to a documentation branch. That publication does not satisfy the product Ship stage or `CMP-014`.
 
 Organizer mapping: `CMP-004`, `CMP-005`, `CMP-010`, `CMP-014`, `CMP-015`. The form accepts a live URL **or** runnable release; prioritize a reproducible runnable release. The hard internal submission date is 2026-12-27; official cutoff time/zone remain unknown.

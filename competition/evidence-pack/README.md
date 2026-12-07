@@ -1,5 +1,9 @@
 # Veridicta Codex evidence pack
 
+Latest local continuation: [source-to-contract link and Windows validation](../../docs/research/SOURCE_LINK_INTEGRATION_2026-12-07.md). This increment is not yet published as a runnable release and has no newly human-approved source mapping.
+
+The [offline dashboard record](../../docs/research/OFFLINE_DASHBOARD_2026-12-07.md) indexes existing Passports without re-verification; [Windows CI preparation](../../docs/research/WINDOWS_CI_2026-12-07.md) has no hosted run yet. Both are local work pending publication.
+
 **Judge-facing entry point.** Status: `IN_PROGRESS`. This pack links public-safe evidence for the Build with Codex Challenge. The developer supplied the original [project-submission instructions](../COMPETITION_RULES.md); this repository has not independently checked the live form. No product release or completed eight-stage lifecycle is claimed.
 
 ## Start here
