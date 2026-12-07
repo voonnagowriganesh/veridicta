@@ -1,5 +1,7 @@
 # Evidence index
 
+Developer-approved [public Windows prerelease v0.1.0rc1](https://github.com/voonnagowriganesh/veridicta/releases/tag/v0.1.0rc1) and [unauthenticated fresh-download validation](../docs/research/PUBLIC_RELEASE_2026-12-07.md) now satisfy the supplied-form runnable-release/setup gates `CMP-014`/`CMP-015` for the bounded Windows candidate. The ZIP digest matches the local build and GitHub asset; clean no-pip execution passed. This is a release, not a competition submission.
+
 Status: `IN_PROGRESS`; Phase 1 and the reviewer-approved PROMO-002 plus bounded intake source/evidence checkpoint `a8cef7c` are published on `docs/project-foundation`. The [judge-facing evidence-pack entry](evidence-pack/README.md) is the navigation start. Evidence entries point to public-safe artifacts and observed validation. A template is not evidence of task completion. Associate task IDs, [official requirement IDs](COMPLIANCE_MATRIX.md), commits/PRs when they exist, and human approval status.
 
 The developer approved and published the December 7 integration as `fff7b13`. [Hosted Windows run 47747429146](https://github.com/voonnagowriganesh/veridicta/actions/runs/47747429146) completed successfully with product/research tests, link check, bundle build and standalone smoke. The [CI record](../docs/research/WINDOWS_CI_2026-12-07.md) separates hosted step success from local test counts. No GitHub release asset or fresh-download check exists yet.

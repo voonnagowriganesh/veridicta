@@ -1,5 +1,7 @@
 # Veridicta Codex evidence pack
 
+The [public Windows prerelease](https://github.com/voonnagowriganesh/veridicta/releases/tag/v0.1.0rc1) and [fresh-download evidence](../../docs/research/PUBLIC_RELEASE_2026-12-07.md) now provide a runnable reviewer path. The bundled example is recorded-observation verification; controlled upstream execution and provenance limits remain documented separately. Competition submission has not occurred.
+
 The December 7 [source-to-contract and Windows validation increment](../../docs/research/SOURCE_LINK_INTEGRATION_2026-12-07.md) was pushed as `fff7b13`. It is not a public runnable release and has no newly human-approved source mapping.
 
 The [offline dashboard record](../../docs/research/OFFLINE_DASHBOARD_2026-12-07.md) indexes existing Passports without re-verification. [Hosted Windows CI run 47747429146](https://github.com/voonnagowriganesh/veridicta/actions/runs/47747429146) passed after the approved source push; the [CI record](../../docs/research/WINDOWS_CI_2026-12-07.md) gives scope and limits. No release asset is published.

@@ -2,6 +2,8 @@
 
 ## 2026-12-07 continuation
 
+**Release gate completed:** After explicit developer approval, [public v0.1.0rc1](https://github.com/voonnagowriganesh/veridicta/releases/tag/v0.1.0rc1) and its [unauthenticated fresh-download test](PUBLIC_RELEASE_2026-12-07.md) passed. The earlier open-gate wording below is historical. Competition submission and broader Option B readiness remain open.
+
 The latest local candidate is `dist/release-candidate/integrated-c-a/veridicta-0.1.0rc1-windows.zip`, SHA-256 `7357234466c282729720f118491e11371bdc5854a3a07aa752d680b76214c48b`. Two builds matched. Product tests passed 58/58 and research tests 9/9; four targeted source-link tests passed after a small replay-renderer correction. In an extracted no-pip environment, version/review/seeded replay/dashboard exits were 0/0/1/0. Eight bundled file hashes matched, both generated HTML files parsed and a targeted byte scan found zero personal absolute path, `AppData` or `api_key=` markers. The older hash and path below remain historical. [Candidate release notes](../RELEASE_NOTES_0.1.0rc1.md) and [offline dashboard record](OFFLINE_DASHBOARD_2026-12-07.md) describe the bounded scope. The source increment was committed/pushed as `fff7b13`, and [hosted Windows CI](https://github.com/voonnagowriganesh/veridicta/actions/runs/47747429146) passed; a public GitHub release and fresh-download check remain separate open gates.
 
 Tasks `DEV-007`, `OPS-001`, `TST-001`, `REV-001`. Product target December 24; hard internal submission deadline December 27. These are project dates. The organizer cutoff time/zone remain `UNKNOWN`.

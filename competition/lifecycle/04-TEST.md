@@ -75,3 +75,5 @@ The subsequent generic Git Passport source-link integration passed the latest fu
 After that full run, a small replay-renderer correction passed **4/4 targeted source-link tests**. The latest ZIP included it and passed clean extraction smoke; the full suite was not rerun solely for this display change.
 
 The [hosted Windows job](https://github.com/voonnagowriganesh/veridicta/actions/runs/47747429146) for `fff7b13` reported product tests, research tests, Markdown links, bundle build and extracted standalone smoke as `completed/success`. The API step summary did not provide individual test counts; the 58/9 counts above are the separate local result. Public release download remains untested.
+
+After release publication, a fresh unauthenticated ZIP download matched the GitHub asset and local SHA-256. New no-pip Python 3.11.8 extraction ran version/review/expected violation/dashboard with exits 0/0/1/0; all eight bundled file hashes matched and both HTML files parsed. [Release test record](../../docs/research/PUBLIC_RELEASE_2026-12-07.md). The downloaded bundle verifies recorded observations; it does not execute upstream code.

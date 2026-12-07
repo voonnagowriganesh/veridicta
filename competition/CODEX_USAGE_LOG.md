@@ -46,4 +46,6 @@ Record only capabilities actually exercised. Link output and observable validati
 
 2026-12-07 `AUT-001/OPS-001`: Used Git staging, diff/privacy review, commit/push and read-only GitHub Actions API inspection after developer approval. Commit `fff7b13` pushed with refs 0/0; [hosted run 47747429146](https://github.com/voonnagowriganesh/veridicta/actions/runs/47747429146) completed successfully with all intended steps. This is hosted CI evidence, not a public release or fresh-download check. [Record](../docs/research/WINDOWS_CI_2026-12-07.md). PR none.
 
+2026-12-07 `OPS-001/CMP-014/015`: Used official GitHub CLI release tooling after separate developer approval, public API inspection, unauthenticated artifact download, SHA-256 checks, clean no-pip Windows execution and HTML parsing. The [public v0.1.0rc1](https://github.com/voonnagowriganesh/veridicta/releases/tag/v0.1.0rc1) asset matched the reviewed digest; fresh-download exits were 0/0/1/0. Existing Git credentials remained in process memory; no persistent CLI login or system install. [Evidence](../docs/research/PUBLIC_RELEASE_2026-12-07.md). Competition submission not performed.
+
 No capability is claimed unavailable without an actual attempt or tool inventory. All candidate capabilities above other than those logged remain unexercised; assess only when relevant to a task.

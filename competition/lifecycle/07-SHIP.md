@@ -1,6 +1,8 @@
 # 07 — Ship
 
-Stage status: `IN_PROGRESS`. No product release, deployment, or submission exists.
+Stage status: `IN_PROGRESS`. A Windows prerelease exists; deployment and competition submission have not occurred.
+
+**2026-12-07 public prerelease:** After explicit developer approval, [v0.1.0rc1](https://github.com/voonnagowriganesh/veridicta/releases/tag/v0.1.0rc1) was published as a Windows prerelease. Its public ZIP digest matched the reviewed local build, and an unauthenticated fresh download passed clean no-pip version/review/expected violation/dashboard checks. [Exact release and reproduction evidence](../../docs/research/PUBLIC_RELEASE_2026-12-07.md). The stage remains in progress because competition submission and final review are still open.
 
 On 2026-12-07, a fresh local Windows `0.1.0rc1` ZIP was built after the source-link increment. Its SHA-256 and clean no-pip recorded workflow result are in the [validation record](../../docs/research/SOURCE_LINK_INTEGRATION_2026-12-07.md). It is still an ignored local candidate; no versioned public release, fresh download or submission is claimed.
 

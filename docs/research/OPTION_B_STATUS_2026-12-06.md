@@ -1,5 +1,29 @@
 # Conditional Option B implementation review — 2026-12-06
 
+## 2026-12-07 release and integration update
+
+The developer-approved [public Windows prerelease](https://github.com/voonnagowriganesh/veridicta/releases/tag/v0.1.0rc1), [fresh-download result](PUBLIC_RELEASE_2026-12-07.md) and two successful hosted Windows runs close the previous release/CI gates for the bounded Windows candidate. The original table below is the December 6 snapshot; current capability status is:
+
+| Capability | Current evidence | Remaining acceptance gate |
+| --- | --- | --- |
+| Natural-language requirement ingestion | Deterministic local UTF-8 span extraction | Human selection against a held-out public source |
+| Local AI-assisted requirement intelligence | Qwen3 4B pilot only; two ambiguity misses | Product adapter with uncertainty, offline fallback and manual benchmark |
+| Contract drafting and approval | Versioned approved contracts and new exact source-link handoff | Guided reviewer editing/approval of a new draft and digest check |
+| Git change analysis | Scoped read-only Git assessment | Complete public-policy linked walkthrough, including dirty/unmapped review |
+| Requirement-to-code mapping | Reviewer-attested path mapping and source-to-clause links; synthetic joined test | Human-attested genuine public-policy mapping; uncovered paths visible |
+| Behavioral Twin | Bounded baseline/candidate and three-way comparisons | End-to-end public-policy Git-linked comparison with reviewer acceptance |
+| Adversarial scenarios | Scalar generator and curated sequential boundaries | Additional approved-contract boundaries and independent holdouts |
+| Sequential verification | Approved PROMO-002 product engine, actual upstream recordings | Preserve scope; no duplicate/concurrency/persistence claim |
+| Counterexample replay | Recorded and restricted Docker replay evidence | Guided cross-link from finding to exact command in broader workflow |
+| Fix verification | Original/seed/restored three-way evidence | Keep restoration label and baseline violations; no historical defect claim |
+| Software Change Passport | Escaped summary-first refund reviewer report and generic Git Passport | Review the joined source/Git report with a human |
+| Local MCP | Bounded stdio adapter and SDK smoke | External-client interoperability and allow-listed root check |
+| Interactive dashboard | Offline two-report index with search/filter; 3 tests | Cross-report reviewer acceptance; no re-verification claim |
+| Windows distribution | **Public v0.1.0rc1 and unauthenticated clean download passed** | Preserve release link and recheck at submission |
+| GitHub Actions | **Two hosted Windows runs passed** | Preserve checks on later code changes |
+
+The P0 critical path is a genuine source/contract mapping reviewed by a human, one coherent source → Git scope → paired behavior → Passport walkthrough, and final privacy/competition submission review. A rough remaining **6–10 focused hours** for these gates is an engineering estimate, not measured completion. Local model integration, external MCP validation, broader adversarial coverage and dashboard reviewer acceptance add roughly **11–19 focused hours** if pursued. The ranges overlap and are uncertain; the developer's 8–12 hours/week and 17 calendar days after December 7 leave little buffer. No P0 scope cut is assumed. The official competition cutoff time and zone remain `UNKNOWN`.
+
 The developer approved [ADR-0002](../architecture/ADR-0002-option-b-integration-proposal.md) as a phased target with Option A as the runnable release floor. This is a repository inspection and planning estimate, not a claim that every capability is complete. There are 18 calendar days after December 6 to the December 24 product target and 21 to the December 27 hard internal submission deadline. At the developer's 8–12 focused hours per week, about 21–31 focused hours remain before the product target. Official organizer cutoff time and zone remain `UNKNOWN`.
 
 | Capability | Current implementation and evidence | Status | Next dependency and acceptance criterion | Estimated remaining focused hours |

@@ -1,5 +1,7 @@
 # Risk register
 
+**2026-12-07 release update:** The [public Windows prerelease and unauthenticated fresh-download check](../research/PUBLIC_RELEASE_2026-12-07.md) close the runnable-release and setup portion of `R-003` for the bounded Windows candidate. Final competition submission, official cutoff confirmation, broader product readiness and public privacy review remain open. The bundle continues to verify recorded observations and does not authenticate producer identity.
+
 **2026-12-07 gate review:** A local Windows candidate now passes 58 product and nine research tests, deterministic bundle builds and a clean no-pip walkthrough. Mandatory `CMP-014` public runnable release and `CMP-015` fresh-download setup check remain open; the new GitHub Actions workflow has no hosted result. The 17 calendar days after today to the product target keep `R-002` and `R-003` active. Source-link reviewer names and execution metadata remain local attestations under `R-012`. [Current evidence](../research/SOURCE_LINK_INTEGRATION_2026-12-07.md).
 
 **RES-003 schedule risk.** Estimated gate and integration hours may exceed the developer's 8–12 focused hours per week. Re-estimate after the first integrated slice and escalate any P0 trade-off for approval. See the [feasibility record](../research/OPTION_B_FEASIBILITY.md#benchmark-and-conditional-roadmap).
