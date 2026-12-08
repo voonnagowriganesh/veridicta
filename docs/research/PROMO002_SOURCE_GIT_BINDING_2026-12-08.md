@@ -1,5 +1,7 @@
 # PROMO-002 source and Git binding — 2026-12-08
 
+**Publication addendum.** After the developer separately approved commit and push, the reviewed source/tests/public-safe evidence were committed as `fa9ba57fc19b110e16917d9635248d8057fea1a6` and pushed to `origin/docs/project-foundation`. Local and remote refs matched `0/0`, with a clean worktree immediately after. The hosted Windows [run 47983134174](https://github.com/voonnagowriganesh/veridicta/actions/runs/47983134174) completed `success` at 2026-12-08 04:01:15 UTC for that commit. GitHub job success is separate from the local 59-product/9-research counts below. Ignored local HTML, Docker raw evidence and isolated Git objects were not pushed. No new GitHub release or competition submission occurred. References below to “local/uncommitted” describe the prepublication validation checkpoint.
+
 Tasks: `DEV-003`, `DEV-007`, `DEV-008`, `RES-004`, `TST-001`. Lifecycle: Build, Test, Review, Document. This increment joins a developer-reviewed public README context link, the approved PROMO-002 v2 contract, checked prior Docker observations, and an isolated Git source history in one product Passport. It does not create a new business rule, historical upstream defect or authenticated execution claim. On December 8, 16 calendar days remain after today to the December 24 product target and 19 to the December 27 internal submission deadline; the official cutoff time/zone remain `UNKNOWN`.
 
 ## Authority and reviewed scope
