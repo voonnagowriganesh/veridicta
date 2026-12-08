@@ -111,6 +111,9 @@ class RefundSequenceTest(unittest.TestCase):
         rows[0]["id"] = "<script>alert(1)</script>"
         report = verify_refund_sequence(self.contract, rows)
         page = render_refund_html(report)
+        self.assertIn("Business authority and derived clauses", page)
+        self.assertIn("developer_approved_interpretation", page)
+        self.assertIn("No README context link independently", page)
         self.assertIn("&lt;script&gt;", page)
         self.assertNotIn("<script>", page)
         self.assertIn("Per-sequence verification", page)

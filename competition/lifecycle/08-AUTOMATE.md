@@ -2,6 +2,8 @@
 
 Stage status: `IN_PROGRESS`. The standard-library [build script](../../scripts/build_release.py) automates packaging. Product CLI integration tests automate clean and faulty controls, trust and approval checks, and replay. The build and tests ran locally on Windows.
 
+2026-12-08 `DEV-010`: The [source-only history builder](../../experiments/real_world/build_promo002_git_scope.py) and [public-safe summary exporter](../../experiments/real_world/publish_promo002_source_scope.py) reproduce local byte binding and bounded evidence publication without code execution. Product tests cover exact blob match, altered candidate hash, path traversal and dirty Git rejection; 59/59 product and 9/9 research tests passed. The prior hosted Windows CI applies to the published commit, not this uncommitted increment. [Evidence](../../docs/research/PROMO002_SOURCE_GIT_BINDING_2026-12-08.md).
+
 Organizer mapping: `CMP-010` requires actual Automate-stage evidence. `CMP-020`–`CMP-022` are encouraged examples, not mandatory individual features. Choose useful automation that supports product tests or release evidence.
 
 Future entry template: task ID; objective; Codex capabilities actually used; input artifacts; workflow definition and output artifacts; actual run IDs and validation results; failures and limitations; associated Git commit; PR reference; evidence links; human approval status. Automate only when it reduces recurring work and does not leak secrets or private evidence.

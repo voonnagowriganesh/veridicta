@@ -29,6 +29,23 @@ def render_refund_html(report):
     approval_html = (f"<p><strong>Contract approval:</strong> {safe(approval.get('status', 'unknown'))}; "
                      f"reviewer: {safe(approval.get('reviewer', 'unknown'))}; "
                      f"approved version: {safe(approval.get('version', 'unknown'))}.</p>")
+    authority_rows = "".join(
+        f"<tr><td>{safe(row.get('authority'))}</td><td>{safe(row.get('locator'))}</td>"
+        f"<td>{safe(row.get('text'))}</td></tr>"
+        for row in report.get("contract_sources", []))
+    clause_authorities = "".join(
+        f"<tr><td>{safe(row['id'])}</td><td>{safe(row['authority'])}</td><td>{safe(row['text'])}</td></tr>"
+        for row in next(iter(runs.values()))["clauses"])
+    authority_html = ("<section><h2>Business authority and derived clauses</h2>"
+                      "<p>The approved contract defines the expected result. README entries describe public context; "
+                      "source docstrings and upstream tests are supplementary; the exact sequential formula and "
+                      "invariants are developer-approved interpretations. No README context link independently "
+                      "establishes the exact formula.</p>"
+                      "<table><tr><th>Authority type</th><th>Reference</th><th>Supported statement</th></tr>"
+                      f"{authority_rows}</table>"
+                      "<details><summary>Approved clause authority</summary><table>"
+                      "<tr><th>Clause</th><th>Authority</th><th>Business rule</th></tr>"
+                      f"{clause_authorities}</table></details></section>")
     source_link = report.get("source_link")
     if source_link:
         link_rows = "".join(
@@ -204,6 +221,31 @@ def render_refund_html(report):
     note = "Matching baseline and corrected observation hashes mean identical recorded observation content; they do not establish identical implementation source or authenticated execution."
     evidence = ("<section><h2>Execution and evidence provenance</h2>" + provenance_html +
                 f"<p>{safe(note)}</p><details><summary>Full SHA-256 evidence</summary><pre>{safe(identity)}</pre></details></section>")
+    git_scope = report.get("git_source_scope")
+    if git_scope:
+        commits = git_scope["commits"]
+        location_rows = "".join(
+            f"<tr><th>{safe(side)}</th><td>{safe(points.get('refund_function'))}</td>"
+            f"<td>{safe(points.get('remaining_balance'))}</td><td>{safe(points.get('cap_condition'))}</td>"
+            f"<td>{safe(points.get('cumulative_update'))}</td></tr>"
+            for side, points in git_scope.get("code_locations", {}).items())
+        git_html = ("<section><h2>Executed source and Git scope</h2>"
+                    f"<p>Executed source: {safe(git_scope['source_path'])}. The checked source SHA-256 "
+                    "for each Docker run matches the corresponding isolated Git blob.</p>"
+                    "<p><strong>Policy-to-code mapping: unconfirmed.</strong> The refund path and code locations "
+                    "below are verified source-byte locations, not a human-approved assertion that each business "
+                    "clause is implemented there. Git changed-path entries marked <code>unmapped</code> refer "
+                    "to that separate requirement-to-code review.</p>"
+                    "<table><tr><th>Run</th><th>Refund function line</th><th>Remaining balance line</th>"
+                    f"<th>Cap condition line</th><th>Cumulative update line</th></tr>{location_rows}</table>"
+                    f"<p>Baseline commit: <code>{safe(commits['baseline'])}</code>; "
+                    f"seeded candidate: <code>{safe(commits['candidate'])}</code>; "
+                    f"restored original: <code>{safe(commits['fixed'])}</code>.</p>"
+                    f"<p>{safe(git_scope['limitation'])}</p>"
+                    f"<details><summary>Changed paths and source binding</summary><pre>{safe(git_scope)}</pre></details>"
+                    "</section>")
+    else:
+        git_html = "<section><h2>Git scope</h2><p>No Git source binding attached.</p></section>"
     limits = "".join(f"<li>{safe(item)}</li>" for item in report.get("limitations", []))
     return ("<!doctype html><html lang='en'><head><meta charset='utf-8'>"
             "<meta name='viewport' content='width=device-width,initial-scale=1'>"
@@ -216,7 +258,7 @@ def render_refund_html(report):
             ".card b{display:block;font-size:1.6rem}.card span{font-size:.9rem}details{margin:.5rem 0}"
             "</style></head><body>"
             f"<h1>Refund Sequence Passport</h1><p>Contract <strong>{safe(report['contract_id'])}</strong>, "
-            f"version {safe(report['contract_version'])}</p>{intro}{findings}{coverage}{evidence}"
+            f"version {safe(report['contract_version'])}</p>{intro}{authority_html}{findings}{coverage}{evidence}{git_html}"
             f"<section><h2>Limits</h2><ul>{limits}</ul></section></body></html>")
 
 

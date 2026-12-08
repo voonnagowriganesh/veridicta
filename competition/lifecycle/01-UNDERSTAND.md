@@ -2,6 +2,8 @@
 
 Stage status: `IN_PROGRESS`. Status describes recorded project work, not the existence of this file.
 
+2026-12-08 `DEV-010`: The developer approved two pinned public README spans only as **related context** for the existing PROMO-002 formula. Five precise clauses remain unmapped to the README; exact sequential semantics retain the earlier developer-approved authority. [Source review](../../docs/research/PROMO002_SOURCE_REVIEW_2026-12-08.md). No new business rule or independently documented full formula is claimed.
+
 Organizer mapping: `CMP-010` requires actual work in this stage. The supplied form asks for a problem the developer cares about; product problem validation is still pending. Phase 0 source intake and initial Phase 1 desk research are partial Understand evidence only.
 
 | Field | GOV-001 record |

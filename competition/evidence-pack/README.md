@@ -2,11 +2,13 @@
 
 The [public Windows prerelease](https://github.com/voonnagowriganesh/veridicta/releases/tag/v0.1.0rc1) and [fresh-download evidence](../../docs/research/PUBLIC_RELEASE_2026-12-07.md) now provide a runnable reviewer path. The bundled example is recorded-observation verification; controlled upstream execution and provenance limits remain documented separately. Competition submission has not occurred.
 
+The December 8 [joined source/Git/Docker record](../../docs/research/PROMO002_SOURCE_GIT_BINDING_2026-12-08.md) and [public-safe checked scope summary](real-world/promo002-source-git-scope.json) add two developer-reviewed README context links and three exact executed-source-to-Git-blob matches. The isolated commits were made after the prior Docker runs, and the policy-to-code association still needs human review. This local increment is not in the public prerelease or a new Git commit.
+
 The December 7 [source-to-contract and Windows validation increment](../../docs/research/SOURCE_LINK_INTEGRATION_2026-12-07.md) was pushed as `fff7b13`. It is not a public runnable release and has no newly human-approved source mapping.
 
-The [offline dashboard record](../../docs/research/OFFLINE_DASHBOARD_2026-12-07.md) indexes existing Passports without re-verification. [Hosted Windows CI run 47747429146](https://github.com/voonnagowriganesh/veridicta/actions/runs/47747429146) passed after the approved source push; the [CI record](../../docs/research/WINDOWS_CI_2026-12-07.md) gives scope and limits. No release asset is published.
+The [offline dashboard record](../../docs/research/OFFLINE_DASHBOARD_2026-12-07.md) indexes existing Passports without re-verification. [Hosted Windows CI run 47747429146](https://github.com/voonnagowriganesh/veridicta/actions/runs/47747429146) passed after the approved source push; the [CI record](../../docs/research/WINDOWS_CI_2026-12-07.md) gives scope and limits. The later public release is linked above.
 
-**Judge-facing entry point.** Status: `IN_PROGRESS`. This pack links public-safe evidence for the Build with Codex Challenge. The developer supplied the original [project-submission instructions](../COMPETITION_RULES.md); this repository has not independently checked the live form. No product release or completed eight-stage lifecycle is claimed.
+**Judge-facing entry point.** Status: `IN_PROGRESS`. This pack links public-safe evidence for the Build with Codex Challenge. The developer supplied the original [project-submission instructions](../COMPETITION_RULES.md); this repository has not independently checked the live form. The Windows prerelease exists; final competition submission and full Option B completion are not claimed.
 
 ## Start here
 

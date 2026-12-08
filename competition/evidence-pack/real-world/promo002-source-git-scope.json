@@ -1,0 +1,120 @@
+{
+  "classifications": {
+    "clean_control": 4,
+    "invalid_initial_control": 1,
+    "seeded_regression_fixed": 2
+  },
+  "contract_id": "PROMO-002-refund-sequence-state",
+  "contract_sha256": "a8ee67f7526d04681674e2c96cd298cd23d94ed38440a9d4df106cd405e14cdd",
+  "contract_version": "promo-002-v2",
+  "execution_evidence_mode": "restricted_docker_run_raw_mapping_checked",
+  "execution_source_sha256": {
+    "baseline": "d561b2fa088b00cdce2ae78a4b1c55bb12a1f9c545655590b1e539c276a19b92",
+    "candidate": "06c05083a83f39eb3597094ff9944d300be10cc763dad09c4d93030d00539b6a",
+    "fixed": "d561b2fa088b00cdce2ae78a4b1c55bb12a1f9c545655590b1e539c276a19b92"
+  },
+  "fix_check": "passed_recorded_controls",
+  "git_source_scope": {
+    "baseline_to_candidate": [
+      {
+        "mapping_status": "unmapped",
+        "old_path": null,
+        "path": "promotion_engine/refund.py",
+        "requirements": [],
+        "status": "M",
+        "suggestions": []
+      }
+    ],
+    "candidate_to_restored": [
+      {
+        "mapping_status": "unmapped",
+        "old_path": null,
+        "path": "promotion_engine/refund.py",
+        "requirements": [],
+        "status": "M",
+        "suggestions": []
+      }
+    ],
+    "code_locations": {
+      "baseline": {
+        "cap_condition": 166,
+        "cumulative_update": 190,
+        "refund_function": 94,
+        "remaining_balance": 122
+      },
+      "candidate": {
+        "cap_condition": 166,
+        "cumulative_update": 190,
+        "refund_function": 94,
+        "remaining_balance": 122
+      },
+      "fixed": {
+        "cap_condition": 166,
+        "cumulative_update": 190,
+        "refund_function": 94,
+        "remaining_balance": 122
+      }
+    },
+    "commits": {
+      "baseline": "e102bd4273449c7b6ac12da9bbff718d97f16832",
+      "candidate": "227d9357e1e66a58586449868e9fd62bcac46237",
+      "fixed": "cd31b2b2d7da06da6e7d7dfc4c67bc6055eef8e3"
+    },
+    "executed_source_hashes_match_git_blobs": true,
+    "limitation": "Commits were created in an isolated copy after the Docker runs. Matching source bytes link those runs to Git blobs; Git commits were not themselves executed. No human policy-to-code mapping is implied.",
+    "mode": "post_execution_source_hash_binding",
+    "policy_to_code_mapping_status": "unattested_candidate_path",
+    "source_path": "promotion_engine/refund.py"
+  },
+  "kind": "promo002_checked_source_scope_summary",
+  "limitations": [
+    "Docker outputs and full checked run metadata remain in ignored local evidence; the public summary does not independently authenticate their producer.",
+    "Isolated Git commits were created after execution and were not themselves executed.",
+    "The isolated source-only Git repository is ignored locally; commit objects are not distributed in this summary.",
+    "The two approved README links are related context only; exact sequential semantics remain under the developer-approved contract interpretation."
+  ],
+  "observation_hashes": {
+    "baseline": "2cd6130979df5368756feece551af5d63d4f3930b7b8b9a75b9faef15cd7223b",
+    "candidate": "39676e9f11a451dcd65dcbcf7b06ba37808071eb04bd718b1221a7efe9f37fe3",
+    "fixed": "2cd6130979df5368756feece551af5d63d4f3930b7b8b9a75b9faef15cd7223b"
+  },
+  "schema_version": 1,
+  "source_link": {
+    "limitations": [
+      "A named reviewer locally attested each mapping; identity is not authenticated.",
+      "A source-span link does not prove that the clause faithfully represents the policy.",
+      "Unmapped clauses remain visible and must not be counted as source-covered."
+    ],
+    "links": [
+      {
+        "clause_id": "PROMO2-REFUND-FORMULA",
+        "end_line": 77,
+        "reason": "Related public context: per-SKU refund allocation is documented. The exact sequential formula remains a developer-approved interpretation, not a README-derived rule.",
+        "reviewer": "developer approval 2026-12-08",
+        "source_text": "| Feature | Description |\n|---------|-------------|\n| Decimal-native | Decimal throughout the entire pipeline. No float rounding errors. |\n| 4-layer mutex | Special mutex / whitelist-blacklist / strategy mutex groups / force-stackable override |\n| Optimal ordering | Auto-compare promotions-first vs coupons-first and pick the cheaper one |\n| Pluggable | Conditions, actions, and scopes all extendable via a simple registration API |\n| Refund-ready | Per-SKU discount allocation with 3 strategies: proportional, keep_discount, full_refund_discount |\n| Framework-agnostic | Pure Python. No Django/Flask/FastAPI required. |",
+        "span_id": "span-70",
+        "start_line": 70
+      },
+      {
+        "clause_id": "PROMO2-REFUND-FORMULA",
+        "end_line": 141,
+        "reason": "Related public context: refunds read the original per-SKU allocation trace. This does not establish the remaining-balance cap or cumulative update.",
+        "reviewer": "developer approval 2026-12-08",
+        "source_text": "A: Yes. The forward calculation generates a `trace` snapshot recording per-SKU allocation. Refunds read this snapshot directly and apply the original ratio, eliminating discrepancies.",
+        "span_id": "span-141",
+        "start_line": 141
+      }
+    ],
+    "report_sha256": "b792a01b6fa5ba7b1241a9cab9dc3e0006a01ffd779f4a72b9948abfe1e32f75",
+    "source_locator": "https://github.com/faqtong39/mypromotion-engine-core/blob/e7f3c077371a9b9ecea53ca171a607765b322215/README.en.md",
+    "source_sha256": "4181dcd8e47ee792fdddc2715811cab707c3510844c693c6f3910476c0ff9a46",
+    "status": "locally_reviewer_attested",
+    "unmapped_clause_ids": [
+      "PROMO2-ITEM-LIMIT",
+      "PROMO2-NONNEGATIVE",
+      "PROMO2-PAID-LIMIT",
+      "PROMO2-REMAINING-LIMIT",
+      "PROMO2-STATE-UPDATE"
+    ]
+  }
+}

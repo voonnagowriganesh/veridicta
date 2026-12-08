@@ -2,6 +2,8 @@
 
 Stage status: `IN_PROGRESS`. Phase 0 is published; Phase 1 research and scope records are prepared. Product setup documentation remains for Phase 2.
 
+2026-12-08 `DEV-010`: [Source review](../../docs/research/PROMO002_SOURCE_REVIEW_2026-12-08.md), [actual source/Git binding and failed attempts](../../docs/research/PROMO002_SOURCE_GIT_BINDING_2026-12-08.md), [public-safe scope JSON](../evidence-pack/real-world/promo002-source-git-scope.json), task/status/lifecycle records and model/usage logs were updated. These are local changes pending publication authorization; the prior public release and its setup guide remain the working floor.
+
 The [2026-12-07 source-link record](../../docs/research/SOURCE_LINK_INTEGRATION_2026-12-07.md) documents the command, test results, clean Windows bundle smoke and its local attestation limits. It keeps source/contract handoff separate from automatic semantic approval and public release.
 
 The [public release record](../../docs/research/PUBLIC_RELEASE_2026-12-07.md), [release notes](../../docs/RELEASE_NOTES_0.1.0rc1.md) and [quickstart](../../docs/RELEASE_QUICKSTART.md) now document the actual Windows prerelease, digest, clean unauthenticated download and execution limits. Official competition submission remains open.

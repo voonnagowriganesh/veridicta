@@ -141,6 +141,12 @@ def main(argv=None):
     refund_fix.add_argument("--json", type=Path)
     refund_fix.add_argument("--html", type=Path, help="write an escaped offline reviewer view")
     refund_fix.add_argument("--source-link", type=Path, help="optional locally attested requirement link report")
+    refund_fix.add_argument("--git-repo", type=Path, help="isolated Git repository containing exact executed source bytes")
+    refund_fix.add_argument("--git-base", help="baseline source commit")
+    refund_fix.add_argument("--git-candidate", help="seeded derivative source commit")
+    refund_fix.add_argument("--git-fixed", help="restored original source commit")
+    refund_fix.add_argument("--git-source-path", default="promotion_engine/refund.py",
+                            help="relative executed source path in all three commits")
     args = parser.parse_args(argv)
     try:
         if args.command == "dashboard":
@@ -223,6 +229,14 @@ def main(argv=None):
                     {side: digest for side, (_, digest) in zip(("baseline", "candidate", "fixed"), raw_files)},
                     fixture_hash,
                 )
+            git_values = (args.git_repo, args.git_base, args.git_candidate, args.git_fixed)
+            if any(git_values):
+                if not all(git_values):
+                    raise ValueError("all three Git refs and the repository root are required")
+                from .refund_evidence import attach_refund_git_scope
+                attach_refund_git_scope(report, args.git_repo,
+                                        {"baseline": args.git_base, "candidate": args.git_candidate,
+                                         "fixed": args.git_fixed}, args.git_source_path)
             report["replay_args"] = ["assess-refund-sequence-fix", str(args.contract),
                                      str(args.baseline), str(args.candidate), str(args.fixed)]
             if any(run_paths):
@@ -236,6 +250,12 @@ def main(argv=None):
                                                "--input-fixtures", str(args.input_fixtures)])
             if args.source_link:
                 report["replay_args"].extend(["--source-link", str(args.source_link)])
+            if any(git_values):
+                report["replay_args"].extend(["--git-repo", str(args.git_repo),
+                                              "--git-base", args.git_base,
+                                              "--git-candidate", args.git_candidate,
+                                              "--git-fixed", args.git_fixed,
+                                              "--git-source-path", args.git_source_path])
             if args.json:
                 args.json.write_text(json.dumps(report, sort_keys=True, indent=2) + "\n", encoding="utf-8")
             if args.html:

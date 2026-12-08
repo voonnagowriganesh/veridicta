@@ -2,9 +2,67 @@
 
 from decimal import Decimal, InvalidOperation
 import hashlib
+from pathlib import Path
+import subprocess
+
+from .change import inspect_git
 
 
 SIDES = ("baseline", "candidate", "fixed")
+
+
+def attach_refund_git_scope(report, repo_root, refs, source_path):
+    """Bind checked Docker source bytes to isolated Git commits, without executing them."""
+    if report.get("execution_evidence_mode") != "restricted_docker_run_raw_mapping_checked":
+        raise ValueError("checked execution evidence is required for Git source binding")
+    if not isinstance(source_path, str) or not source_path or Path(source_path).is_absolute() or \
+            ".." in Path(source_path).parts or "\\" in source_path or ":" in source_path:
+        raise ValueError("Git source path must be a relative POSIX path")
+    if not isinstance(refs, dict) or set(refs) != set(SIDES):
+        raise ValueError("baseline, candidate and fixed Git refs are required")
+    root = Path(repo_root).resolve()
+    original = inspect_git(root, refs["baseline"], refs["candidate"], [], [])
+    correction = inspect_git(root, refs["candidate"], refs["fixed"], [], [])
+    if original["dirty"] or correction["dirty"]:
+        raise ValueError("Git source-binding repository must be clean")
+    commits = {"baseline": original["base_commit"],
+               "candidate": original["candidate_commit"],
+               "fixed": correction["candidate_commit"]}
+    if len(set(commits.values())) != 3:
+        raise ValueError("Git source binding requires three distinct commits")
+    locations = {}
+    for side, commit in commits.items():
+        result = subprocess.run(["git", "-C", str(root), "show", f"{commit}:{source_path}"],
+                                capture_output=True, timeout=10)
+        if result.returncode or hashlib.sha256(result.stdout).hexdigest() != \
+                report["execution_provenance"][side]["source_sha256"]:
+            raise ValueError(f"{side} Git blob does not match executed source hash")
+        lines = result.stdout.decode("utf-8").splitlines()
+        markers = {"refund_function": "def calculate_refund(",
+                   "remaining_balance": "remaining = total_paid - refunded_total",
+                   "cap_condition": "if refund_amount > remaining:" if side != "candidate" else
+                                    "if refund_amount > total_paid:",
+                   "cumulative_update": '"refunded_total": str((refunded_total + refund_amount).quantize'}
+        found = {name: [number for number, line in enumerate(lines, 1) if marker in line]
+                 for name, marker in markers.items()}
+        if any(len(numbers) != 1 for numbers in found.values()):
+            raise ValueError(f"{side} source lacks a unique reviewed refund code location")
+        locations[side] = {name: numbers[0] for name, numbers in found.items()}
+    paths = {row["path"] for row in original["changes"]}
+    if paths != {source_path} or {row["path"] for row in correction["changes"]} != {source_path}:
+        raise ValueError("Git comparison changes paths outside the executed refund source")
+    report["git_source_scope"] = {
+        "mode": "post_execution_source_hash_binding",
+        "commits": commits, "source_path": source_path,
+        "executed_source_hashes_match_git_blobs": True,
+        "code_locations": locations,
+        "policy_to_code_mapping_status": "unattested_candidate_path",
+        "baseline_to_candidate": original["changes"],
+        "candidate_to_restored": correction["changes"],
+        "limitation": "Commits were created in an isolated copy after the Docker runs. Matching source bytes "
+                      "link those runs to Git blobs; Git commits were not themselves executed. "
+                      "No human policy-to-code mapping is implied."}
+    return report
 
 
 def _cents(value):

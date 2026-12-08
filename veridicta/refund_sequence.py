@@ -149,6 +149,7 @@ def verify_refund_sequence(contract, cases):
     return {"schema_version": 1, "kind": "refund_sequence_passport",
             "mode": "recorded_observation_verification", "contract_id": contract["id"],
             "contract_version": contract["version"], "contract_approval": contract["approval"],
+            "contract_sources": contract["sources"],
             "clauses": contract["clauses"], "coverage": coverage, "cases": results, "counts": counts,
             "limitations": ["Observation producer is not authenticated by this verifier.",
                             "Distinct single-quantity sequential scope only; concurrency and persistence excluded.",
@@ -187,6 +188,7 @@ def assess_refund_fix(contract, baseline, candidate, fixed):
     return {"schema_version": 1, "kind": "refund_sequence_change_passport",
             "mode": "recorded_three_way_comparison", "contract_id": contract["id"],
             "contract_version": contract["version"], "contract_approval": contract["approval"],
+            "contract_sources": contract["sources"],
             "baseline": reports[0], "candidate": reports[1], "fixed": reports[2],
             "comparisons": comparisons,
             "fix_check": "passed_recorded_controls" if all(row["classification"] in

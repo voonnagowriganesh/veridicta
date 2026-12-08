@@ -1,5 +1,7 @@
 # Evidence index
 
+The December 8 [PROMO-002 source/Git binding](../docs/research/PROMO002_SOURCE_GIT_BINDING_2026-12-08.md) and [public-safe scope JSON](evidence-pack/real-world/promo002-source-git-scope.json) connect a developer-reviewed limited README context mapping to checked prior Docker observations and exact isolated Git source bytes. The local full product suite passed 59/59; research 9/9. Post-execution Git commits are source-byte bindings, not claims that commits were executed. This work remains local/uncommitted until separately approved for publication.
+
 Developer-approved [public Windows prerelease v0.1.0rc1](https://github.com/voonnagowriganesh/veridicta/releases/tag/v0.1.0rc1) and [unauthenticated fresh-download validation](../docs/research/PUBLIC_RELEASE_2026-12-07.md) now satisfy the supplied-form runnable-release/setup gates `CMP-014`/`CMP-015` for the bounded Windows candidate. The ZIP digest matches the local build and GitHub asset; clean no-pip execution passed. This is a release, not a competition submission.
 
 Status: `IN_PROGRESS`; Phase 1 and the reviewer-approved PROMO-002 plus bounded intake source/evidence checkpoint `a8cef7c` are published on `docs/project-foundation`. The [judge-facing evidence-pack entry](evidence-pack/README.md) is the navigation start. Evidence entries point to public-safe artifacts and observed validation. A template is not evidence of task completion. Associate task IDs, [official requirement IDs](COMPLIANCE_MATRIX.md), commits/PRs when they exist, and human approval status.
@@ -12,7 +14,7 @@ The [Windows CI record](../docs/research/WINDOWS_CI_2026-12-07.md) defines pinne
 
 The [offline dashboard increment](../docs/research/OFFLINE_DASHBOARD_2026-12-07.md) indexes one approved-policy and one synthetic paired Passport locally: 2 reports, 12 cases, 6 finding/review classifications. It presents recorded verdicts without running or recomputing them; broader reviewer acceptance remains open.
 
-The later [generic Git source-link integration](../docs/research/SOURCE_LINK_INTEGRATION_2026-12-07.md) passed 58 product and 9 research tests locally. Latest local ZIP hash: `7357234466c282729720f118491e11371bdc5854a3a07aa752d680b76214c48b`; no public release is claimed.
+The earlier [generic Git source-link integration](../docs/research/SOURCE_LINK_INTEGRATION_2026-12-07.md) passed 58 product and 9 research tests locally. Its ZIP hash `7357234466c282729720f118491e11371bdc5854a3a07aa752d680b76214c48b` later became the published `v0.1.0rc1` asset. The December 8 local increment is separate and not released.
 
 | Task / stage | Objective | Artifact and evidence | Validation result | Commit / PR | Approval |
 | --- | --- | --- | --- | --- | --- |
@@ -50,7 +52,7 @@ The later [generic Git source-link integration](../docs/research/SOURCE_LINK_INT
 | Test | [04-TEST](lifecycle/04-TEST.md) | IN_PROGRESS; product integration and research tests |
 | Review | [05-REVIEW](lifecycle/05-REVIEW.md) | IN_PROGRESS |
 | Document | [06-DOCUMENT](lifecycle/06-DOCUMENT.md) | IN_PROGRESS |
-| Ship | [07-SHIP](lifecycle/07-SHIP.md) | IN_PROGRESS; local zipapp candidate only, no publication |
+| Ship | [07-SHIP](lifecycle/07-SHIP.md) | IN_PROGRESS; public Windows `v0.1.0rc1` prerelease and fresh download passed; competition submission open |
 | Automate | [08-AUTOMATE](lifecycle/08-AUTOMATE.md) | IN_PROGRESS; repeatable local tests and evidence scripts |
 
 Stage status reflects substantive lifecycle work, not merely a created file. Keep source data, commands, findings, and limitations reproducible without publishing personal paths or secrets.

@@ -1,0 +1,14 @@
+[
+  {
+    "clause_id": "PROMO2-REFUND-FORMULA",
+    "span_id": "span-70",
+    "reviewer": "developer approval 2026-12-08",
+    "reason": "Related public context: per-SKU refund allocation is documented. The exact sequential formula remains a developer-approved interpretation, not a README-derived rule."
+  },
+  {
+    "clause_id": "PROMO2-REFUND-FORMULA",
+    "span_id": "span-141",
+    "reviewer": "developer approval 2026-12-08",
+    "reason": "Related public context: refunds read the original per-SKU allocation trace. This does not establish the remaining-balance cap or cumulative update."
+  }
+]

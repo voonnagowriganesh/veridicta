@@ -1,5 +1,11 @@
 # Conditional Option B implementation review — 2026-12-06
 
+## 2026-12-08 source/Git integration update
+
+The developer approved two pinned README spans as **related context** to the already approved PROMO-002 formula; exact sequential semantics still come from the explicit developer-approved interpretation. The [joined product record](PROMO002_SOURCE_GIT_BINDING_2026-12-08.md) attaches that link to checked restricted Docker observations and a byte-exact isolated Git baseline/seed/restoration source history. All three executed source hashes matched corresponding Git blobs. The commits were created after execution and were not themselves executed. Product tests 59/59 and research tests 9/9 passed locally. The [public-safe scope summary](../../competition/evidence-pack/real-world/promo002-source-git-scope.json) preserves the 4/2/1 scenario classification and five README-unmapped clauses.
+
+This closes a bounded genuine source-context and Git source identity handoff. The developer reviewed and approved the corrected joined explanation; any stronger clause-to-code assertion remains unconfirmed. It does not close model-assisted drafting, external MCP-client interoperability, broader adversarial generation or final submission. The Windows `v0.1.0rc1` release floor remains public. The older December 7 and December 6 matrices below are dated snapshots. After December 8, 16 calendar days remain to the product target and 19 to the internal deadline; official cutoff time/zone remain `UNKNOWN`.
+
 ## 2026-12-07 release and integration update
 
 The developer-approved [public Windows prerelease](https://github.com/voonnagowriganesh/veridicta/releases/tag/v0.1.0rc1), [fresh-download result](PUBLIC_RELEASE_2026-12-07.md) and two successful hosted Windows runs close the previous release/CI gates for the bounded Windows candidate. The original table below is the December 6 snapshot; current capability status is:

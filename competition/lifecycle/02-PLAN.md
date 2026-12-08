@@ -2,6 +2,8 @@
 
 **RES-003.** Conditional B and the Option A floor were approved by the developer. See [feasibility gates, effort and dependencies](../../docs/research/OPTION_B_FEASIBILITY.md). Architecture remains open.
 
+2026-12-08 plan checkpoint: preserve the public Windows `v0.1.0rc1` release floor, complete the genuine policy/source/Git/behavior Passport handoff, then seek human review of the policy-to-code association and joined report. The [source/Git increment](../../docs/research/PROMO002_SOURCE_GIT_BINDING_2026-12-08.md) completes byte-level scope checks but cannot authenticate producer identity or prove that post-execution Git commits were run. Sixteen calendar days remain after today to the December 24 product target and 19 to the December 27 internal deadline; official cutoff time/zone `UNKNOWN`.
+
 Stage status: `IN_PROGRESS`. This records Phase 0 planning and initial Phase 1 feasibility planning.
 
 Organizer mapping: `CMP-003`, `CMP-004`, and `CMP-010`. The developer confirmed attendance on 2026-11-28 and the [internal roadmap](../../docs/ROADMAP.md); official cutoff time/zone remain unknown. Product architecture and MVP plan await feasibility evidence and a scope decision.

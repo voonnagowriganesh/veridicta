@@ -1,12 +1,14 @@
 # Project state
 
-Updated: 2026-12-07 (Asia/Calcutta). Source of truth for resuming after a context reset.
+Updated: 2026-12-08 (Asia/Calcutta). Source of truth for resuming after a context reset.
 
 ## Identity and constraints
 
 Veridicta aims to provide local-first, evidence-driven business intent assurance and adversarial software verification. The target is a practical 28-day solo-developer, free and open-source MVP that can run on ordinary hardware, starting with the available Windows laptop. Avoid mandatory paid inference, proprietary inputs, exposed secrets, and unsupported claims. The existing license is Apache 2.0.
 
 ## Current status
+
+- **2026-12-08 local source/Git integration, not published:** The developer approved two pinned README spans as **related context only** for the already approved PROMO-002 formula and reviewed the corrected joined Passport explanation. The product now attaches a read-only, byte-checked isolated Git source history to prior restricted Docker evidence and the source-link report. Three exact executed source hashes matched baseline/seeded/restored Git blobs; 7 scenarios remain 4 clean, 2 affected by one seeded defect, 1 invalid initial. The commits were made after execution and were not themselves executed; policy-to-code mapping remains unconfirmed. The local full product suite passed **59/59**, research suite **9/9**; no new release, commit, push or competition submission is claimed. [Combined record](docs/research/PROMO002_SOURCE_GIT_BINDING_2026-12-08.md), [public-safe summary](competition/evidence-pack/real-world/promo002-source-git-scope.json). After today, **16 calendar days** remain to the December 24 product target and **19** to the December 27 internal deadline; official cutoff time/zone `UNKNOWN`.
 
 - **2026-12-07 public Windows prerelease:** After explicit developer approval, [v0.1.0rc1](https://github.com/voonnagowriganesh/veridicta/releases/tag/v0.1.0rc1) was published at 2026-12-07 04:44:39 UTC from commit `f91702a0240c4414d5002bcb2e3391cdd5269f4d`. The public ZIP is 54,771 bytes with GitHub and fresh-download SHA-256 `7357234466c282729720f118491e11371bdc5854a3a07aa752d680b76214c48b`. An unauthenticated fresh download extracted into a new no-pip Python 3.11.8 environment and ran version/review/expected violation/dashboard with exits 0/0/1/0; all bundled hashes matched and both HTML outputs parsed. [Release evidence](docs/research/PUBLIC_RELEASE_2026-12-07.md) closes the Windows `CMP-014`/`CMP-015` gates against the developer-supplied form. Competition submission, organizer cutoff confirmation, broader Option B features and final reviewer acceptance remain open.
 
