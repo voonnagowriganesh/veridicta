@@ -47,6 +47,14 @@ def render_refund_html(report):
                       "<tr><th>Clause</th><th>Authority</th><th>Business rule</th></tr>"
                       f"{clause_authorities}</table></details></section>")
     source_link = report.get("source_link")
+    workflow = report.get("workflow")
+    workflow_block = ""
+    if workflow:
+        workflow_block = ("<section><h2>Integrated workflow</h2>"
+                          f"<p>Mode: {safe(workflow.get('mode'))}. The workflow checked the exact source, "
+                          "the already approved contract and recorded behavior. It did not execute a target.</p>"
+                          f"<p>Completed checks: {safe(workflow.get('stages'))}</p>"
+                          f"<details><summary>Workflow artifact hashes</summary><pre>{safe(workflow)}</pre></details></section>")
     if source_link:
         link_rows = "".join(
             f"<tr><td>{safe(row.get('clause_id'))}</td><td>{safe(row.get('span_id'))} "
@@ -80,7 +88,7 @@ def render_refund_html(report):
              f"<strong>execution evidence:</strong> {safe(evidence_mode)}.</p>"
              f"<p>{safe(verification_explanation)} {safe(evidence_explanation)}</p>"
              f"<p><strong>Human review required:</strong> {safe(review_reason)}</p>{approval_html}"
-             f"{source_html}</section>")
+             f"{source_html}</section>{workflow_block}")
     replay = report.get("replay_args", [])
     is_bundle = any("examples" in str(arg) for arg in replay)
     launcher = ["python", "-I", "-B", ".\\veridicta-0.1.0rc1.pyz"] if is_bundle else ["python", "-B", "-m", "veridicta"]
@@ -263,6 +271,14 @@ def render_refund_html(report):
 
 
 def render_html(report):
+    workflow = report.get("workflow")
+    workflow_block = ""
+    if workflow:
+        workflow_block = ("<section><h2>Integrated workflow</h2>"
+                          f"<p>Mode: {safe(workflow.get('mode'))}. The workflow checked the exact source, "
+                          "the already approved contract and recorded behavior. It did not execute a target.</p>"
+                          f"<p>Completed checks: {safe(workflow.get('stages'))}</p>"
+                          f"<details><summary>Workflow artifact hashes</summary><pre>{safe(workflow)}</pre></details></section>")
     source_link = report.get("source_link")
     if source_link:
         link_rows = "".join(
@@ -322,11 +338,13 @@ th{{background:#e8f1f7}}code{{overflow-wrap:anywhere}}.warn{{background:#fff1d6}
 <p>See the mode and limits below before interpreting this evidence.</p></section>
 <section><h2>Changed paths and requirement links</h2><table><tr><th>Git status</th><th>Path</th><th>Mapping</th><th>Requirement or suggestion</th></tr>{changes}</table></section>
 {source_block}
+{workflow_block}
 <section><h2>Paired cases</h2><p>{counts}</p><table><tr><th>Case</th><th>Verdict</th><th>Candidate clause</th><th>Source</th><th>Baseline expected/observed</th><th>Candidate expected</th><th>Candidate observed</th></tr>{cases}</table></section>
 <section><h2>Evidence identity</h2><ul>{provenance}</ul></section>
 <section><h2>Limits</h2><ul>{limits}</ul></section></html>""".format(
         change=safe(report["change_id"]), mode=safe(report["mode"]), flags=safe(report["risk_flags"]),
-        dirty=safe(report["git"]["dirty"]), changes=changes, source_block=source_block, cases=cases,
+        dirty=safe(report["git"]["dirty"]), changes=changes, source_block=source_block,
+        workflow_block=workflow_block, cases=cases,
         counts=safe(report["counts"]), provenance=provenance,
         limits="".join(f"<li>{safe(value)}</li>" for value in report["limitations"]),
     )

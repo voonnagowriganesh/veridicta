@@ -136,6 +136,16 @@ python -B -m veridicta verify-refund-sequence experiments/real_world/promotion_r
 
 The three-way check exits 0 after finding two seeded regressions resolved by the correction; the single-case replay intentionally exits 1. [Actual restricted Docker execution, source hashes, replay and limits](docs/research/PROMO002_PRODUCT_VALIDATION_2026-12-06.md) are documented separately. The seeded change is a local derivative of public upstream code, not an upstream historical defect. The product CLI reads observations only; Docker execution requires a separate reviewed local command.
 
+## Join requirement evidence in a recorded workflow
+
+`workflow` joins exact source text, its deterministic intake draft, an already approved contract, reviewer-authored clause/span mappings and existing verification evidence. It supports the `refund_sequence_recorded` and `paired_git_recorded` manifest modes. The result is a Software Change Passport, with optional offline HTML:
+
+```powershell
+python -B -m veridicta workflow workflow.json --workspace . --json passport.json --html review.html
+```
+
+All manifest artifacts must be relative to the selected workspace and remain within its resolved directory. The contract must already be approved; this command does not draft or approve policy. Both workflow modes consume recorded observations and do not execute the target implementation. See the [workflow checkpoint](docs/research/PRODUCT_WORKFLOW_2026-12-10.md) for the supported fields, reproduction results and limits. Direct target execution remains a separate explicitly trusted workflow.
+
 ## Build and check a release candidate
 
 ```sh

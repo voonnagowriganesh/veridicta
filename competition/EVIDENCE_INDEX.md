@@ -1,5 +1,15 @@
 # Evidence index
 
+The current [2026-12-10 workflow/lifecycle checkpoint](../docs/research/PRODUCT_WORKFLOW_2026-12-10.md) records two generalized source-to-recorded-verification modes, product capability status, 67 product and 9 research tests, clean Windows bundle checks and remaining release/competition work. Local-only changes are not published. The developer approved the dashboard case-level scope; its independent-verification limitation is explicit.
+
+The [December 10 competition source follow-up](REQUIREMENTS_AUDIT_2026-12-06.md#2026-12-10-public-source-follow-up) records the official GfG “Build with Codex” post and the separate, date-incompatible OpenAI Build Week rules without conflating them. Exact workshop deadline and live form requirements remain unresolved.
+
+The developer-found dashboard filtering defect and [case-level correction](../docs/research/DASHBOARD_CASE_REVIEW_2026-12-08.md) are recorded with 5 clean/6 finding-or-review/1 invalid cases, browser interaction checks, and the developer's December 9 approval of this scope. The dashboard remains a recorded-classification index, not a verifier.
+
+The [December 8 submission readiness audit](../docs/research/SUBMISSION_READINESS_2026-12-08.md) and [public-safe form draft](SUBMISSION_DRAFT_2026-12-08.md) reconcile 18 mandatory/4 encouraged criteria, two successful hosted runs, the preserved runnable release and remaining private/organizer gates. No form submission is claimed. These audit files are local/uncommitted.
+
+The December 8 [independent local MCP wire-client check](../docs/research/MCP_WIRE_CLIENT_2026-12-08.md) exercised the product stdio server with a separate standard-library client: five tools, one recorded discrepancy, traversal/runner rejection. It is a local unpublished experiment and does not establish every third-party client's interoperability.
+
 The December 8 [PROMO-002 source/Git binding](../docs/research/PROMO002_SOURCE_GIT_BINDING_2026-12-08.md) and [public-safe scope JSON](evidence-pack/real-world/promo002-source-git-scope.json) connect a developer-reviewed limited README context mapping to checked prior Docker observations and exact isolated Git source bytes. The local full product suite passed 59/59; research 9/9. Post-execution Git commits are source-byte bindings, not claims that commits were executed. The developer-approved source/evidence commit `fa9ba57` was pushed; ignored raw/local artifacts were not.
 
 Developer-approved [public Windows prerelease v0.1.0rc1](https://github.com/voonnagowriganesh/veridicta/releases/tag/v0.1.0rc1) and [unauthenticated fresh-download validation](../docs/research/PUBLIC_RELEASE_2026-12-07.md) now satisfy the supplied-form runnable-release/setup gates `CMP-014`/`CMP-015` for the bounded Windows candidate. The ZIP digest matches the local build and GitHub asset; clean no-pip execution passed. This is a release, not a competition submission.

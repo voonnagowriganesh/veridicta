@@ -1,6 +1,12 @@
 # 06 — Document
 
+The developer approved the corrected dashboard scope on December 9. The [December 10 workflow/lifecycle checkpoint](../../docs/research/PRODUCT_WORKFLOW_2026-12-10.md) documents CLI modes, exact identity expectations, limitations, product status matrix, actual tests, local bundle hash, reproduction and deadline critical path. `PROJECT_STATE.md`, `docs/TASKS.md`, the Option B matrix, lifecycle records and competition logs were updated. Generated Passport and ZIP artifacts remain ignored; no publication is claimed.
+
 Stage status: `IN_PROGRESS`. Phase 0 is published; Phase 1 research and scope records are prepared. Product setup documentation remains for Phase 2.
+
+The [December 8 case-level dashboard record](../../docs/research/DASHBOARD_CASE_REVIEW_2026-12-08.md) documents the reviewer-found defect, new classification/count semantics, optional report-link syntax, pinned browser-test dependency, actual browser/suite results and remaining recorded-evidence limit. The corrected local HTML is ignored and not yet part of a public release.
+
+The 2026-12-08 [public-safe submission draft](../SUBMISSION_DRAFT_2026-12-08.md) and [readiness audit](../../docs/research/SUBMISSION_READINESS_2026-12-08.md) prepare project, evidence-pack and release links without private form fields. They separate the working branch from the older release tag and leave final submission approval/receipt open.
 
 2026-12-08 `DEV-010`: [Source review](../../docs/research/PROMO002_SOURCE_REVIEW_2026-12-08.md), [actual source/Git binding and failed attempts](../../docs/research/PROMO002_SOURCE_GIT_BINDING_2026-12-08.md), [public-safe scope JSON](../evidence-pack/real-world/promo002-source-git-scope.json), task/status/lifecycle records and model/usage logs were updated. These are local changes pending publication authorization; the prior public release and its setup guide remain the working floor.
 

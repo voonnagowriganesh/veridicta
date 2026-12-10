@@ -49,6 +49,20 @@ def main(argv=None):
     intake.add_argument("source", type=Path, help="UTF-8 text or Markdown source")
     intake.add_argument("--locator", required=True, help="human-readable source reference")
     intake.add_argument("--json", type=Path, help="write the unapproved draft JSON")
+    ai_draft = commands.add_parser("draft-requirements", help="optional local-model suggestions, never contract approval")
+    ai_draft.add_argument("source", type=Path)
+    ai_draft.add_argument("draft", type=Path)
+    ai_draft.add_argument("--span", action="append", required=True, help="exact intake span ID; repeat up to eight")
+    ai_draft.add_argument("--runtime", type=Path, required=True, help="reviewed local llama.cpp executable")
+    ai_draft.add_argument("--model", type=Path, required=True, help="local GGUF model")
+    ai_draft.add_argument("--trust-local-model-runtime", action="store_true", required=True,
+                          help="explicitly allow local model executable with current-user permissions")
+    ai_draft.add_argument("--json", type=Path, required=True, help="new nonexecutable suggestion report")
+    workflow = commands.add_parser("workflow", help="join exact source, approved contract and recorded verification")
+    workflow.add_argument("manifest", type=Path, help="versioned workflow manifest")
+    workflow.add_argument("--workspace", type=Path, required=True, help="selected artifact and Git root")
+    workflow.add_argument("--json", type=Path, required=True, help="new integrated Passport")
+    workflow.add_argument("--html", type=Path, help="new offline reviewer report")
     linked = commands.add_parser("link-requirements", help="attest exact source spans to approved contract clauses")
     linked.add_argument("source", type=Path)
     linked.add_argument("draft", type=Path)
@@ -58,6 +72,9 @@ def main(argv=None):
     dashboard = commands.add_parser("dashboard", help="index existing Passports in an offline HTML view")
     dashboard.add_argument("reports", type=Path, nargs="+", help="local Passport JSON files")
     dashboard.add_argument("--html", type=Path, required=True, help="new self-contained HTML output")
+    dashboard.add_argument("--detail", nargs=2, action="append", type=Path, default=[],
+                           metavar=("PASSPORT_JSON", "REVIEW_HTML"),
+                           help="optional existing detailed HTML report for a selected Passport")
     validate = commands.add_parser("validate", help="check a versioned contract and its attestation")
     validate.add_argument("contract", type=Path)
     recorded = commands.add_parser("verify", help="compare recorded JSON observations locally")
@@ -149,17 +166,52 @@ def main(argv=None):
                             help="relative executed source path in all three commits")
     args = parser.parse_args(argv)
     try:
+        if args.command == "workflow":
+            from .workflow import run_workflow
+            if args.json.exists() or (args.html is not None and
+                    (args.html.exists() or args.html.resolve() == args.json.resolve())):
+                raise ValueError("workflow outputs must be new and distinct")
+            report = run_workflow(args.manifest, args.workspace)
+            if args.html:
+                from .passport import render_html, render_refund_html
+                renderer = render_refund_html if report["kind"] == "refund_sequence_change_passport" else render_html
+                args.html.write_text(renderer(report), encoding="utf-8")
+            args.json.write_text(json.dumps(report, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+            print(json.dumps({"kind": report["kind"], "mode": report["workflow"]["mode"],
+                              "source_links": len(report["source_link"]["links"]),
+                              "unmapped_clauses": len(report["source_link"]["unmapped_clause_ids"]),
+                              "cases": len(report.get("comparisons", report.get("cases", [])))}, sort_keys=True))
+            return int(report["fix_check"] != "passed_recorded_controls") if \
+                report["kind"] == "refund_sequence_change_passport" else int(bool(report["risk_flags"]))
         if args.command == "dashboard":
             from .dashboard import MAX_REPORT_BYTES, MAX_REPORTS, render_dashboard, summarize
+            from os.path import relpath
+            from urllib.parse import quote
             if len(args.reports) > MAX_REPORTS or args.html.exists() or \
                     args.html.resolve() in {path.resolve() for path in args.reports}:
                 raise ValueError("choose 1–24 reports and a new HTML output path")
+            selected_reports = {path.resolve() for path in args.reports}
+            details = {}
+            for source, review in args.detail:
+                if source.resolve() not in selected_reports or source.resolve() in details or \
+                        review.suffix.lower() != ".html" or not review.is_file() or \
+                        review.stat().st_size > MAX_REPORT_BYTES:
+                    raise ValueError("detail mapping must select one input Passport and an existing HTML file")
+                details[source.resolve()] = review
+            def local_link(path):
+                try:
+                    return quote(relpath(path.resolve(), args.html.parent.resolve()).replace("\\", "/"),
+                                 safe="/._-")
+                except ValueError:
+                    return None
             summaries = []
             for path in args.reports:
                 if path.stat().st_size > MAX_REPORT_BYTES:
                     raise ValueError("Passport exceeds the 1 MB dashboard limit")
                 report, _ = read_json(path)
-                summaries.append(summarize(path.name, report))
+                detailed = details.get(path.resolve(), path.with_suffix(".html"))
+                summaries.append(summarize(path.name, report, local_link(path),
+                                           local_link(detailed) if detailed.is_file() else None))
             args.html.write_text(render_dashboard(summaries), encoding="utf-8")
             print(json.dumps({"passports": len(summaries), "cases": sum(len(x["cases"]) for x in summaries),
                               "finding_or_review_cases": sum(x["findings"] for x in summaries)}, sort_keys=True))
@@ -188,6 +240,21 @@ def main(argv=None):
                 args.json.write_text(json.dumps(report, sort_keys=True, indent=2) + "\n", encoding="utf-8")
             print(json.dumps(report, sort_keys=True))
             return 0
+        if args.command == "draft-requirements":
+            from .local_ai import suggest
+            if args.draft.stat().st_size > 1_000_000 or args.json.exists() or \
+                    args.json.resolve() in {path.resolve() for path in
+                                            (args.source, args.draft, args.runtime, args.model)}:
+                raise ValueError("select a bounded draft and a new distinct output path")
+            draft, _ = read_json(args.draft)
+            report = suggest(args.source.read_bytes(), draft, args.span, args.runtime, args.model,
+                             args.trust_local_model_runtime)
+            args.json.write_text(json.dumps(report, sort_keys=True, indent=2, ensure_ascii=False) + "\n",
+                                 encoding="utf-8")
+            print(json.dumps({key: report[key] for key in
+                              ("status", "source_sha256", "duration_seconds", "runtime_sha256", "model_sha256")},
+                             sort_keys=True))
+            return int(report["status"] != "unapproved_nonexecutable_model_suggestions")
         if args.command == "assess-refund-sequence-fix":
             from .refund_sequence import assess_refund_fix
             contract, contract_hash = read_json(args.contract)

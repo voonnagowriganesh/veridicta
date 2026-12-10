@@ -1,6 +1,10 @@
 # 07 — Ship
 
+2026-12-10 fresh local Windows candidate (not released): after integrating the generalized workflow and fixing Passport rendering, the product suite passed 67/67 and research suite 9/9. Two builds of current source produced identical 64,448-byte ZIPs with SHA-256 `26319d2c9c644b3ce89abaedcf1e401aaaa2c22cbbeb97bd42d8d3dfb11a575a`. Extracted artifact member hashes matched; no-pip Python `-I` ran version and recorded PROMO-002 review (exit 0), parsed reviewer HTML, and reproduced the expected one-cent violation (exit 1). A bounded scan found no configured local profile marker. This is a local ignored artifact, not a release or fresh download from GitHub; formal privacy/dependency review and user approval for publication remain.
+
 Stage status: `IN_PROGRESS`. A Windows prerelease exists; deployment and competition submission have not occurred.
+
+The 2026-12-08 [submission draft](../SUBMISSION_DRAFT_2026-12-08.md) names the public repository/working branch, evidence pack and existing runnable Windows release. [Readiness audit](../../docs/research/SUBMISSION_READINESS_2026-12-08.md) confirmed two hosted CI successes and the preserved release hash; it did not submit the form or publish a new ZIP. The default-branch decision and private form fields remain for final human review.
 
 2026-12-08: The source/Git binding increment is **local and uncommitted**. It does not alter the published `v0.1.0rc1` ZIP or the successful fresh-download result. A future updated release requires a separately reviewed build and developer publication approval. [Local validation](../../docs/research/PROMO002_SOURCE_GIT_BINDING_2026-12-08.md).
 

@@ -1,5 +1,7 @@
 # 03 — Build
 
+2026-12-10 `DEV-011`: Added `veridicta.workflow` and CLI `workflow` to bind exact source bytes, deterministic intake draft, already approved contract, locally attested span mappings, and an existing recorded-verification mode. It supports paired Git recorded evidence and three-way PROMO-002 recorded observations. A generated Passport includes workflow hashes/stages and does not claim target execution. [Acceptance, reproduction and limits](../../docs/research/PRODUCT_WORKFLOW_2026-12-10.md). Changes remain local; no commit or push.
+
 Stage status: `IN_PROGRESS`. Product CLI, paired change assessment, Passport and bounded MCP adapter have local implementations. Governance documents are recorded under Document.
 
 Organizer mapping: `CMP-002`, `CMP-006`, `CMP-007`, `CMP-010`. The [roadmap](../../docs/ROADMAP.md) targets product completion by 2026-12-24. Local runnable source is partial Build-stage evidence; versioned release requirements remain open.
@@ -61,3 +63,5 @@ The next bounded Option B increment added [source intake](../../veridicta/intake
 On 2026-12-07, `DEV-008` added the [source-link module](../../veridicta/source_link.py) and `link-requirements` CLI. It checks exact intake/source identity, approved contract status, clause/span IDs and locally attested reviewer reasons, then exposes unmapped clauses. An optional matching report can enter the PROMO-002 Passport. The [validation record](../../docs/research/SOURCE_LINK_INTEGRATION_2026-12-07.md) distinguishes this bounded integration from automatic drafting or semantic proof. Published in `fff7b13`; PR none.
 
 `DEV-009` added a [bounded offline dashboard](../../veridicta/dashboard.py) that indexes existing product Passport classifications with local search and filters. It uses strict JSON input, file/count limits and HTML escaping; it does not re-evaluate contracts. [Local two-domain result](../../docs/research/OFFLINE_DASHBOARD_2026-12-07.md). Published in `fff7b13`; PR none.
+
+After developer review on December 8, `DEV-009` changed the reusable dashboard to filter/search individual case rows while grouping by Passport; added semantic classification labels, separate invalid-state counts, active result/empty-state UI and generic optional full-report links. [Local correction](../../docs/research/DASHBOARD_CASE_REVIEW_2026-12-08.md) remains uncommitted and does not alter the verification engine or published release.

@@ -2,6 +2,10 @@
 
 Stage status: `IN_PROGRESS`. Status describes recorded project work, not the existence of this file.
 
+2026-12-10 cross-check: current requirements, approved Option B scope, deadline and acceptance limits are summarized in the [product workflow checkpoint](../../docs/research/PRODUCT_WORKFLOW_2026-12-10.md). Fourteen days remain to the product target and 17 to the internal deadline; official cutoff time/zone remain `UNKNOWN`. User-approved dashboard scope is recorded, while workflow metadata and human source mappings remain local attestations.
+
+The 2026-12-08 [submission audit](../../docs/research/SUBMISSION_READINESS_2026-12-08.md) re-counted 18 mandatory/4 encouraged rows against the developer-supplied form and kept the live cutoff/rulebook unverified. Public submission links were prepared without private identity fields. No organizer acceptance or form submission is claimed.
+
 2026-12-08 `DEV-010`: The developer approved two pinned public README spans only as **related context** for the existing PROMO-002 formula. Five precise clauses remain unmapped to the README; exact sequential semantics retain the earlier developer-approved authority. [Source review](../../docs/research/PROMO002_SOURCE_REVIEW_2026-12-08.md). No new business rule or independently documented full formula is claimed.
 
 Organizer mapping: `CMP-010` requires actual work in this stage. The supplied form asks for a problem the developer cares about; product problem validation is still pending. Phase 0 source intake and initial Phase 1 desk research are partial Understand evidence only.

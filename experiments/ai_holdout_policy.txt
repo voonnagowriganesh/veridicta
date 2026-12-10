@@ -1,0 +1,5 @@
+Refund must not exceed the amount paid.
+
+Refund promptly after review.
+
+Refund may exceed the amount paid.

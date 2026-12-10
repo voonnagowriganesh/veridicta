@@ -15,6 +15,25 @@ REFUND = ROOT / "competition/evidence-pack/real-world/promo002-change-passport.j
 
 
 class DashboardTest(unittest.TestCase):
+    def test_case_groups_keep_invalid_separate_and_escape_links(self):
+        report = {"kind": "software_change_passport", "change_id": "sample",
+                  "mode": "paired_recorded_observations", "cases": [
+                      {"id": "a", "status": "clean"},
+                      {"id": "b", "status": "approved_change"},
+                      {"id": "c", "status": "unknown_missing_observation"},
+                      {"id": "d", "status": "invalid_initial_control"}],
+                  "risk_flags": [], "limitations": []}
+        summary = summarize("sample.json", report, "../sample.json", "javascript:alert(1)")
+        self.assertEqual(summary["findings"], 2)
+        self.assertEqual(summary["invalid"], 1)
+        self.assertEqual([row["group"] for row in summary["cases"]],
+                         ["clean", "review", "review", "invalid"])
+        page = render_dashboard([summary])
+        self.assertIn("Open complete JSON Passport", page)
+        self.assertNotIn("javascript:alert", page)
+        self.assertIn("Invalid initial state", page)
+        self.assertIn("Original identifier", page)
+
     def test_refund_summary_uses_report_data(self):
         report = json.loads(REFUND.read_text(encoding="utf-8"))
         row = summarize(REFUND.name, report)
@@ -50,6 +69,16 @@ class DashboardTest(unittest.TestCase):
             self.assertEqual(json.loads(completed.stdout)["passports"], 1)
             self.assertIn("Passport dashboard", output.read_text(encoding="utf-8"))
             self.assertEqual(subprocess.run(cmd, cwd=ROOT, capture_output=True).returncode, 2)
+            detailed = Path(folder) / "complete.html"
+            detailed.write_text("<!doctype html><title>Detailed</title>", encoding="utf-8")
+            linked = Path(folder) / "linked.html"
+            with_detail = [sys.executable, "-B", "-m", "veridicta", "dashboard", str(REFUND),
+                           "--html", str(linked), "--detail", str(REFUND), str(detailed)]
+            self.assertEqual(subprocess.run(with_detail, cwd=ROOT, capture_output=True).returncode, 0)
+            self.assertIn("Open detailed HTML Passport", linked.read_text(encoding="utf-8"))
+            invalid = [*with_detail[:-1], str(Path(folder) / "missing.html")]
+            invalid[invalid.index("--html") + 1] = str(Path(folder) / "invalid.html")
+            self.assertEqual(subprocess.run(invalid, cwd=ROOT, capture_output=True).returncode, 2)
 
 
 if __name__ == "__main__":

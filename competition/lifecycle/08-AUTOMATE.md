@@ -1,6 +1,12 @@
 # 08 — Automate
 
+The December 10 local 67/9 suites and two reproducible Windows bundle builds passed after current workflow edits. The existing hosted workflow has not run against these uncommitted files. A new hosted result requires an authorized push; no commit/push approval is present for this increment.
+
 Stage status: `IN_PROGRESS`. The standard-library [build script](../../scripts/build_release.py) automates packaging. Product CLI integration tests automate clean and faulty controls, trust and approval checks, and replay. The build and tests ran locally on Windows.
+
+The 2026-12-08 [wire smoke](../../experiments/product_mcp_wire_smoke.py) automates a separate-process stdio handshake, tool inventory, recorded verification and denied traversal/execution-tool checks without using an MCP client SDK. It ran locally with exit 0; this optional experiment is not yet in hosted CI. [Result](../../docs/research/MCP_WIRE_CLIENT_2026-12-08.md).
+
+The local [Playwright Edge smoke](../../experiments/dashboard_browser_smoke.py) now automates case-level dashboard behavior, responsive layout, malformed-input rejection and browser HTML-escaping checks. It ran with pinned optional test dependencies outside the product package and exited 0. [Measured result](../../docs/research/DASHBOARD_CASE_REVIEW_2026-12-08.md). It is not in the published Windows CI workflow yet.
 
 2026-12-08 `DEV-010`: The [source-only history builder](../../experiments/real_world/build_promo002_git_scope.py) and [public-safe summary exporter](../../experiments/real_world/publish_promo002_source_scope.py) reproduce local byte binding and bounded evidence publication without code execution. Product tests cover exact blob match, altered candidate hash, path traversal and dirty Git rejection; 59/59 product and 9/9 research tests passed. The prior hosted Windows CI applies to the published commit, not this uncommitted increment. [Evidence](../../docs/research/PROMO002_SOURCE_GIT_BINDING_2026-12-08.md).
 

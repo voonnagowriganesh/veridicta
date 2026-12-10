@@ -1,5 +1,9 @@
 # Competition requirements cross-check — 2026-12-06
 
+## 2026-12-10 public-source follow-up
+
+The official [GeeksforGeeks public organization page](https://www.linkedin.com/company/geeksforgeeks-learn-to-code/) currently confirms an OpenAI × GeeksforGeeks “Build with Codex” promotion and the ₹6,00,000 top-three prize pool. Its public post only says registrations are closing soon; it does not resolve the one-month window or actual submission cutoff. The form URL remains inaccessible to the web reader. The public [OpenAI Build Week rules](https://openai.devpost.com/rules) are for a July 2026 event and state additional GPT-5.6, public demo video and `/feedback` ID requirements. Because that event predates the developer-confirmed November 28 workshop, its rules are treated as a separate campaign unless an organizer confirms otherwise. The supplied form requirements remain the working matrix source. See the source register in [COMPETITION_RULES.md](COMPETITION_RULES.md). This finding adds a material competition-identity/deadline uncertainty; no organizer contact or submission occurred.
+
 Source: the developer-supplied original submission-form text in [COMPETITION_RULES.md](COMPETITION_RULES.md), mapped to [CMP-001–022](COMPLIANCE_MATRIX.md). A live attempt to open the form on December 6 still failed, so cutoff time, time zone, separate rulebook and judging weights remain `UNKNOWN`. The December 24 product target and December 27 internal submission deadline are project decisions, not organizer requirements. Eighteen calendar days remain after December 6 to the product target; 21 to the internal submission deadline.
 
 ## Mandatory criteria against current evidence

@@ -1,6 +1,33 @@
 # Conditional Option B implementation review — 2026-12-06
 
+## 2026-12-10 product integration status
+
+The local [generalized workflow checkpoint](PRODUCT_WORKFLOW_2026-12-10.md) supersedes the Dec 6/8 capability snapshot below where noted. The developer approved the case-level dashboard scope on Dec 9; the dashboard item is complete for that bounded scope. The product now has two manifest-driven workflows that join exact source/draft/contract/mapping artifacts with paired Git recorded assessment or PROMO-002 three-way recorded comparison and produce a Passport. Full local validation passed 67 product tests and 9 research tests; a current-source Windows candidate was built/extracted and the dashboard browser smoke passed. These changes are not committed or pushed.
+
+| Capability | Current evidence | Remaining acceptance |
+| --- | --- | --- |
+| Natural-language requirement ingestion | Deterministic UTF-8 span extraction with source digest | Held-out public source review and guided clause selection |
+| Local AI-assisted requirement intelligence | Optional explicit local runtime; suggestions remain unapproved; Qwen3 4B holdout 1/3 correct | Better ambiguity performance, actual resource/network isolation and wider independent holdout |
+| Contract draft and approval | Versioned approved-contract validator and reviewer-attested source links; workflow consumes approved contracts | Guided contract editing/review UI and authenticated reviewer identity |
+| Git change analysis | Paired recorded assessment and workflow integration | Better changed-code coverage and user-facing mapping; target execution remains a separate trust-gated operation |
+| Requirement-to-code mapping | Exact source span→clause and candidate contract binding | Human-approved public-policy implementation mapping remains unconfirmed |
+| Behavioral Twin | Recorded baseline/candidate/fix comparisons and trace contract checker | Generalized state model across multiple real domains is incomplete |
+| Adversarial verification | Deterministic generators and curated boundaries/seeds | Generalized adversarial generation and holdout suite |
+| Sequential verification | Approved PROMO-002 exact-cent checks and sum-cap traces | Additional domain rules need separate approval; concurrency/persistence unsupported |
+| Counterexample replay and fix verification | Reproducible commands, failing prefixes, baseline/seed/restored comparisons | Generic minimization and an independently engineered real fix |
+| Software Change Passport | Escaped offline reports across paired Git, refund, trace and external recording modes; generalized workflow attaches source links | Consolidated navigation/versioned schema and reviewer usability |
+| MCP | Bounded local stdio server, five tools, independent local JSON-RPC check, no execution tool | Third-party desktop-client compatibility and packaging |
+| Dashboard | Developer-approved case-level filters/search/links, 2 Passport / 12 case controls, browser checked | Release-bundle relative-link check; no verdict recalculation claim |
+| Windows distribution | Public `v0.1.0rc1`; current local source has reproducible ZIP and clean extraction smoke | Formal artifact review and separate approval before publication |
+| GitHub Actions | Hosted Windows runs passed on previously published revisions | Hosted run on new source requires commit/push approval |
+
+As of Dec 10, 14 calendar days remain to the Dec 24 product target and 17 to the Dec 27 internal deadline. Official submission cutoff time/zone remain `UNKNOWN`. Protect the critical path: full checks, clean release bundle/link/privacy review, submission evidence reconciliation and explicit approval for any publication/submission. Broader AI, MCP and semantic mapping remain P1 and must not be reported as complete.
+
 ## 2026-12-08 source/Git integration update
+
+The developer's later [dashboard review](DASHBOARD_CASE_REVIEW_2026-12-08.md) identified Passport-level filtering as a usability defect. The local correction now filters/searches cases, preserves grouping, separates invalid initial states and links optional detailed reports; a headless Edge browser test and 60/60 product plus 9/9 research tests passed at that checkpoint. The developer approved the corrected scope on Dec 9. This P1 work did not change the recorded-only verification boundary; publication of current local edits remains separate.
+
+After the `fa9ba57` source push and successful hosted Windows run, a separate [standard-library MCP wire client](MCP_WIRE_CLIENT_2026-12-08.md) successfully exercised the local product stdio server: five tools, one recorded discrepancy, path traversal rejected and no execution tool. The existing official SDK smoke also passed again. This is one independent local wire client, not third-party desktop-client acceptance; the standalone `.pyz` still has no MCP runtime dependency bundled. This later experiment is local and not in the published commit.
 
 The developer approved two pinned README spans as **related context** to the already approved PROMO-002 formula; exact sequential semantics still come from the explicit developer-approved interpretation. The [joined product record](PROMO002_SOURCE_GIT_BINDING_2026-12-08.md) attaches that link to checked restricted Docker observations and a byte-exact isolated Git baseline/seed/restoration source history. All three executed source hashes matched corresponding Git blobs. The commits were created after execution and were not themselves executed. Product tests 59/59 and research tests 9/9 passed locally. The [public-safe scope summary](../../competition/evidence-pack/real-world/promo002-source-git-scope.json) preserves the 4/2/1 scenario classification and five README-unmapped clauses.
 
