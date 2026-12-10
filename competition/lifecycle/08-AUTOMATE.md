@@ -1,6 +1,8 @@
 # 08 — Automate
 
-The December 10 local 67/9 suites and two reproducible Windows bundle builds passed after current workflow edits. The existing hosted workflow has not run against these uncommitted files. A new hosted result requires an authorized push; no commit/push approval is present for this increment.
+2026-12-10 follow-up to the authorized integration push: hosted run [48599398074](https://github.com/voonnagowriganesh/veridicta/actions/runs/48599398074) failed on tests that required an ignored `dist/` directory. The fixtures now use OS temporary directories. Local rerun passed 67 product tests, 9 research tests and 71/0 Markdown links. Follow-up commit and hosted run will be recorded after publication and observation; local validation alone is not a hosted success. Details: [CI follow-up](../../docs/research/WINDOWS_CI_2026-12-10.md).
+
+The December 10 local 67/9 suites and two reproducible Windows bundle builds passed after current workflow edits. The initial authorized integration push triggered hosted run 48599398074, whose clean-checkout test failure and correction are recorded above. The follow-up run will determine whether the correction clears the hosted gate.
 
 Stage status: `IN_PROGRESS`. The standard-library [build script](../../scripts/build_release.py) automates packaging. Product CLI integration tests automate clean and faulty controls, trust and approval checks, and replay. The build and tests ran locally on Windows.
 

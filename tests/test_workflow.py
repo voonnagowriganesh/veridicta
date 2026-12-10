@@ -21,7 +21,7 @@ def write(path, value):
 
 class WorkflowTest(unittest.TestCase):
     def test_refund_workflow_joins_source_contract_and_recorded_fix(self):
-        with tempfile.TemporaryDirectory(dir=ROOT / "dist") as folder:
+        with tempfile.TemporaryDirectory() as folder:
             workspace = Path(folder)
             source = b"Refunds allocate discounts per item.\n\nRefund reads the original order trace.\n"
             (workspace / "source.md").write_bytes(source)
@@ -50,7 +50,7 @@ class WorkflowTest(unittest.TestCase):
             self.assertEqual(report["mode"], "recorded_three_way_comparison")
 
     def test_paired_git_workflow_joins_source_to_approved_candidate(self):
-        with tempfile.TemporaryDirectory(dir=ROOT / "dist") as folder:
+        with tempfile.TemporaryDirectory() as folder:
             output = Path(folder) / "demo"
             build_demo(output)
             repo, data = output / "repo", output / "data"
