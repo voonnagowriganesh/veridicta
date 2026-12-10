@@ -12,12 +12,14 @@ Both affected tests now use `tempfile.TemporaryDirectory()` with the operating s
 
 - Product suite: **67/67 passed** (`python -B -m unittest discover -s tests -v`).
 - Research suite: **9/9 passed** (`python -B -m unittest discover -s experiments -p "test_*.py" -v`).
-- Local Markdown links: **70 files checked, 0 missing targets** (`python -B scripts/check_local_links.py`).
+- Local Markdown links: **71 files checked, 0 missing targets** (`python -B scripts/check_local_links.py`, after adding this report and lifecycle record).
 - `git diff --check`: passed; Git emitted only the expected LF-to-CRLF working-copy normalization warning for the edited test file.
 
 ## Publication and hosted result
 
-The correction is intended as a follow-up to the already developer-authorized push of the integration increment. Record the follow-up commit, remote ref state, and hosted Actions run result here after they are observed. Until then, hosted CI is **pending**, and this local pass does not count as a hosted pass. No prerelease, competition submission, or other external publication is authorized by this correction.
+The correction and public-safe evidence were committed as `f74e553cf81dae31c8e655f826ea73806b9e9119` (`fix: make workflow tests pass from clean checkout`) and pushed to `origin/docs/project-foundation`. The worktree is clean and `HEAD...origin/docs/project-foundation` is `0/0`.
+
+Hosted run [48601017553](https://github.com/voonnagowriganesh/veridicta/actions/runs/48601017553) completed with conclusion `success` at 2026-12-10 17:15:36 UTC for the exact `f74e553` SHA. The Windows `test-and-build` job passed product tests, research tests, local documentation links, Windows review bundle build, and extracted standalone smoke. This closes the CI regression for that commit. The run does not validate a future commit or publish a new prerelease. Public `v0.1.0rc1` remains on older commit `f91702a0240c4414d5002bcb2e3391cdd5269f4d`; no new release or competition submission was performed.
 
 ## Reproduction
 

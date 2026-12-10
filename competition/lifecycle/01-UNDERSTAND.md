@@ -2,7 +2,7 @@
 
 Stage status: `IN_PROGRESS`. Status describes recorded project work, not the existence of this file.
 
-2026-12-10 cross-check: current requirements, approved Option B scope, deadline and acceptance limits are summarized in the [product workflow checkpoint](../../docs/research/PRODUCT_WORKFLOW_2026-12-10.md). Fourteen days remain to the product target and 17 to the internal deadline; official cutoff time/zone remain `UNKNOWN`. User-approved dashboard scope is recorded, while workflow metadata and human source mappings remain local attestations.
+2026-12-10 cross-check: current requirements, approved Option B scope, deadlines and acceptance limits are summarized in the [product workflow checkpoint](../../docs/research/PRODUCT_WORKFLOW_2026-12-10.md). The official [GfG Build with Codex page](https://www.geeksforgeeks.org/build-with-codex) describes invite timing and a short submission window but does not expose the exact deadline for this November workshop; keep `GOV-005` unresolved pending the invite/starter kit or organizer clarification. Fourteen days remain to the product target and 17 to the internal deadline. User-approved dashboard scope is recorded; workflow metadata and human source mappings remain local attestations.
 
 The 2026-12-08 [submission audit](../../docs/research/SUBMISSION_READINESS_2026-12-08.md) re-counted 18 mandatory/4 encouraged rows against the developer-supplied form and kept the live cutoff/rulebook unverified. Public submission links were prepared without private identity fields. No organizer acceptance or form submission is claimed.
 

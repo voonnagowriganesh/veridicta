@@ -1,6 +1,6 @@
 # 07 — Ship
 
-2026-12-10 fresh local Windows candidate (not released): after integrating the generalized workflow and fixing Passport rendering, the product suite passed 67/67 and research suite 9/9. Two builds of current source produced identical 64,448-byte ZIPs with SHA-256 `26319d2c9c644b3ce89abaedcf1e401aaaa2c22cbbeb97bd42d8d3dfb11a575a`. Extracted artifact member hashes matched; no-pip Python `-I` ran version and recorded PROMO-002 review (exit 0), parsed reviewer HTML, and reproduced the expected one-cent violation (exit 1). A bounded scan found no configured local profile marker. This is a local ignored artifact, not a release or fresh download from GitHub; formal privacy/dependency review and user approval for publication remain.
+2026-12-10 current-source package check: two 64,448-byte bundles matched SHA-256 `26319d2c9c644b3ce89abaedcf1e401aaaa2c22cbbeb97bd42d8d3dfb11a575a`; a clean isolated extraction passed version/help/review/expected seeded replay/dashboard with exits 0/0/0/1/0, member hashes matched, and bounded personal-path/credential patterns did not match. [Detailed record](../../docs/research/WINDOWS_RELEASE_CANDIDATE_2026-12-10.md). This is local only. It carries the old `0.1.0rc1` label but contains source newer than the existing tag `f91702a`; do not upload it under that tag. Choose a new version, finish review, and seek explicit publication approval. No release or submission occurred.
 
 Stage status: `IN_PROGRESS`. A Windows prerelease exists; deployment and competition submission have not occurred.
 

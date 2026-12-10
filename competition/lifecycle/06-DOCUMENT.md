@@ -1,6 +1,6 @@
 # 06 — Document
 
-The developer approved the corrected dashboard scope on December 9. The [December 10 workflow/lifecycle checkpoint](../../docs/research/PRODUCT_WORKFLOW_2026-12-10.md) documents CLI modes, exact identity expectations, limitations, product status matrix, actual tests, local bundle hash, reproduction and deadline critical path. `PROJECT_STATE.md`, `docs/TASKS.md`, the Option B matrix, lifecycle records and competition logs were updated. Generated Passport and ZIP artifacts remain ignored; no publication is claimed.
+The developer approved the corrected dashboard scope on December 9. The [December 10 workflow checkpoint](../../docs/research/PRODUCT_WORKFLOW_2026-12-10.md), [reproducible judge walkthrough](../../docs/research/END_TO_END_WORKFLOW_DEMO_2026-12-10.md), [CI correction](../../docs/research/WINDOWS_CI_2026-12-10.md), and [local current-source bundle check](../../docs/research/WINDOWS_RELEASE_CANDIDATE_2026-12-10.md) document product modes, exact artifact identity, limitations, tests, hashes and the old-public-release distinction. Base source/evidence is pushed at `f74e553`; its hosted CI passed. The additional demo/test/docs changes are local: the final local suite passed 68/68 product and 9/9 research tests, and the link checker found 74 Markdown files with zero missing targets. They do not yet have hosted CI. Generated Passports and ZIPs stay ignored.
 
 Stage status: `IN_PROGRESS`. Phase 0 is published; Phase 1 research and scope records are prepared. Product setup documentation remains for Phase 2.
 

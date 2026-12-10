@@ -8,6 +8,7 @@ import subprocess
 import unittest
 
 from examples.change_assessment_demo import main as build_demo
+from examples.workflow_demo import main as build_workflow_demo
 from veridicta.intake import intake_requirements
 from veridicta.workflow import run_workflow
 
@@ -20,6 +21,16 @@ def write(path, value):
 
 
 class WorkflowTest(unittest.TestCase):
+    def test_judge_workflow_demo_emits_recorded_passport_and_html(self):
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder) / "workflow-demo"
+            report = build_workflow_demo(output)
+            self.assertEqual(report["workflow"]["mode"], "paired_git_recorded")
+            self.assertEqual(report["counts"]["new_regression"], 1)
+            self.assertEqual(report["counts"]["unknown_missing_observation"], 1)
+            self.assertTrue((output / "workflow-passport.json").is_file())
+            self.assertTrue((output / "workflow-passport.html").is_file())
+
     def test_refund_workflow_joins_source_contract_and_recorded_fix(self):
         with tempfile.TemporaryDirectory() as folder:
             workspace = Path(folder)

@@ -2,7 +2,7 @@
 
 **Don't trust the code. Trust the evidence.**
 
-Veridicta is a proposed local-first, evidence-driven software assurance platform. Its aim is to challenge software implementations against approved business intent and produce reproducible verification evidence. It is intended for human-written and AI-generated software.
+Veridicta is a local-first business-rule verification tool. It compares an approved contract with recorded observations or explicitly authorized local execution, classifies changes such as new regressions and pre-existing violations, and produces replayable Software Change Passports. Human approval remains the source of business-rule authority; model suggestions and source mappings are not approval.
 
 **Status: Phase 2 in progress.** [Phase 1 research](docs/research/PHASE1_GATE.md) established the [MVP baseline](docs/requirements/MVP_SCOPE.md). The CLI validates local contracts, generates boundary scenarios, and reports clause-linked discrepancies with single-case replay. Verification will never be represented as a guarantee that software is bug-free.
 
@@ -10,11 +10,11 @@ This is an independent open-source project being prepared for the OpenAI and Gee
 
 ## Current work
 
-Phase 0 established the repository foundation. Phase 1 selected a local, domain-independent contract-to-evidence workflow, using synthetic discount, refund, and HR examples for research. See the [Phase 1 gate](docs/research/PHASE1_GATE.md), [project state](PROJECT_STATE.md), [roadmap](docs/ROADMAP.md), and [task tracker](docs/TASKS.md). The [judge-facing evidence pack](competition/evidence-pack/README.md) links only observable work.
+The product includes deterministic contract validation, boundary generation, recorded change comparison, sequential PROMO-002 verification, replay/fix checks, exact source-span linking, offline Passports, a bounded MCP interface, and a case-level dashboard. The integrated source-to-verdict workflow is still limited to recorded evidence. See the [one-command judge walkthrough](docs/research/END_TO_END_WORKFLOW_DEMO_2026-12-10.md), [product status and limits](docs/research/PRODUCT_WORKFLOW_2026-12-10.md), [project state](PROJECT_STATE.md), [roadmap](docs/ROADMAP.md), and [task tracker](docs/TASKS.md). The [judge-facing evidence pack](competition/evidence-pack/README.md) distinguishes observed results from plans and limitations.
 
 ![Proposed Veridicta change assurance flow](docs/architecture/veridicta-flow.svg)
 
-The diagram marks existing code, bounded pilots, and planned integration. The paired change assessment, static Passport, and bounded MCP adapter now have initial product implementations. Model suggestions require human approval; recorded evidence does not execute target code.
+The diagram separates the current intake/verification path from the optional local-model pilot. In recorded mode, observations are checked but target code is not executed. Explicitly trusted execution is a separate path and runs with the user's permissions; it is not a sandbox.
 
 ## Intake a public requirement source
 
@@ -139,6 +139,14 @@ The three-way check exits 0 after finding two seeded regressions resolved by the
 ## Join requirement evidence in a recorded workflow
 
 `workflow` joins exact source text, its deterministic intake draft, an already approved contract, reviewer-authored clause/span mappings and existing verification evidence. It supports the `refund_sequence_recorded` and `paired_git_recorded` manifest modes. The result is a Software Change Passport, with optional offline HTML:
+
+Run a complete synthetic walkthrough that creates isolated Git revisions, extracts source spans, binds a synthetic mapping to the existing approved synthetic contract, and emits a Passport:
+
+```powershell
+python -B -m examples.workflow_demo --output dist/workflow-demo
+```
+
+Open `dist/workflow-demo/workflow-passport.html` and inspect `workflow-passport.json`. The demonstration uses recorded synthetic observations; its fixture mapping/reviewer and contract approval are not real stakeholder attestations, and it does not execute the generated target code. It shows one compliant case, one pre-existing violation, one approved change, one new regression, and one missing observation. Unmapped clauses remain visible. The output directory must be new for each run.
 
 ```powershell
 python -B -m veridicta workflow workflow.json --workspace . --json passport.json --html review.html

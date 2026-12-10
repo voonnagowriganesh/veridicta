@@ -14,8 +14,8 @@
   <text x="48" y="53" class="title">Veridicta: from business intent to change evidence</text>
   <text x="48" y="82" class="sub">Target workflow • local first • deterministic verdicts • unknowns stay visible</text>
 
-  <rect x="48" y="130" width="245" height="128" class="box planned"/>
-  <text x="66" y="158" class="tag">NEXT</text><text x="66" y="188" class="h">1. Capture intent</text>
+  <rect x="48" y="130" width="245" height="128" class="box core"/>
+  <text x="66" y="158" class="tag">EXISTING CORE</text><text x="66" y="188" class="h">1. Capture intent</text>
   <text x="66" y="215" class="body">Source text and acceptance</text><text x="66" y="236" class="body">criteria, with source locators</text>
 
   <rect x="327" y="130" width="245" height="128" class="box pilot"/>
