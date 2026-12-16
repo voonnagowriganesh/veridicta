@@ -1,3 +1,7 @@
+## 2026-12-16 reviewer continuation
+
+Two [AI role reviews](../../docs/research/PHASE2_AI_REVIEW_2026-12-16.md) found four concrete workflow and release-note issues; corrections and local reproduction are recorded there. The developer found the earlier walkthrough okay. Neither statement establishes independent human stakeholder acceptance. The `0.1.0rc2` candidate remains a local artifact pending final validation and publication.
+
 ## 2026-12-15 continuation
 
 The judge walkthrough is committed in `c324232`; the local branch matched its remote-tracking ref at inspection. A separate [0.1.0rc2 candidate](../../docs/RELEASE_NOTES_0.1.0rc2.md) is being prepared locally for the current source. It has no public release asset or fresh-download validation. The earlier public `v0.1.0rc1` remains available for older source. See the [task tracker](../../docs/TASKS.md) and [roadmap](../../docs/ROADMAP.md) for final gates.

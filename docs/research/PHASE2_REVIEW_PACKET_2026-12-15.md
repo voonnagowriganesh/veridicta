@@ -12,7 +12,7 @@ From the repository root with Python 3.11 or newer, run:
 python -B -m examples.workflow_demo --output dist/phase2-review
 ```
 
-Use a fresh output directory. Read `dist/phase2-review/repo/policy.md` (one source clause), `draft.json` (deterministic intake spans and ambiguity flags), `candidate-contract.json` (synthetic approved fixture), and `mappings.json` (one fixture mapping). Open `dist/phase2-review/workflow-passport.html` and keep `workflow-passport.json` beside it. The [walkthrough record](END_TO_END_WORKFLOW_DEMO_2026-12-10.md) describes expected classifications and limitations.
+Use a fresh output directory. Read `dist/phase2-review/repo/policy.md` (one source clause), `dist/phase2-review/repo/draft.json` (deterministic intake spans and ambiguity flags), `dist/phase2-review/repo/candidate-contract.json` (synthetic approved fixture), and `dist/phase2-review/repo/mappings.json` (one fixture mapping). Open `dist/phase2-review/workflow-passport.html`, with `workflow-passport.json` and `fix-check.json` beside it. The HTML links these artifacts and gives recorded replay and fix-check commands. The [walkthrough record](END_TO_END_WORKFLOW_DEMO_2026-12-10.md) describes expected classifications and limitations.
 
 The policy, approval and reviewer names in this fixture are synthetic. The command compares recorded observations; it does not execute generated source or establish that a real stakeholder approved the contract. One clause is mapped and three remain unmapped. The separate [PROMO-002 reviewer report](../../competition/evidence-pack/real-world/promo002-review.html) uses a narrow developer-approved public rule and recorded upstream observations; it detects two scenarios caused by one seeded defect.
 

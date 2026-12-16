@@ -1,5 +1,9 @@
 # Model and reasoning log
 
+2026-12-16 `REV-001`: Two AI agents were used as requested for product/business and engineering/QA review; their exact model identifiers and effective reasoning settings were not exposed (`UNKNOWN`). Their findings were checked against generated files and corrected using deterministic tests and CLI replay. No hidden reasoning or human-review claim is recorded. [Review record](../docs/research/PHASE2_AI_REVIEW_2026-12-16.md).
+
+2026-12-16 `OPS-001` continuation: Runtime model identifier `UNKNOWN`; effective reasoning setting `UNKNOWN`. The final local full suites, link check, recorded replay/fix and reproducible ZIP hash were established with deterministic tools. No local inference model was used and no hidden reasoning is recorded.
+
 2026-12-16 `OPS-001/TST-001`: Runtime model identifier `UNKNOWN`; effective reasoning setting `UNKNOWN`. Deterministic local test, link and hash checks supported the candidate recheck. No product drafting model was invoked. Developer feedback was recorded only at its stated scope, without inferred independent-review status or hidden reasoning. [Gate](../docs/research/PHASE2_GATE_2026-12-15.md).
 
 2026-12-15 `DOC-001`: The built-in image-generation tool created an illustrative project visual; its specific image model identifier and effective reasoning setting were not exposed (`UNKNOWN`). Codex compared the image wording against the MVP scope and Phase 2 gate and corrected a misleading review-status label. No hidden reasoning is recorded.

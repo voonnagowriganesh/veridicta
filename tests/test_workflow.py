@@ -28,8 +28,14 @@ class WorkflowTest(unittest.TestCase):
             self.assertEqual(report["workflow"]["mode"], "paired_git_recorded")
             self.assertEqual(report["counts"]["new_regression"], 1)
             self.assertEqual(report["counts"]["unknown_missing_observation"], 1)
+            self.assertFalse(report["git"]["dirty"])
             self.assertTrue((output / "workflow-passport.json").is_file())
             self.assertTrue((output / "workflow-passport.html").is_file())
+            self.assertIn(b"Deny requests at or above the available balance.",
+                          (output / "repo/policy.md").read_bytes())
+            html = (output / "workflow-passport.html").read_text(encoding="utf-8")
+            self.assertIn('href="fix-check.json"', html)
+            self.assertIn('--case new-regression', html)
 
     def test_refund_workflow_joins_source_contract_and_recorded_fix(self):
         with tempfile.TemporaryDirectory() as folder:

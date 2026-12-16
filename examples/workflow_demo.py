@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import shutil
 
-from examples.change_assessment_demo import main as build_change_demo
+from examples.change_assessment_demo import git as fixture_git, main as build_change_demo
 from veridicta.intake import intake_requirements
 from veridicta.passport import render_html
 from veridicta.workflow import run_workflow
@@ -32,7 +32,7 @@ def main(output):
     with redirect_stdout(StringIO()):
         build_change_demo(output)
     repo, data = output / "repo", output / "data"
-    source = b"Deny requests that exceed the available balance.\n"
+    source = b"Deny requests at or above the available balance.\n"
     (repo / "policy.md").write_bytes(source)
     draft = intake_requirements(source, "synthetic leave policy fixture")
     write(repo / "draft.json", draft)
@@ -65,9 +65,40 @@ def main(output):
         "verification": {"change_manifest": "change.json"},
     })
 
+    # Keep the generated fixture repository clean so the printed replay and
+    # fix-check commands reproduce the preserved result after generation.
+    fixture_git(repo, "add", "--", "policy.md", "draft.json", "mappings.json",
+                "baseline-contract.json", "candidate-contract.json",
+                "baseline-observations.json", "candidate-observations.json",
+                "change.json", "workflow.json")
+    fixture_git(repo, "commit", "-qm", "synthetic workflow review artifacts")
+
     report = run_workflow(repo / "workflow.json", repo)
     write(output / "workflow-passport.json", report)
-    (output / "workflow-passport.html").write_text(render_html(report), encoding="utf-8")
+    review_steps = (
+        '<section><h2>Review and replay this synthetic fixture</h2>'
+        '<p>Read <a href="repo/policy.md">the source clause</a>, '
+        '<a href="repo/draft.json">intake draft</a>, '
+        '<a href="repo/candidate-contract.json">candidate contract</a>, and '
+        '<a href="repo/mappings.json">fixture mapping</a>. The mapping is a local '
+        'demonstration attestation, not independent policy approval.</p>'
+        '<p>From the Veridicta repository root, replay the recorded regression: '
+        '<code>python -B -m veridicta verify '
+        'dist/workflow-demo/repo/candidate-contract.json '
+        'dist/workflow-demo/repo/candidate-observations.json '
+        '--case new-regression</code>. Replace <code>dist/workflow-demo</code> '
+        'with your chosen output path. Exit 1 is expected for the seeded finding.</p>'
+        '<p>Read <a href="fix-check.json">the fix check</a>, which retains the '
+        'original finding and checks recorded fixed observations. To rerun it, '
+        'use <code>python -B -m veridicta assess-fix '
+        'dist/workflow-demo/data/original-manifest.json '
+        'dist/workflow-demo/data/fixed-manifest.json '
+        '--repo dist/workflow-demo/repo</code> with your chosen output path. '
+        'Exit 0 means the recorded fix controls passed; it does not mean '
+        'the generated source was executed.</p></section>'
+    )
+    html = render_html(report).replace("</html>", review_steps + "</html>")
+    (output / "workflow-passport.html").write_text(html, encoding="utf-8")
     summary = {
         "mode": report["workflow"]["mode"],
         "verification_mode": report.get("mode"),
