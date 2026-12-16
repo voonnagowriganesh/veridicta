@@ -1,5 +1,7 @@
 # Documentation map
 
+The [current submission-readiness audit](research/SUBMISSION_READINESS_2026-12-16.md) and [public-safe form draft](../competition/SUBMISSION_DRAFT_2026-12-16.md) reflect the developer's December 25 working deadline, corrected source and hosted CI.
+
 The [December 16 AI reviewer record](research/PHASE2_AI_REVIEW_2026-12-16.md) lists the bounded product and QA findings, corrections and local validation. It does not replace the independent human [Phase 2 acceptance gate](research/PHASE2_GATE_2026-12-15.md).
 
 The [problem and solution image](images/veridicta-problem-solution.png) is an illustrative overview of the intent-to-evidence workflow. Its example cases are fictional, and stakeholder review remains pending.

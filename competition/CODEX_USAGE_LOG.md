@@ -1,5 +1,7 @@
 # Codex usage log
 
+2026-12-16 `OPS-001/GOV-008` hosted/deadline update: After the user-directed source push, Codex inspected public GitHub Actions run `49855862000` through the public API; all configured Windows steps completed successfully for exact source `66b4bae`. The developer changed the working submission date to December 25 with 23:00 Asia/Calcutta as a planning cutoff; official time/zone remain unverified. Codex updated roadmap, matrix and public-safe submission preparation. No release, merge or form submission occurred.
+
 2026-12-16 `REV-001/DEV-012`: At developer request, Codex delegated read-only product/business and engineering/QA reviews to two AI agents. They found four documentation and reviewer-path issues. Codex corrected the synthetic clause, packet paths, HTML artifact/replay/fix guidance, generated Git cleanliness and ZIP scope wording, then reran four workflow tests and fresh recorded replay/fix checks (exits 1/0). [Review record](../docs/research/PHASE2_AI_REVIEW_2026-12-16.md). AI review is not independent human stakeholder acceptance. Runtime model identifiers and effective reasoning settings for the agents were not exposed (`UNKNOWN`).
 
 2026-12-16 `OPS-001` continuation: The corrected working tree passed 68 product and 9 research tests and a 78-file local-link check. A third `rc2` ZIP build reproduced the prior SHA-256. Source checkpoint `abcd58e` was pushed before the AI corrections; exact-commit final hosted CI and release publication remain pending. No product model inference or submission occurred.

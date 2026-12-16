@@ -2,6 +2,8 @@
 
 Status: local candidate. No tag, release asset, or fresh public download has been created for this version.
 
+Corrected source commit `66b4baeb8dce086294d02cdbd1a64a30bc6ebee9` passed [hosted Windows run 49855862000](https://github.com/voonnagowriganesh/veridicta/actions/runs/49855862000): product and research tests, local links, bundle build and extracted smoke all succeeded. The standalone ZIP remains local pending release approval and a fresh public download check.
+
 2026-12-16 recheck: 68/68 product tests, 9/9 research tests and 77 Markdown files with zero missing local targets passed on the working tree. The two retained candidate ZIPs still have the digest below. The developer reported reviewing the synthetic walkthrough and finding it okay; an independent reviewer disposition is not yet established.
 
 After [AI reviewer corrections](research/PHASE2_AI_REVIEW_2026-12-16.md), a fresh full run passed 68/68 product and 9/9 research tests; 78 Markdown files had zero missing local links. A third ZIP build retained the same digest. Source-only synthetic demo corrections do not change the standalone bundle. Hosted CI for the final source is pending.

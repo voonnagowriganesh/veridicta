@@ -5,7 +5,7 @@ Follow the latest approved task and preserve developer changes. This repository 
 ## Before work
 
 1. Read this file and `PROJECT_STATE.md`; review the assigned task and `git status`.
-2. Read applicable [competition requirements](competition/COMPLIANCE_MATRIX.md), [roadmap](docs/ROADMAP.md), and relevant approved ADRs. Recalculate remaining calendar dates against the **2026-12-24 product target** and **2026-12-27 hard internal submission deadline**; official cutoff time/zone are `UNKNOWN`. Keep organizer requirements separate from project goals and provisional judging weights.
+2. Read applicable [competition requirements](competition/COMPLIANCE_MATRIX.md), [roadmap](docs/ROADMAP.md), and relevant approved ADRs. Recalculate remaining calendar dates against the **2026-12-24 product target** and **2026-12-25 23:00 Asia/Calcutta working submission cutoff** reported by the developer on December 16; the organizer's exact cutoff time/zone remain `UNKNOWN`. Keep organizer requirements separate from project goals and provisional judging weights.
 3. Identify the lifecycle stage, dependencies, acceptance criteria, validation, risks, assumptions, and an execution approach within the approved scope.
 
 ## During work

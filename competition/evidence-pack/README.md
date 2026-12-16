@@ -1,3 +1,7 @@
+## 2026-12-16 submission continuation
+
+The [current readiness audit](../../docs/research/SUBMISSION_READINESS_2026-12-16.md) and [public-safe form draft](../SUBMISSION_DRAFT_2026-12-16.md) use the developer's December 25 working deadline, verified hosted run for corrected source `66b4bae`, and the still-local `rc2` bundle. The newer source is on the public working branch while `master` remains older. No form submission is claimed.
+
 ## 2026-12-16 reviewer continuation
 
 Two [AI role reviews](../../docs/research/PHASE2_AI_REVIEW_2026-12-16.md) found four concrete workflow and release-note issues; corrections and local reproduction are recorded there. The developer found the earlier walkthrough okay. Neither statement establishes independent human stakeholder acceptance. The `0.1.0rc2` candidate remains a local artifact pending final validation and publication.
