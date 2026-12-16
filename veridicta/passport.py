@@ -91,7 +91,9 @@ def render_refund_html(report):
              f"{source_html}</section>{workflow_block}")
     replay = report.get("replay_args", [])
     is_bundle = any("examples" in str(arg) for arg in replay)
-    launcher = ["python", "-I", "-B", ".\\veridicta-0.1.0rc1.pyz"] if is_bundle else ["python", "-B", "-m", "veridicta"]
+    from veridicta import __version__
+
+    launcher = ["python", "-I", "-B", f".\\veridicta-{__version__}.pyz"] if is_bundle else ["python", "-B", "-m", "veridicta"]
     cwd = "the extracted bundle directory containing examples/" if is_bundle else "the Veridicta repository root"
     contract_path = replay[1] if len(replay) > 1 else "<contract.json>"
     observation_path = replay[3] if change and len(replay) > 3 else replay[2] if len(replay) > 2 else "<observations.json>"

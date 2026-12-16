@@ -10,7 +10,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.1.0rc1"
+VERSION = "0.1.0rc2"
 STAMP = (1980, 1, 1, 0, 0, 0)
 SOURCES = {
     "LICENSE": ROOT / "LICENSE",

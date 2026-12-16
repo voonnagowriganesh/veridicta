@@ -1,3 +1,7 @@
+## 2026-12-15 continuation
+
+The judge walkthrough is committed in `c324232`; the local branch matched its remote-tracking ref at inspection. A separate [0.1.0rc2 candidate](../../docs/RELEASE_NOTES_0.1.0rc2.md) is being prepared locally for the current source. It has no public release asset or fresh-download validation. The earlier public `v0.1.0rc1` remains available for older source. See the [task tracker](../../docs/TASKS.md) and [roadmap](../../docs/ROADMAP.md) for final gates.
+
 ## 2026-12-10 current checkpoint
 
 The judge can run [`examples.workflow_demo`](../../examples/workflow_demo.py) as documented in the [walkthrough report](../../docs/research/END_TO_END_WORKFLOW_DEMO_2026-12-10.md). It creates a local HTML/JSON Passport from synthetic recorded data and visibly retains one regression, one pre-existing violation, one approved fixture change, one clean case and one missing observation. It is not live implementation execution or human business-rule approval.

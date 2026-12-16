@@ -2,6 +2,8 @@
 
 2026-12-10 current-source package check: two 64,448-byte bundles matched SHA-256 `26319d2c9c644b3ce89abaedcf1e401aaaa2c22cbbeb97bd42d8d3dfb11a575a`; a clean isolated extraction passed version/help/review/expected seeded replay/dashboard with exits 0/0/0/1/0, member hashes matched, and bounded personal-path/credential patterns did not match. [Detailed record](../../docs/research/WINDOWS_RELEASE_CANDIDATE_2026-12-10.md). This is local only. It carries the old `0.1.0rc1` label but contains source newer than the existing tag `f91702a`; do not upload it under that tag. Choose a new version, finish review, and seek explicit publication approval. No release or submission occurred.
 
+2026-12-15 `OPS-001`: A distinct local `0.1.0rc2` candidate is being prepared for the newer source. Its versioned code, bundle, quickstart, CI smoke commands, and generated replay launcher were aligned. The two-build/extracted bundle test passed locally. See [candidate notes](../../docs/RELEASE_NOTES_0.1.0rc2.md). Publication, fresh-download validation, and competition submission remain open and require separate observed evidence.
+
 Stage status: `IN_PROGRESS`. A Windows prerelease exists; deployment and competition submission have not occurred.
 
 The 2026-12-08 [submission draft](../SUBMISSION_DRAFT_2026-12-08.md) names the public repository/working branch, evidence pack and existing runnable Windows release. [Readiness audit](../../docs/research/SUBMISSION_READINESS_2026-12-08.md) confirmed two hosted CI successes and the preserved release hash; it did not submit the form or publish a new ZIP. The default-branch decision and private form fields remain for final human review.

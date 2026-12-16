@@ -1,5 +1,9 @@
 # Documentation map
 
+The [problem and solution image](images/veridicta-problem-solution.png) is an illustrative overview of the intent-to-evidence workflow. Its example cases are fictional, and stakeholder review remains pending.
+
+The [0.1.0rc2 candidate notes](RELEASE_NOTES_0.1.0rc2.md) track the new local version prepared after the committed judge walkthrough. The earlier `0.1.0rc1` release notes remain the public release record.
+
 The [2026-12-10 product workflow checkpoint](research/PRODUCT_WORKFLOW_2026-12-10.md) and [synthetic judge demo](research/END_TO_END_WORKFLOW_DEMO_2026-12-10.md) record the two supported source-to-verdict modes, limitations, and an end-to-end Passport walkthrough. The [current submission-readiness audit](research/SUBMISSION_READINESS_2026-12-10.md) distinguishes the pushed CI-verified base from newer local changes and the older public prerelease.
 
 The [public Windows prerelease and fresh-download record](research/PUBLIC_RELEASE_2026-12-07.md) closes the runnable release/setup gate for `v0.1.0rc1`; [release notes](RELEASE_NOTES_0.1.0rc1.md) and [quickstart](RELEASE_QUICKSTART.md) are the user entry points.

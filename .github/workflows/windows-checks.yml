@@ -28,21 +28,21 @@ jobs:
       - name: Local documentation links
         run: python -B scripts/check_local_links.py
       - name: Build Windows review bundle
-        run: python -B scripts/build_release_bundle.py dist/ci/veridicta-0.1.0rc1-windows.zip
+        run: python -B scripts/build_release_bundle.py dist/ci/veridicta-0.1.0rc2-windows.zip
       - name: Smoke extracted standalone release
         shell: pwsh
         run: |
           $PSNativeCommandUseErrorActionPreference = $false
-          Expand-Archive -LiteralPath dist/ci/veridicta-0.1.0rc1-windows.zip -DestinationPath dist/ci/extracted
+          Expand-Archive -LiteralPath dist/ci/veridicta-0.1.0rc2-windows.zip -DestinationPath dist/ci/extracted
           Push-Location dist/ci/extracted
           try {
-            python -I -B ./veridicta-0.1.0rc1.pyz --version
+            python -I -B ./veridicta-0.1.0rc2.pyz --version
             if ($LASTEXITCODE -ne 0) { throw "Version smoke failed: $LASTEXITCODE" }
-            python -I -B ./veridicta-0.1.0rc1.pyz assess-refund-sequence-fix ./examples/promo002-contract.json ./examples/promo002-baseline.json ./examples/promo002-candidate.json ./examples/promo002-fixed.json --html ./review.html --json ./passport.json | Out-Null
+            python -I -B ./veridicta-0.1.0rc2.pyz assess-refund-sequence-fix ./examples/promo002-contract.json ./examples/promo002-baseline.json ./examples/promo002-candidate.json ./examples/promo002-fixed.json --html ./review.html --json ./passport.json | Out-Null
             if ($LASTEXITCODE -ne 0) { throw "Recorded fix check failed: $LASTEXITCODE" }
-            python -I -B ./veridicta-0.1.0rc1.pyz verify-refund-sequence ./examples/promo002-contract.json ./examples/promo002-candidate.json --case one_cent_cap | Out-Null
+            python -I -B ./veridicta-0.1.0rc2.pyz verify-refund-sequence ./examples/promo002-contract.json ./examples/promo002-candidate.json --case one_cent_cap | Out-Null
             if ($LASTEXITCODE -ne 1) { throw "Expected discrepancy exit 1, got $LASTEXITCODE" }
-            python -I -B ./veridicta-0.1.0rc1.pyz dashboard ./passport.json --html ./dashboard.html | Out-Null
+            python -I -B ./veridicta-0.1.0rc2.pyz dashboard ./passport.json --html ./dashboard.html | Out-Null
             if ($LASTEXITCODE -ne 0) { throw "Dashboard smoke failed: $LASTEXITCODE" }
           } finally {
             Pop-Location

@@ -161,7 +161,7 @@ python -B -m unittest discover -s tests -v
 python -B -m unittest discover -s experiments -v
 python -B scripts/build_release.py dist/veridicta.pyz
 python -B dist/veridicta.pyz verify examples/leave-contract.json examples/leave-observations.json
-python -B scripts/build_release_bundle.py dist/veridicta-0.1.0rc1-windows.zip
+python -B scripts/build_release_bundle.py dist/veridicta-0.1.0rc2-windows.zip
 ```
 
 The zipapp requires Python 3.11+. The leave example intentionally exits 1. The Windows bundle includes a [quickstart](docs/RELEASE_QUICKSTART.md), approved PROMO-002 recorded example, license and per-file hashes. Its [release-readiness record](docs/research/RELEASE_READINESS_2026-12-06.md) documents reproducible builds and a clean-directory review smoke. The bundle remains a local candidate until a public release is approved and a fresh download is tested. See the [delivery order](docs/ROADMAP.md#delivery-order) for MCP, API, and dashboard plans.
