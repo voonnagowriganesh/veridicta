@@ -1,5 +1,7 @@
 # Model and reasoning log
 
+2026-12-16 `OPS-001/REV-001` publication: Runtime model identifier `UNKNOWN`; effective reasoning setting `UNKNOWN`. A third AI role reviewer was used at developer request; its exact model/effort metadata were not exposed (`UNKNOWN`). Release identity, public API state, hash and extracted CLI behavior were checked deterministically. No local drafting model or hidden reasoning is recorded. AI review is not human acceptance. [Release evidence](../docs/research/PUBLIC_RELEASE_2026-12-16.md).
+
 2026-12-16 `OPS-001/GOV-008` hosted/deadline update: Runtime model identifier `UNKNOWN`; effective reasoning setting `UNKNOWN`. Public GitHub Actions API results and developer-provided timing informed deterministic status and schedule updates. The exact organizer cutoff remains unverified. No local model inference or hidden reasoning is recorded.
 
 2026-12-16 `REV-001`: Two AI agents were used as requested for product/business and engineering/QA review; their exact model identifiers and effective reasoning settings were not exposed (`UNKNOWN`). Their findings were checked against generated files and corrected using deterministic tests and CLI replay. No hidden reasoning or human-review claim is recorded. [Review record](../docs/research/PHASE2_AI_REVIEW_2026-12-16.md).

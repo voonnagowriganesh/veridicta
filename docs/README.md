@@ -1,5 +1,7 @@
 # Documentation map
 
+The [public v0.1.0rc2 release record](research/PUBLIC_RELEASE_2026-12-16.md) covers the approved release, default-branch update, fresh unauthenticated download and Windows smoke. The [current submission draft](../competition/SUBMISSION_DRAFT_2026-12-16.md) uses that link; human acceptance and form submission remain open.
+
 The [current submission-readiness audit](research/SUBMISSION_READINESS_2026-12-16.md) and [public-safe form draft](../competition/SUBMISSION_DRAFT_2026-12-16.md) reflect the developer's December 25 working deadline, corrected source and hosted CI.
 
 The [December 16 AI reviewer record](research/PHASE2_AI_REVIEW_2026-12-16.md) lists the bounded product and QA findings, corrections and local validation. It does not replace the independent human [Phase 2 acceptance gate](research/PHASE2_GATE_2026-12-15.md).

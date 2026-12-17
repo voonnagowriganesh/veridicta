@@ -1,3 +1,7 @@
+## 2026-12-16 public release continuation
+
+Developer-approved [v0.1.0rc2](https://github.com/voonnagowriganesh/veridicta/releases/tag/v0.1.0rc2) targets `9fc7220`, as does public default `master`. A [fresh unauthenticated download](../../docs/research/PUBLIC_RELEASE_2026-12-16.md) matched the reviewed ZIP digest and passed extracted Windows smoke. The [public-safe submission draft](../SUBMISSION_DRAFT_2026-12-16.md) now links the current release. Independent human review and actual form submission remain open.
+
 ## 2026-12-16 submission continuation
 
 The [current readiness audit](../../docs/research/SUBMISSION_READINESS_2026-12-16.md) and [public-safe form draft](../SUBMISSION_DRAFT_2026-12-16.md) use the developer's December 25 working deadline, verified hosted run for corrected source `66b4bae`, and the still-local `rc2` bundle. The newer source is on the public working branch while `master` remains older. No form submission is claimed.

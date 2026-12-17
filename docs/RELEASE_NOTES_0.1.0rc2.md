@@ -1,8 +1,8 @@
 # Veridicta 0.1.0rc2 Windows candidate
 
-Status: local candidate. No tag, release asset, or fresh public download has been created for this version.
+Status: [public Windows prerelease](https://github.com/voonnagowriganesh/veridicta/releases/tag/v0.1.0rc2), with [fresh-download validation](research/PUBLIC_RELEASE_2026-12-16.md). The candidate preparation notes below preserve the prepublication checks.
 
-Corrected source commit `66b4baeb8dce086294d02cdbd1a64a30bc6ebee9` passed [hosted Windows run 49855862000](https://github.com/voonnagowriganesh/veridicta/actions/runs/49855862000): product and research tests, local links, bundle build and extracted smoke all succeeded. The standalone ZIP remains local pending release approval and a fresh public download check.
+Corrected source commit `66b4baeb8dce086294d02cdbd1a64a30bc6ebee9` passed [hosted Windows run 49855862000](https://github.com/voonnagowriganesh/veridicta/actions/runs/49855862000): product and research tests, local links, bundle build and extracted smoke all succeeded. The later release commit `9fc7220` passed [run 49858401473](https://github.com/voonnagowriganesh/veridicta/actions/runs/49858401473), then received separate publication approval and fresh-download validation.
 
 2026-12-16 recheck: 68/68 product tests, 9/9 research tests and 77 Markdown files with zero missing local targets passed on the working tree. The two retained candidate ZIPs still have the digest below. The developer reported reviewing the synthetic walkthrough and finding it okay; an independent reviewer disposition is not yet established.
 
@@ -14,4 +14,4 @@ The current source adds the recorded source-to-contract workflow, the one-comman
 
 The workflow consumes previously recorded observations and reviewer-attested source mappings. It does not execute target code or authenticate the observation producer. The separate trusted-code mode runs with current-user permissions. `0.1.0rc1` remains the existing public release for older source.
 
-Before publication, record the exact source commit, reproducible ZIP digest, clean extraction and smoke results, privacy/license review, hosted CI result, and approval. After publication, verify a fresh unauthenticated download against the approved digest.
+Publication checks and fresh unauthenticated download results are in the [release record](research/PUBLIC_RELEASE_2026-12-16.md). Independent human acceptance and competition submission remain separate open gates.
