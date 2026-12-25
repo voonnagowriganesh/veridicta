@@ -1,5 +1,7 @@
 # Documentation map
 
+The [December 25 submission audit](research/FINAL_SUBMISSION_AUDIT_2026-12-25.md) records current local checks and the final human/form gates. The optional [MCP bundle and external Inspector check](research/MCP_RELEASE_2026-12-25.md) are separate from the already published Windows CLI release.
+
 The [public v0.1.0rc2 release record](research/PUBLIC_RELEASE_2026-12-16.md) covers the approved release, default-branch update, fresh unauthenticated download and Windows smoke. The [current submission draft](../competition/SUBMISSION_DRAFT_2026-12-16.md) uses that link; human acceptance and form submission remain open.
 
 The [current submission-readiness audit](research/SUBMISSION_READINESS_2026-12-16.md) and [public-safe form draft](../competition/SUBMISSION_DRAFT_2026-12-16.md) reflect the developer's December 25 working deadline, corrected source and hosted CI.

@@ -1,3 +1,7 @@
+## 2026-12-25 continuation
+
+The [final submission preparation audit](../../docs/research/FINAL_SUBMISSION_AUDIT_2026-12-25.md) records fresh local tests, targeted privacy checks, current deadline and the remaining independent human/form gates. An optional [MCP source bundle](../../docs/research/MCP_RELEASE_2026-12-25.md) passed reproducible build and external Inspector CLI checks locally; its public release is pending. The previously published Windows CLI `v0.1.0rc2` remains the public runnable artifact.
+
 ## 2026-12-16 public release continuation
 
 Developer-approved [v0.1.0rc2](https://github.com/voonnagowriganesh/veridicta/releases/tag/v0.1.0rc2) targets `9fc7220`, as does public default `master`. A [fresh unauthenticated download](../../docs/research/PUBLIC_RELEASE_2026-12-16.md) matched the reviewed ZIP digest and passed extracted Windows smoke. The [public-safe submission draft](../SUBMISSION_DRAFT_2026-12-16.md) now links the current release. Independent human review and actual form submission remain open.

@@ -6,7 +6,7 @@ Veridicta is a local-first business-rule verification tool. It compares an appro
 
 **Status: Phase 2 in progress.** [Phase 1 research](docs/research/PHASE1_GATE.md) established the [MVP baseline](docs/requirements/MVP_SCOPE.md). The CLI validates local contracts, generates boundary scenarios, and reports clause-linked discrepancies with single-case replay. Verification will never be represented as a guarantee that software is bug-free.
 
-This is an independent open-source project being prepared for the OpenAI and GeeksforGeeks Build with Codex Challenge. The developer-supplied [submission instructions](competition/COMPETITION_RULES.md) establish mandatory deliverables; the separate judging weights remain provisional. The hard internal submission deadline is **27 December 2026**. The target is a useful solo-developer MVP, with scope chosen through evidence rather than the breadth of the initial concept.
+This is an independent open-source project being prepared for the OpenAI and GeeksforGeeks Build with Codex Challenge. The developer-supplied [submission instructions](competition/COMPETITION_RULES.md) establish mandatory deliverables; the separate judging weights remain provisional. The developer's working submission cutoff is **25 December 2026 at 23:00 Asia/Calcutta**; the organizer's exact time and zone remain unverified. The target is a useful solo-developer MVP, with scope chosen through evidence rather than the breadth of the initial concept.
 
 ## Current work
 
@@ -50,7 +50,7 @@ python -B -m veridicta assess-fix dist/my-change-demo/data/original-manifest.jso
 
 The first command refuses to replace an existing output directory, so choose another output directory for a later run. The original assessment intentionally exits `1` for a new regression and missing observation; `assess-fix` keeps both reports and checks the related controls. Open the generated HTML locally to review the Software Change Passport. Recorded outputs and reviewer names are declarations, not authenticated execution or approvals. Changed paths without reviewer-attested requirement mappings and untested requirements remain visible as unknowns. The example is synthetic and is not an approved business policy.
 
-An optional local stdio MCP adapter exposes validation, scenario generation, recorded verification, change assessment, and evidence retrieval from a selected data root. It needs the separately installed MCP Python SDK; the core CLI and zipapp do not. See [adapter source](veridicta/mcp_server.py) and [SDK smoke](experiments/option_b_product_mcp_smoke.py). It exposes no target-code execution tool.
+An optional local stdio MCP adapter exposes validation, scenario generation, recorded verification, change assessment, and evidence retrieval from a selected data root. It needs the separately installed MCP Python SDK; the core CLI and zipapp do not. See the [MCP bundle quickstart](docs/MCP_RELEASE_QUICKSTART.md), [external-client check](docs/research/MCP_RELEASE_2026-12-25.md), and [adapter source](veridicta/mcp_server.py). It exposes no target-code execution tool.
 
 ## Controlled live change validation
 
@@ -164,7 +164,7 @@ python -B dist/veridicta.pyz verify examples/leave-contract.json examples/leave-
 python -B scripts/build_release_bundle.py dist/veridicta-0.1.0rc2-windows.zip
 ```
 
-The zipapp requires Python 3.11+. The leave example intentionally exits 1. The Windows bundle includes a [quickstart](docs/RELEASE_QUICKSTART.md), approved PROMO-002 recorded example, license and per-file hashes. Its [release-readiness record](docs/research/RELEASE_READINESS_2026-12-06.md) documents reproducible builds and a clean-directory review smoke. The bundle remains a local candidate until a public release is approved and a fresh download is tested. See the [delivery order](docs/ROADMAP.md#delivery-order) for MCP, API, and dashboard plans.
+The zipapp requires Python 3.11+. The leave example intentionally exits 1. The Windows bundle includes a [quickstart](docs/RELEASE_QUICKSTART.md), approved PROMO-002 recorded example, license and per-file hashes. [v0.1.0rc2](https://github.com/voonnagowriganesh/veridicta/releases/tag/v0.1.0rc2) was published and freshly downloaded with matching SHA-256; see the [release record](docs/research/PUBLIC_RELEASE_2026-12-16.md). The optional MCP source bundle has a separate [build and validation record](docs/research/MCP_RELEASE_2026-12-25.md).
 
 ## Repository layout
 
