@@ -1,3 +1,7 @@
+## 2026-12-25 MCP publication addendum
+
+The optional [v0.1.0rc2-mcp1](https://github.com/voonnagowriganesh/veridicta/releases/tag/v0.1.0rc2-mcp1) is public; a fresh download matched the reviewed ZIP digest and its extracted server passed an MCP Inspector call. [Release record](../../docs/research/MCP_RELEASE_2026-12-25.md). The separate no-pip Windows CLI release remains the main form link. The form and independent human gate remain open.
+
 ## 2026-12-25 continuation
 
 The [final submission preparation audit](../../docs/research/FINAL_SUBMISSION_AUDIT_2026-12-25.md) records fresh local tests, targeted privacy checks, current deadline and the remaining independent human/form gates. An optional [MCP source bundle](../../docs/research/MCP_RELEASE_2026-12-25.md) passed reproducible build and external Inspector CLI checks locally; its public release is pending. The previously published Windows CLI `v0.1.0rc2` remains the public runnable artifact.

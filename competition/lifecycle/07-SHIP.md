@@ -1,5 +1,7 @@
 # 07 — Ship
 
+2026-12-25 `OPS-002` publication: [v0.1.0rc2-mcp1](https://github.com/voonnagowriganesh/veridicta/releases/tag/v0.1.0rc2-mcp1) was published from `ef3fc32` with one 60,802-byte ZIP. A fresh unauthenticated download matched the local SHA-256 and the extracted server passed an MCP Inspector recorded-verification call. [Evidence](../../docs/research/MCP_RELEASE_2026-12-25.md). Competition submission is separate and remains open.
+
 2026-12-25 `OPS-002`: A reproducible optional MCP source ZIP has been built and checked from a fresh extraction using MCP Inspector CLI 2.5.0. Its public release is pending; the artifact and limits are in the [MCP record](../../docs/research/MCP_RELEASE_2026-12-25.md). The `v0.1.0rc2` Windows CLI release remains public. Competition form submission is still pending private fields and actual form access.
 
 2026-12-16 public `OPS-001` result: After separate developer approval, default `master` and [v0.1.0rc2](https://github.com/voonnagowriganesh/veridicta/releases/tag/v0.1.0rc2) were published from `9fc7220`. An unauthenticated fresh ZIP download matched the reviewed SHA-256 and extracted version/review/expected discrepancy/dashboard exits were 0/0/1/0. [Release record](../../docs/research/PUBLIC_RELEASE_2026-12-16.md). This completes the current Windows release/fresh-download work, not the competition form submission or independent human review.

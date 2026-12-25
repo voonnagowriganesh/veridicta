@@ -50,7 +50,7 @@ python -B -m veridicta assess-fix dist/my-change-demo/data/original-manifest.jso
 
 The first command refuses to replace an existing output directory, so choose another output directory for a later run. The original assessment intentionally exits `1` for a new regression and missing observation; `assess-fix` keeps both reports and checks the related controls. Open the generated HTML locally to review the Software Change Passport. Recorded outputs and reviewer names are declarations, not authenticated execution or approvals. Changed paths without reviewer-attested requirement mappings and untested requirements remain visible as unknowns. The example is synthetic and is not an approved business policy.
 
-An optional local stdio MCP adapter exposes validation, scenario generation, recorded verification, change assessment, and evidence retrieval from a selected data root. It needs the separately installed MCP Python SDK; the core CLI and zipapp do not. See the [MCP bundle quickstart](docs/MCP_RELEASE_QUICKSTART.md), [external-client check](docs/research/MCP_RELEASE_2026-12-25.md), and [adapter source](veridicta/mcp_server.py). It exposes no target-code execution tool.
+An optional local stdio MCP adapter exposes validation, scenario generation, recorded verification, change assessment, and evidence retrieval from a selected data root. It needs the separately installed MCP Python SDK; the core CLI and zipapp do not. The [public MCP companion prerelease](https://github.com/voonnagowriganesh/veridicta/releases/tag/v0.1.0rc2-mcp1) has a [quickstart](docs/MCP_RELEASE_QUICKSTART.md) and [external-client check](docs/research/MCP_RELEASE_2026-12-25.md). It exposes no target-code execution tool.
 
 ## Controlled live change validation
 

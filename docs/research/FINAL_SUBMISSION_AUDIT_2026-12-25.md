@@ -2,6 +2,10 @@
 
 Status: `IN_PROGRESS` for `GOV-008` and the internal Phase 2 gate. The December 24 product target has passed. The developer's working submission cutoff is **2026-12-25 23:00 Asia/Calcutta**; the organizer's exact cutoff time and zone remain `UNKNOWN`. The [public event page](https://www.geeksforgeeks.org/build-with-codex) was rechecked today and still provides no workshop-specific cutoff. The [submission form](https://docs.google.com/forms/d/e/1FAIpQLScmhNGybHj5MBDIqfYy_u_bZWBR7xec9_VbiInaSVbRYESVjg/viewform) was inaccessible through the available web reader. The supplied form text remains the source for `CMP-001–022`.
 
+Publication addendum: The optional [MCP prerelease](https://github.com/voonnagowriganesh/veridicta/releases/tag/v0.1.0rc2-mcp1) is now public from `ef3fc32`. Its 60,802-byte ZIP matched a fresh unauthenticated download at SHA-256 `539b75ecb5224029a0e12c323c394256e1432ab85ac374ba03a55a70910b7b25`, and the extracted public bytes passed an MCP Inspector recorded-verification call. [Full record](MCP_RELEASE_2026-12-25.md). This optional release does not replace the public `v0.1.0rc2` Windows CLI asset or close human/form gates.
+
+[Hosted Windows run 51746143142](https://github.com/voonnagowriganesh/veridicta/actions/runs/51746143142) reported `completed/success` for exact MCP source commit `ef3fc32`. It exercises the repository's configured product/research/link/ordinary-bundle checks; the separate SDK and Inspector checks above were local.
+
 ## Observed checks
 
 | Check | Result and scope |
@@ -16,4 +20,4 @@ Status: `IN_PROGRESS` for `GOV-008` and the internal Phase 2 gate. The December 
 
 ## Submission handoff
 
-The [public-safe form draft](../../competition/SUBMISSION_DRAFT_2026-12-16.md) contains the repo, evidence pack, release and setup links and a bounded project description. The developer will supply private form fields and any independent human reviewer disposition at the final handoff. Record only an observed submission receipt after the form is actually submitted. The reviewer packet is [here](PHASE2_REVIEW_PACKET_2026-12-15.md); AI review and the developer's brief synthetic-workflow feedback remain separate from independent human acceptance. The optional MCP package/public release is tracked in the [MCP record](MCP_RELEASE_2026-12-25.md).
+The [public-safe form draft](../../competition/SUBMISSION_DRAFT_2026-12-16.md) contains the repo, evidence pack, CLI release and setup links and a bounded project description. The developer will supply private form fields and any independent human reviewer disposition at the final handoff. Record only an observed submission receipt after the form is actually submitted. The reviewer packet is [here](PHASE2_REVIEW_PACKET_2026-12-15.md); AI review and the developer's brief synthetic-workflow feedback remain separate from independent human acceptance. The optional MCP publication is tracked in the [MCP record](MCP_RELEASE_2026-12-25.md).

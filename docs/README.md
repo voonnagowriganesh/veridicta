@@ -1,5 +1,7 @@
 # Documentation map
 
+The optional [public MCP prerelease](research/MCP_RELEASE_2026-12-25.md) includes a fresh-download hash and extracted external Inspector CLI check. It is a source bundle with a separately installed SDK.
+
 The [December 25 submission audit](research/FINAL_SUBMISSION_AUDIT_2026-12-25.md) records current local checks and the final human/form gates. The optional [MCP bundle and external Inspector check](research/MCP_RELEASE_2026-12-25.md) are separate from the already published Windows CLI release.
 
 The [public v0.1.0rc2 release record](research/PUBLIC_RELEASE_2026-12-16.md) covers the approved release, default-branch update, fresh unauthenticated download and Windows smoke. The [current submission draft](../competition/SUBMISSION_DRAFT_2026-12-16.md) uses that link; human acceptance and form submission remain open.

@@ -1,5 +1,7 @@
 # 08 — Automate
 
+2026-12-25 `OPS-002`: The deterministic [MCP bundle builder](../../scripts/build_mcp_bundle.py) and [integrity test](../../tests/test_mcp_bundle.py) passed with two byte-identical builds and per-member SHA-256 verification. [Public release and external client result](../../docs/research/MCP_RELEASE_2026-12-25.md). The optional SDK is installed separately; the existing Windows CI does not install it or run Inspector.
+
 2026-12-10 hosted CI follow-up: run [48599398074](https://github.com/voonnagowriganesh/veridicta/actions/runs/48599398074) failed because two tests required ignored `dist/`. The fixtures now use OS temporary directories. Commit `f74e553` was pushed; hosted run [48601017553](https://github.com/voonnagowriganesh/veridicta/actions/runs/48601017553) passed all workflow steps, including product/research tests, link check, bundle build and extracted standalone smoke. Details: [CI follow-up](../../docs/research/WINDOWS_CI_2026-12-10.md).
 
 The December 10 local 67/9 suites and two reproducible Windows bundle builds passed after workflow edits. The successful hosted run closes automation validation for commit `f74e553`; future commits still require their own observed workflow result.

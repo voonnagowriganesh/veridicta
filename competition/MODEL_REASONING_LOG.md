@@ -1,5 +1,7 @@
 # Model and reasoning log
 
+2026-12-25 `OPS-002` publication: Codex runtime model identifier GPT-6; effective reasoning setting `UNKNOWN`. No additional model or subagent was invoked. GitHub release metadata, public ZIP bytes, SHA-256 and Inspector output supplied observable publication evidence. No hidden reasoning is recorded. [Release record](../docs/research/MCP_RELEASE_2026-12-25.md).
+
 2026-12-25 `GOV-008/DEV-004/OPS-002`: Codex runtime model identifier was exposed as GPT-6 by the current runtime instructions; effective reasoning setting `UNKNOWN`. No separate model or subagent was invoked for this continuation. The product verdicts, package hashes and external MCP client result came from deterministic tools. No hidden reasoning is recorded. [Audit](../docs/research/FINAL_SUBMISSION_AUDIT_2026-12-25.md), [MCP record](../docs/research/MCP_RELEASE_2026-12-25.md).
 
 2026-12-16 `OPS-001/REV-001` publication: Runtime model identifier `UNKNOWN`; effective reasoning setting `UNKNOWN`. A third AI role reviewer was used at developer request; its exact model/effort metadata were not exposed (`UNKNOWN`). Release identity, public API state, hash and extracted CLI behavior were checked deterministically. No local drafting model or hidden reasoning is recorded. AI review is not human acceptance. [Release evidence](../docs/research/PUBLIC_RELEASE_2026-12-16.md).

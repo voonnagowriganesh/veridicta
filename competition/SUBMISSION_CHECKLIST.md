@@ -1,5 +1,7 @@
 # Submission checklist
 
+**2026-12-25 MCP publication:** [v0.1.0rc2-mcp1](https://github.com/voonnagowriganesh/veridicta/releases/tag/v0.1.0rc2-mcp1) is an optional public source bundle. Its fresh download hash and extracted Inspector check passed; [evidence](../docs/research/MCP_RELEASE_2026-12-25.md). The main form's runnable-release link remains the no-pip `v0.1.0rc2` Windows CLI ZIP. The form and independent human review are open.
+
 **2026-12-25 current check:** The [final audit](../docs/research/FINAL_SUBMISSION_AUDIT_2026-12-25.md) passed 68 product tests, 9 research tests, the optional MCP bundle integrity test, local links and targeted privacy patterns. The public `v0.1.0rc2` CLI release was fresh-download checked on December 16; a new public web-reader attempt today failed, so live availability was not re-established today. The [MCP bundle](../docs/research/MCP_RELEASE_2026-12-25.md) passed an external Inspector CLI check locally and awaits publication. Independent human acceptance and actual form submission are open; the developer will supply reviewer and private form information at the final handoff. Working cutoff: December 25 23:00 Asia/Calcutta; organizer time/zone `UNKNOWN`. Historical entries below preserve their earlier states.
 
 Status: `IN_PROGRESS`. The developer supplied the original project-submission form text, preserved in [competition rules](COMPETITION_RULES.md). This checklist separates actions required by that text from internal release-quality goals. No final submission is claimed.
