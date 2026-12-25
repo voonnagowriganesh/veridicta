@@ -2,6 +2,8 @@
 
 2026-12-25 final link update: The main form links below still point to the published and fresh-download-checked no-pip `v0.1.0rc2` Windows CLI release from `9fc7220` on default `master`. The public working branch now also includes an [optional MCP companion prerelease](https://github.com/voonnagowriganesh/veridicta/releases/tag/v0.1.0rc2-mcp1) from `ef3fc32`, with [fresh-download and Inspector evidence](../docs/research/MCP_RELEASE_2026-12-25.md). Its SDK is installed separately. The [December 25 final audit](../docs/research/FINAL_SUBMISSION_AUDIT_2026-12-25.md) records current checks and open human/form gates. No competition submission receipt has been observed.
 
+Review disposition update: The developer confirmed no independent human reviewer has evaluated the Phase 2 packet and chose to proceed with the form. Keep the internal reviewer gate open and do not claim that submission supplies reviewer acceptance. Private form fields are still to be supplied directly for entry and must not be committed here.
+
 Status: **ready for final field review; not submitted**. The public `rc2` release and fresh-download check have completed. Submit by the developer's **2026-12-25 23:00 Asia/Calcutta working cutoff**. The organizer's exact cutoff time/zone remain unverified. Keep email, identity and account details outside this public repository.
 
 | Field | Prepared public-safe value |
